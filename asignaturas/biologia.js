@@ -2,23 +2,23 @@ window.SUBJECTS_DATA = window.SUBJECTS_DATA || {};
 window.SUBJECTS_DATA.biologia = {
   "id": "biologia",
   "name": "Biología y Geología",
-  "shortTag": "4.º ESO · Genética, Evolución y Tierra",
+  "shortTag": "4.º ESO · Temario Completo (109 preguntas)",
   "icon": "🧬",
   "color": "#34d399",
-  "description": "Célula, división celular, genética mendeliana, ADN, evolución, ecología y tectónica de placas.",
+  "description": "Célula, genética mendeliana y molecular, origen de la vida, evolución, geología histórica, ecología, sostenibilidad y tectónica de placas.",
   "topics": [
     {
       "id": "genetica_adn",
-      "title": "1. Genética Mendeliana, Célula y ADN",
-      "summary": "Célula eucariota y procariota, mitosis y meiosis, leyes de Mendel, herencia humana, ADN y biotecnología.",
+      "title": "1. Célula, Genética Mendeliana y ADN",
+      "summary": "Célula procariota y eucariota, mitosis y meiosis, leyes de Mendel, herencia humana, replicación, expresión génica, mutaciones y biotecnología.",
       "flashcards": [
         {
           "concept": "Genotipo vs. Fenotipo",
           "detail": "Genotipo: alelos (Aa). Fenotipo: rasgo observable."
         },
         {
-          "concept": "Emparejamiento ADN",
-          "detail": "A con T, C con G. En ARN: A con U."
+          "concept": "Emparejamiento ADN y ARN",
+          "detail": "ADN: A-T y C-G. ARN: A-U y C-G."
         },
         {
           "concept": "Mitosis vs. Meiosis",
@@ -87,7 +87,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "El genotipo es la dotación genética; el fenotipo es su expresión observable."
         },
         {
-          "q": "Cruce homocigoto dominante × homocigoto recesivo (AA × aa): porcentaje de descendencia con fenotipo dominante:",
+          "q": "En un cruce homocigoto dominante × homocigoto recesivo (AA × aa), ¿qué porcentaje de descendencia presenta fenotipo dominante?",
           "options": [
             "100 % (todos Aa)",
             "50 %",
@@ -99,7 +99,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Todos los hijos heredan A de un progenitor y a del otro (100 % Aa)."
         },
         {
-          "q": "Cruce heterocigoto × homocigoto recesivo (Aa × aa): probabilidad de descendencia recesiva (aa):",
+          "q": "En un cruce heterocigoto × homocigoto recesivo (Aa × aa), ¿qué probabilidad hay de obtener descendencia recesiva (aa)?",
           "options": [
             "50 % (1/2)",
             "25 % (1/4)",
@@ -111,7 +111,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Los gametos de Aa son A y a; al cruzarse con a dan 50 % Aa y 50 % aa."
         },
         {
-          "q": "Si la secuencia de una cadena molde de ADN es 3'-TAC GGA-5', su cadena complementaria de ADN es:",
+          "q": "Si la secuencia de una cadena molde de ADN es 3'-TAC GGA-5', ¿cuál es su cadena complementaria de ADN?",
           "options": [
             "5'-ATG CCT-3'",
             "5'-AUG CCU-3'",
@@ -179,7 +179,7 @@ window.SUBJECTS_DATA.biologia = {
             "Herencia mitocondrial"
           ],
           "answer": 0,
-          "hint": "Ambos alelos A y B se expresan simultáneamente.",
+          "hint": "Ambos alelos IA e IB se expresan simultáneamente.",
           "explain": "Los alelos IA e IB son codominantes entre sí y dominan sobre i."
         },
         {
@@ -227,7 +227,7 @@ window.SUBJECTS_DATA.biologia = {
             "La replicación del ADN nuclear"
           ],
           "answer": 0,
-          "hint": "Actúan como el 'estómago' de la célula.",
+          "hint": "Actúan como el sistema digestivo de la célula.",
           "explain": "Los lisosomas contienen enzimas digestivas que degradan moléculas y orgánulos envejecidos."
         },
         {
@@ -315,64 +315,16 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "En la anafase I migran cromosomas homólogos enteros a polos opuestos, reduciendo a la mitad la dotación."
         },
         {
-          "q": "¿Cuántas células hijas se obtienen al final de la meiosis a partir de una célula madre diploide (2n)?",
+          "q": "¿Qué es un alelo y qué es el locus de un gen?",
           "options": [
-            "4 células haploides (n) genéticamente diferentes",
-            "2 células diploides (2n) idénticas",
-            "4 células diploides (2n) idénticas",
-            "2 células haploides (n) idénticas"
+            "Un alelo es una variante de un gen; el locus es el lugar físico que ocupa en el cromosoma",
+            "El locus es una mutación; el alelo es el núcleo celular",
+            "Ambos significan el conjunto de todos los cromosomas",
+            "El alelo es un lípido y el locus es un ARN"
           ],
           "answer": 0,
-          "hint": "Hay dos divisiones sucesivas sin duplicación intermedia de ADN.",
-          "explain": "La meiosis consta de dos divisiones consecutivas que producen 4 gametos haploides únicos."
-        },
-        {
-          "q": "¿Qué son los cromosomas homólogos?",
-          "options": [
-            "Pareja de cromosomas (uno paterno y otro materno) con genes para los mismos caracteres",
-            "Las dos copias idénticas de un cromosoma unidas por el centrómero",
-            "Los cromosomas sexuales X e Y únicamente",
-            "Cromosomas que han sufrido una mutación"
-          ],
-          "answer": 0,
-          "hint": "En humanos hay 23 parejas de este tipo.",
-          "explain": "Los cromosomas homólogos tienen igual tamaño y forma y portan alelos para los mismos rasgos."
-        },
-        {
-          "q": "¿Qué es un alelo?",
-          "options": [
-            "Cada una de las formas alternativas que puede presentar un mismo gen",
-            "El lugar físico que ocupa un gen en el cromosoma",
-            "El conjunto de todos los cromosomas de una especie",
-            "Una proteína que acelera las reacciones químicas"
-          ],
-          "answer": 0,
-          "hint": "Por ejemplo, el alelo para semilla amarilla (A) o verde (a).",
-          "explain": "Los alelos son variantes de un gen que determinan distintas expresiones de un mismo carácter."
-        },
-        {
-          "q": "¿Cómo se llama el lugar específico que ocupa un gen dentro de un cromosoma?",
-          "options": [
-            "Locus (en plural, loci)",
-            "Quinetocoro",
-            "Codón",
-            "Intrón"
-          ],
-          "answer": 0,
-          "hint": "Palabra latina que significa 'lugar'.",
-          "explain": "El locus es la posición física fija de un gen en un cromosoma determinado."
-        },
-        {
-          "q": "¿Qué enuncia la Segunda Ley de Mendel (Ley de la segregación)?",
-          "options": [
-            "Los dos alelos de un carácter se separan durante la formación de gametos y se reúnen al azar en la fecundación",
-            "Al cruzar dos razas puras, todos los descendientes F1 son iguales",
-            "Los genes situados en el mismo cromosoma nunca se separan",
-            "Las mutaciones siempre son beneficiosas"
-          ],
-          "answer": 0,
-          "hint": "Explica por qué reaparece el carácter recesivo en la F2 en proporción 3:1.",
-          "explain": "Cada gameto recibe solo uno de los dos alelos de cada progenitor."
+          "hint": "Cada cromosoma homólogo lleva un alelo en el mismo locus.",
+          "explain": "El locus es la posición del gen y los alelos son las distintas formas alternativas de ese gen."
         },
         {
           "q": "¿Qué proporción fenotípica se obtiene en la F2 de un cruce dihíbrido (AaBb × AaBb) con dominancia completa e independencia de genes?",
@@ -387,7 +339,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "De 16 combinaciones posibles, 9 muestran ambos rasgos dominantes, 3 y 3 uno dominante y otro recesivo, y 1 ambos recesivos."
         },
         {
-          "q": "En la herencia intermedia (como el color de flores del dondiego de noche: rojo RR, blanco BB, rosa RB), ¿qué fenotipos aparecen al cruzar dos plantas rosas (RB × RB)?",
+          "q": "En la herencia intermedia (rojo RR, blanco BB, rosa RB), ¿qué fenotipos aparecen al cruzar dos plantas rosas (RB × RB)?",
           "options": [
             "25 % rojas, 50 % rosas y 25 % blancas",
             "75 % rojas y 25 % blancas",
@@ -395,32 +347,8 @@ window.SUBJECTS_DATA.biologia = {
             "50 % rojas y 50 % blancas"
           ],
           "answer": 0,
-          "hint": "En herencia intermedia, cada genotipo tiene un fenotipo distinto.",
+          "hint": "En herencia intermedia, el heterocigoto muestra un fenotipo intermedio.",
           "explain": "La proporción genotípica y fenotípica coincide: 1 RR (roja) : 2 RB (rosa) : 1 BB (blanca)."
-        },
-        {
-          "q": "¿Para qué sirve realizar un cruzamiento prueba?",
-          "options": [
-            "Para averiguar si un individuo con fenotipo dominante es homocigoto (AA) o heterocigoto (Aa)",
-            "Para saber si dos especies distintas pueden tener descendencia fértil",
-            "Para determinar el grupo sanguíneo Rh",
-            "Para inducir mutaciones en bacterias"
-          ],
-          "answer": 0,
-          "hint": "Se cruza el individuo problema con un homocigoto recesivo (aa).",
-          "explain": "Si aparece algún descendiente recesivo (aa), el progenitor problema era heterocigoto (Aa)."
-        },
-        {
-          "q": "Un padre de grupo sanguíneo A (genotipo IAi) y una madre de grupo B (genotipo IBi) tienen hijos. ¿Qué grupos sanguíneos pueden presentar sus hijos?",
-          "options": [
-            "A, B, AB y O (cualquiera de los cuatro)",
-            "Solo A y B",
-            "Solo AB",
-            "Solo A, B y AB, nunca O"
-          ],
-          "answer": 0,
-          "hint": "Combina los gametos IA, i con IB, i.",
-          "explain": "Las combinaciones posibles son IAIB (AB), IAi (A), IBi (B) e ii (O), un 25 % cada una."
         },
         {
           "q": "¿Por qué las enfermedades recesivas ligadas al cromosoma X (como el daltonismo o la hemofilia) son más frecuentes en hombres que en mujeres?",
@@ -435,30 +363,6 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Al ser hemicigóticos para el cromosoma X, los varones expresan cualquier alelo presente en su único X."
         },
         {
-          "q": "Una mujer portadora de hemofilia (XHXh) tiene hijos con un hombre sano (XHY). ¿Cuál es la probabilidad de que un hijo varón padezca hemofilia?",
-          "options": [
-            "50 % de los hijos varones (25 % del total de descendientes)",
-            "100 % de los hijos varones",
-            "0 % de los hijos varones",
-            "75 % de los hijos varones"
-          ],
-          "answer": 0,
-          "hint": "El padre aporta el cromosoma Y al varón; la madre aporta XH o Xh al 50 %.",
-          "explain": "La mitad de los gametos femeninos llevan Xh, por lo que el 50 % de los varones serán XhY."
-        },
-        {
-          "q": "¿Qué es el cariotipo humano?",
-          "options": [
-            "La representación ordenada de todos los cromosomas de una célula según su tamaño y forma",
-            "La secuencia completa de aminoácidos de una proteína",
-            "El conjunto de rasgos físicos externos de una persona",
-            "El árbol genealógico de una familia"
-          ],
-          "answer": 0,
-          "hint": "Consta de 22 pares de autosomas y 1 par de cromosomas sexuales.",
-          "explain": "El cariotipo permite detectar anomalías cromosómicas numéricas o estructurales."
-        },
-        {
           "q": "¿Cuál es la causa genética más habitual del síndrome de Down?",
           "options": [
             "Trisomía del par 21 (tres cromosomas 21 en lugar de dos)",
@@ -469,18 +373,6 @@ window.SUBJECTS_DATA.biologia = {
           "answer": 0,
           "hint": "La célula tiene 47 cromosomas en total.",
           "explain": "Se produce por una no disyunción meiótica que deja tres copias del cromosoma 21."
-        },
-        {
-          "q": "¿Qué molécula actúa como azúcar pentosa en los nucleótidos del ADN?",
-          "options": [
-            "Desoxirribosa",
-            "Ribosa",
-            "Glucosa",
-            "Fructosa"
-          ],
-          "answer": 0,
-          "hint": "De ahí viene la 'D' de ADN.",
-          "explain": "El ADN contiene desoxirribosa, mientras que el ARN contiene ribosa."
         },
         {
           "q": "¿Por qué se dice que la replicación del ADN es semiconservativa?",
@@ -495,30 +387,6 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Las dos hebras parentales se separan y cada una sirve de molde para una cadena nueva."
         },
         {
-          "q": "¿Qué enzima sintetiza la nueva cadena de ADN añadiendo nucleótidos complementarios durante la replicación?",
-          "options": [
-            "ADN polimerasa",
-            "ARN polimerasa",
-            "Amilasa",
-            "Lipasa"
-          ],
-          "answer": 0,
-          "hint": "Construye polímeros de desoxirribonucleótidos.",
-          "explain": "La ADN polimerasa lee la cadena molde y une los nucleótidos complementarios en sentido 5'→3'."
-        },
-        {
-          "q": "¿Cómo se denomina el proceso mediante el cual se sintetiza ARN mensajero a partir de un molde de ADN?",
-          "options": [
-            "Transcripción",
-            "Traducción",
-            "Replicación",
-            "Mutación"
-          ],
-          "answer": 0,
-          "hint": "Ocurre en el núcleo de las células eucariotas.",
-          "explain": "La transcripción copia la información genética de un gen de ADN a una molécula de ARNm."
-        },
-        {
           "q": "Si un fragmento de ADN molde es 3'-TAC CGT-5', ¿qué secuencia de ARNm se transcribirá?",
           "options": [
             "5'-AUG GCA-3'",
@@ -531,67 +399,19 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "T→A, A→U, C→G, G→C; por tanto 3'-TAC CGT-5' transcribe 5'-AUG GCA-3'."
         },
         {
-          "q": "¿Qué es un codón?",
+          "q": "¿Qué significa que el código genético sea degenerado (redundante) y casi universal?",
           "options": [
-            "Un triplete de nucleótidos del ARNm que codifica para un aminoácido o señal de parada",
-            "El extremo de un cromosoma eucariota",
-            "Una proteína que empaqueta el ADN",
-            "Un tipo de bacteria transgénica"
+            "Que varios codones codifican el mismo aminoácido y que casi todos los seres vivos usan las mismas reglas",
+            "Que cambia cada generación y solo sirve para animales",
+            "Que no existen codones de inicio ni de parada",
+            "Que el ADN se traduce directamente a lípidos"
           ],
           "answer": 0,
-          "hint": "Por ejemplo, AUG es el codón de inicio.",
-          "explain": "Cada grupo de tres bases consecutivas en el ARNm constituye un codón."
+          "hint": "Hay 64 codones para 20 aminoácidos y permite transgénicos.",
+          "explain": "La redundancia protege frente a algunas mutaciones y la universalidad apoya el origen común de la vida."
         },
         {
-          "q": "¿Qué molécula transporta los aminoácidos específicos hasta el ribosoma y posee un anticodón?",
-          "options": [
-            "ARN de transferencia (ARNt)",
-            "ARN ribosómico (ARNr)",
-            "ADN mitocondrial",
-            "ATP sintasa"
-          ],
-          "answer": 0,
-          "hint": "Tiene forma de trébol y reconoce cada codón del ARNm.",
-          "explain": "El ARNt empareja su anticodón con el codón del ARNm y aporta el aminoácido correspondiente."
-        },
-        {
-          "q": "¿Qué significa que el código genético sea 'degenerado' (o redundante)?",
-          "options": [
-            "Que varios codones distintos pueden codificar para el mismo aminoácido",
-            "Que cambia constantemente de una especie a otra",
-            "Que un mismo codón significa aminoácidos diferentes según el día",
-            "Que solo sirve para bacterias"
-          ],
-          "answer": 0,
-          "hint": "Hay 64 codones posibles para solo 20 aminoácidos.",
-          "explain": "Al existir 61 codones con sentido para 20 aminoácidos, la mayoría de aminoácidos tienen varios codones sinónimos."
-        },
-        {
-          "q": "¿Qué significa que el código genético sea casi universal?",
-          "options": [
-            "Que prácticamente todos los seres vivos usan las mismas equivalencias entre codones y aminoácidos",
-            "Que todos los seres vivos tienen exactamente el mismo número de cromosomas",
-            "Que el ADN solo existe en el planeta Tierra",
-            "Que todas las proteínas tienen la misma longitud"
-          ],
-          "answer": 0,
-          "hint": "Esto permite introducir un gen humano en una bacteria y que fabrique insulina humana.",
-          "explain": "La universalidad del código genético es una prueba clave del origen común de los seres vivos."
-        },
-        {
-          "q": "¿Qué es una mutación génica (o puntual)?",
-          "options": [
-            "Una alteración en la secuencia de nucleótidos de un gen concreto",
-            "La pérdida de un cromosoma entero",
-            "La fusión de dos núcleos celulares",
-            "Un cambio temporal en la alimentación"
-          ],
-          "answer": 0,
-          "hint": "Puede ocurrir por sustitución, inserción o deleción de bases.",
-          "explain": "Las mutaciones génicas modifican la secuencia de bases del ADN de un gen."
-        },
-        {
-          "q": "¿Por qué las mutaciones por inserción o deleción de un nucleótido suelen ser más graves que una sustitución?",
+          "q": "¿Por qué las mutaciones por inserción o deleción de un nucleótido suelen alterar más la proteína que una sustitución?",
           "options": [
             "Porque desplazan la pauta de lectura de todos los codones posteriores",
             "Porque destruyen los ribosomas",
@@ -599,140 +419,20 @@ window.SUBJECTS_DATA.biologia = {
             "Porque impiden la fotosíntesis"
           ],
           "answer": 0,
-          "hint": "Se leen tripletes distintos a partir del punto de mutación.",
-          "explain": "Alterar el marco de lectura cambia todos los aminoácidos siguientes o crea codones de parada prematuros."
+          "hint": "Cambian los tripletes a partir del punto afectado.",
+          "explain": "Alterar el marco de lectura modifica los aminoácidos siguientes o introduce paradas prematuras."
         },
         {
-          "q": "¿Qué mutaciones se transmiten a la descendencia?",
+          "q": "¿Para qué se utiliza la técnica de la PCR y qué es la tecnología CRISPR-Cas9?",
           "options": [
-            "Las mutaciones germinales (en gametos o células precursoras de gametos)",
-            "Las mutaciones somáticas en células de la piel",
-            "Las mutaciones en neuronas adultas",
-            "Ninguna mutación es heredable"
+            "La PCR copia millones de veces un fragmento de ADN; CRISPR-Cas9 permite editar secuencias concretas del genoma",
+            "La PCR tiñe células; CRISPR-Cas9 fabrica proteínas en el estómago",
+            "La PCR mide terremotos; CRISPR-Cas9 clona plantas por esquejes",
+            "Ambas sirven para contar cromosomas al microscopio"
           ],
           "answer": 0,
-          "hint": "Solo pasan a los hijos las alteraciones presentes en óvulos o espermatozoides.",
-          "explain": "Las mutaciones somáticas afectan solo al individuo, mientras que las germinales pueden heredarse."
-        },
-        {
-          "q": "¿Qué papel juegan las mutaciones en la evolución biológica?",
-          "options": [
-            "Son la fuente primaria de nuevos alelos y variabilidad genética sobre la que actúa la selección natural",
-            "Siempre provocan la extinción inmediata de la especie",
-            "Evitan que las especies cambien con el tiempo",
-            "Solo ocurren cuando el individuo desea adaptarse"
-          ],
-          "answer": 0,
-          "hint": "Ocurren al azar, no dirigidas por la necesidad.",
-          "explain": "Sin mutaciones no habría nuevos alelos ni variabilidad genética heredable."
-        },
-        {
-          "q": "¿Qué herramienta molecular actúa como 'tijeras' para cortar el ADN en secuencias específicas en ingeniería genética?",
-          "options": [
-            "Enzimas de restricción",
-            "ADN ligasas",
-            "Histonas",
-            "Hemoglobina"
-          ],
-          "answer": 0,
-          "hint": "Reconocen secuencias palindrómicas cortas de ADN.",
-          "explain": "Las endonucleasas de restricción cortan el ADN en puntos concretos para aislar o insertar genes."
-        },
-        {
-          "q": "¿Para qué se utiliza la técnica de la PCR (Reacción en Cadena de la Polimerasa)?",
-          "options": [
-            "Para obtener millones de copias de un fragmento específico de ADN en poco tiempo",
-            "Para observar orgánulos celulares al microscopio óptico",
-            "Para separar proteínas según su densidad",
-            "Para fecundar óvulos in vitro"
-          ],
-          "answer": 0,
-          "hint": "Muy usada en medicina forense, diagnóstico y paleontología.",
-          "explain": "La PCR amplifica exponencialmente secuencias concretas de ADN mediante ciclos térmicos."
-        },
-        {
-          "q": "¿Qué es un organismo transgénico (OMG)?",
-          "options": [
-            "Un organismo al que se le ha introducido artificialmente un gen procedente de otra especie",
-            "Un organismo que ha sufrido una mutación natural por radiación solar",
-            "Un híbrido estéril como la mula",
-            "Un clon obtenido por bipartición"
-          ],
-          "answer": 0,
-          "hint": "Ejemplo: bacterias que producen insulina humana.",
-          "explain": "Los transgénicos portan ADN recombinante con genes exógenos expresables."
-        },
-        {
-          "q": "¿Qué es la tecnología CRISPR-Cas9?",
-          "options": [
-            "Una técnica precisa de edición genética que permite cortar y modificar secuencias concretas de ADN",
-            "Un microscopio electrónico de barrido",
-            "Un método de datación radiactiva de rocas",
-            "Una vacuna contra virus respiratorios"
-          ],
-          "answer": 0,
-          "hint": "Inspirada en el sistema inmunitario de las bacterias frente a virus.",
-          "explain": "CRISPR-Cas9 utiliza un ARN guía para dirigir una nucleasa al punto exacto del genoma que se desea editar."
-        },
-        {
-          "q": "¿Cuál es la diferencia entre clonación reproductiva y clonación terapéutica?",
-          "options": [
-            "La reproductiva busca crear un individuo completo idéntico; la terapéutica busca obtener células madre y tejidos para curar enfermedades",
-            "La reproductiva se hace solo en plantas y la terapéutica solo en bacterias",
-            "La terapéutica crea gemelos idénticos adultos",
-            "No existe ninguna diferencia"
-          ],
-          "answer": 0,
-          "hint": "La oveja Dolly fue un ejemplo de clonación reproductiva.",
-          "explain": "La clonación terapéutica genera células madre embrionarias compatibles sin implantar el embrión."
-        },
-        {
-          "q": "¿Qué función tienen las ADN ligasas en la tecnología del ADN recombinante?",
-          "options": [
-            "Unir los extremos de distintos fragmentos de ADN formando enlaces fosfodiéster",
-            "Cortar el ADN en fragmentos pequeños",
-            "Destruir el ARN mensajero",
-            "Duplicar los centríolos"
-          ],
-          "answer": 0,
-          "hint": "Actúan como el 'pegamento' molecular tras cortar con enzimas de restricción.",
-          "explain": "Las ligasas sellan el gen de interés dentro del vector (como un plásmido bacteriano)."
-        },
-        {
-          "q": "¿Qué son los plásmidos bacterianos y por qué se usan en biotecnología?",
-          "options": [
-            "Pequeñas moléculas circulares de ADN extracromosómico que sirven como vectores de clonación",
-            "Orgánulos fotosintéticos de las bacterias",
-            "Flagelos para el movimiento",
-            "Esporas de resistencia al calor"
-          ],
-          "answer": 0,
-          "hint": "Se replican independientemente del cromosoma bacteriano.",
-          "explain": "Los plásmidos permiten introducir genes foráneos en bacterias para que los expresen."
-        },
-        {
-          "q": "¿En qué consiste la terapia génica?",
-          "options": [
-            "Introducir copias funcionales de un gen en células de un paciente para corregir una enfermedad genética",
-            "Administrar antibióticos de amplio espectro",
-            "Seleccionar semillas mediante cruces tradicionales",
-            "Extraer sangre para realizar un análisis bioquímico"
-          ],
-          "answer": 0,
-          "hint": "Busca tratar la causa genética en lugar de solo los síntomas.",
-          "explain": "La terapia génica repara o sustituye genes defectuosos en células diana del paciente."
-        },
-        {
-          "q": "¿Qué nombre recibe el conjunto completo de ADN de un organismo o especie?",
-          "options": [
-            "Genoma",
-            "Proteoma",
-            "Fenotipo",
-            "Cariograma"
-          ],
-          "answer": 0,
-          "hint": "El Proyecto Genoma Humano secuenció sus aproximadamente 3.200 millones de pares de bases.",
-          "explain": "El genoma abarca toda la información genética contenida en los cromosomas (y orgánulos) de un ser vivo."
+          "hint": "Dos herramientas clave de la biología molecular y biotecnología actual.",
+          "explain": "La PCR amplifica ADN in vitro y CRISPR-Cas9 corta y edita genes de forma dirigida."
         },
         {
           "q": "Si una molécula de ADN bicatenario contiene un 20 % de Adenina (A), ¿qué porcentaje de Citosina (C) tendrá?",
@@ -745,76 +445,28 @@ window.SUBJECTS_DATA.biologia = {
           "answer": 0,
           "hint": "Ley de Chargaff: A = T y C = G, sumando 100 %.",
           "explain": "Si A = 20 %, entonces T = 20 % (40 % entre ambas). El 60 % restante se reparte a partes iguales: 30 % C y 30 % G."
-        },
-        {
-          "q": "¿Qué diferencia a los espermatozoides de los óvulos tras la meiosis en humanos?",
-          "options": [
-            "De cada célula precursora salen 4 espermatozoides funcionales, mientras que en la ovogénesis se forma 1 óvulo y 3 corpúsculos polares",
-            "Los espermatozoides son diploides y los óvulos haploides",
-            "Los óvulos se forman por mitosis y los espermatozoides por meiosis",
-            "Los espermatozoides tienen 46 cromosomas"
-          ],
-          "answer": 0,
-          "hint": "El reparto del citoplasma en la ovogénesis es desigual para concentrar reservas en el óvulo.",
-          "explain": "La espermatogénesis produce 4 gametos útiles; la ovogénesis concentra el citoplasma en 1 único óvulo."
-        },
-        {
-          "q": "¿Qué determina el sexo cromosómico en la especie humana?",
-          "options": [
-            "El espermatozoide, ya que puede aportar un cromosoma X o un cromosoma Y",
-            "El óvulo, ya que puede aportar X o Y",
-            "La temperatura durante la gestación",
-            "El número total de autosomas"
-          ],
-          "answer": 0,
-          "hint": "Todos los óvulos normales llevan un cromosoma X.",
-          "explain": "La madre siempre aporta X; si el espermatozoide aporta X será niña (XX) y si aporta Y será niño (XY)."
-        },
-        {
-          "q": "¿Qué son los caracteres poligénicos (o herencia cuantitativa), como la estatura o el color de la piel en humanos?",
-          "options": [
-            "Caracteres determinados por la acción aditiva de varios genes y modulados por el ambiente",
-            "Caracteres controlados por un único gen con dos alelos",
-            "Caracteres exclusivos de las bacterias",
-            "Rasgos que nunca se heredan"
-          ],
-          "answer": 0,
-          "hint": "Presentan variación continua en la población, no categorías aisladas.",
-          "explain": "La herencia poligénica produce una graduación continua de fenotipos (campana de Gauss)."
         }
       ]
     },
     {
-      "id": "evolucion_ecologia",
-      "title": "2. Evolución, Ecosistemas y Tectónica",
-      "summary": "Darwinismo y neodarwinismo, pruebas evolutivas, historia de la Tierra, ecosistemas y tectónica de placas.",
+      "id": "evolucion_origen",
+      "title": "2. Origen de la Vida, Evolución y Geología Histórica",
+      "summary": "Hipótesis prebióticas, endosimbiosis, lamarckismo, darwinismo, neodarwinismo, deriva genética, pruebas evolutivas, estratigrafía y eras geológicas.",
       "flashcards": [
         {
           "concept": "Selección natural",
           "detail": "Supervivencia y reproducción diferencial de los mejor adaptados."
         },
         {
-          "concept": "Regla del 10 %",
-          "detail": "Solo ~10 % de la energía pasa de un nivel trófico al siguiente."
+          "concept": "Homólogos vs. Análogos",
+          "detail": "Homólogos: mismo origen evolutivo. Análogos: misma función, distinto origen."
         },
         {
-          "concept": "Bordes de placa",
-          "detail": "Divergente (dorsal), convergente (subducción/colisión) y transformante (falla)."
+          "concept": "Superposición de estratos",
+          "detail": "En series no deformadas, los estratos inferiores son más antiguos."
         }
       ],
       "questions": [
-        {
-          "q": "¿Qué papel cumplen los descomponedores en un ecosistema?",
-          "options": [
-            "Transforman materia orgánica en inorgánica reutilizable",
-            "Realizan la fotosíntesis",
-            "Son consumidores primarios",
-            "Destruyen el suelo fértil"
-          ],
-          "answer": 0,
-          "hint": "Hongos y bacterias.",
-          "explain": "Cierran el ciclo de la materia devolviendo sales minerales al medio."
-        },
         {
           "q": "¿Qué científico propuso la teoría de la evolución por selección natural?",
           "options": [
@@ -826,18 +478,6 @@ window.SUBJECTS_DATA.biologia = {
           "answer": 0,
           "hint": "Autor de 'El origen de las especies' (1859).",
           "explain": "Darwin explicó la evolución mediante variabilidad y selección natural."
-        },
-        {
-          "q": "¿Qué porcentaje aproximado de energía pasa de un nivel trófico al siguiente (regla del 10 %)?",
-          "options": [
-            "10 %",
-            "50 %",
-            "90 %",
-            "100 %"
-          ],
-          "answer": 0,
-          "hint": "El resto se disipa en metabolismo y calor.",
-          "explain": "Solo alrededor del 10 % de la energía se transfiere al nivel trófico superior."
         },
         {
           "q": "¿Cómo se denominan los órganos que tienen distinto origen evolutivo pero realizan la misma función (ej. ala de ave y ala de insecto)?",
@@ -852,19 +492,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Los órganos análogos comparten función pero no ancestro común cercano."
         },
         {
-          "q": "¿Qué son las placas litosféricas?",
-          "options": [
-            "Fragmentos rígidos de litosfera que se desplazan sobre la astenosfera",
-            "Capas de la atmósfera",
-            "Nubes de ceniza volcánica",
-            "Corrientes marinas profundas"
-          ],
-          "answer": 0,
-          "hint": "Tectónica de placas.",
-          "explain": "La litosfera está dividida en placas cuyo movimiento origina terremotos, volcanes y cordilleras."
-        },
-        {
-          "q": "Órganos con mismo origen evolutivo pero distinta función (ej. brazo humano y aleta de ballena):",
+          "q": "¿Cómo se denominan los órganos con el mismo origen evolutivo pero distinta función (ej. brazo humano y aleta de ballena)?",
           "options": [
             "Órganos homólogos",
             "Órganos análogos",
@@ -876,67 +504,19 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Indican evolución divergente a partir de un ancestro común."
         },
         {
-          "q": "Borde de placa donde dos placas litosféricas se separan y se crea nueva litosfera oceánica:",
-          "options": [
-            "Borde divergente (dorsal oceánica)",
-            "Borde convergente (fosa)",
-            "Falla transformante",
-            "Zona de subducción"
-          ],
-          "answer": 0,
-          "hint": "También llamados bordes constructivos.",
-          "explain": "En las dorsales asciende magma y forma corteza oceánica."
-        },
-        {
-          "q": "Relación interespecífica en la que ambas especies salen beneficiadas (+/+):",
-          "options": [
-            "Mutualismo / Simbiosis",
-            "Parasitismo",
-            "Depredación",
-            "Comensalismo"
-          ],
-          "answer": 0,
-          "hint": "Ejemplo: abejas y plantas con flor, o líquenes.",
-          "explain": "En el mutualismo ambos organismos obtienen beneficio."
-        },
-        {
-          "q": "Organismos autótrofos capaces de fabricar materia orgánica a partir de inorgánica:",
-          "options": [
-            "Productores",
-            "Consumidores primarios",
-            "Descomponedores",
-            "Carroñeros"
-          ],
-          "answer": 0,
-          "hint": "Constituyen el primer nivel trófico.",
-          "explain": "Plantas, algas y cianobacterias forman la base trófica."
-        },
-        {
-          "q": "¿Qué gas es el principal responsable del efecto invernadero intensificado por actividad humana?",
-          "options": [
-            "Dióxido de carbono (CO₂)",
-            "Nitrógeno (N₂)",
-            "Argón (Ar)",
-            "Helio (He)"
-          ],
-          "answer": 0,
-          "hint": "Se libera masivamente al quemar combustibles fósiles.",
-          "explain": "El aumento de CO₂ retiene radiación infrarroja en la atmósfera."
-        },
-        {
           "q": "¿En qué se diferenciaba la teoría evolutiva de Lamarck de la de Darwin?",
           "options": [
-            "Lamarck defendía que los caracteres adquiridos durante la vida se heredan y que la función crea el órgano",
+            "Lamarck defendía que los caracteres adquiridos se heredan y la función crea el órgano; Darwin propuso la selección natural",
             "Lamarck negaba que las especies cambiaran con el tiempo",
             "Darwin creía que los organismos cambian por voluntad propia",
             "Lamarck descubrió las leyes de la genética mendeliana"
           ],
           "answer": 0,
           "hint": "El ejemplo clásico del cuello de las jirafas.",
-          "explain": "Lamarck proponía la herencia de los caracteres adquiridos; Darwin, la selección natural sobre variaciones heredables preexistentes."
+          "explain": "Lamarck proponía la herencia de los caracteres adquiridos; Darwin, la selección natural sobre variaciones heredables."
         },
         {
-          "q": "¿Qué aporta el neodarwinismo (o teoría sintética) a la teoría original de Darwin?",
+          "q": "¿Qué aporta el neodarwinismo (teoría sintética) a la teoría original de Darwin?",
           "options": [
             "Integra la selección natural con la genética mendeliana, las mutaciones y la recombinación",
             "Sustituye la selección natural por el fijismo",
@@ -960,7 +540,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Los órganos vestigiales evidencian el parentesco con ancestros en los que sí cumplían una función."
         },
         {
-          "q": "¿Qué indican las pruebas bioquímicas de la evolución?",
+          "q": "¿Qué indican las pruebas bioquímicas y moleculares de la evolución?",
           "options": [
             "Que cuanto mayor es el parecido en secuencias de ADN y proteínas entre dos especies, más cercano es su ancestro común",
             "Que todas las especies tienen exactamente la misma secuencia de ADN",
@@ -974,14 +554,14 @@ window.SUBJECTS_DATA.biologia = {
         {
           "q": "¿Qué es la especiación?",
           "options": [
-            "El proceso evolutivo por el que a partir de una especie ancestral surgen dos o más especies distintas reproductivamente aisladas",
+            "El proceso evolutivo por el que a partir de una especie ancestral surgen dos o más especies reproductivamente aisladas",
             "La extinción de todos los individuos de un ecosistema",
             "La adaptación individual de un animal al frío",
             "El cruce entre un caballo y un burro"
           ],
           "answer": 0,
           "hint": "Suele iniciarse con un aislamiento geográfico que impide el flujo génico.",
-          "explain": "Cuando dos poblaciones quedan aisladas acumulan diferencias genéticas hasta que ya no pueden tener descendencia fértil entre sí."
+          "explain": "Cuando dos poblaciones quedan aisladas acumulan diferencias genéticas hasta no poder tener descendencia fértil entre sí."
         },
         {
           "q": "¿Qué son los fósiles guía (o fósiles característicos)?",
@@ -998,7 +578,7 @@ window.SUBJECTS_DATA.biologia = {
         {
           "q": "¿Qué principio geológico establece que, en una serie estratigráfica no deformada, los estratos inferiores son más antiguos que los superiores?",
           "options": [
-            "Principio de superposición de los estratos (Steno)",
+            "Principio de superposición de los estratos",
             "Principio del actualismo",
             "Principio de isostasia",
             "Ley de Hardy-Weinberg"
@@ -1017,7 +597,7 @@ window.SUBJECTS_DATA.biologia = {
           ],
           "answer": 0,
           "hint": "Comprende los periodos Triásico, Jurásico y Cretácico.",
-          "explain": "El Mesozoico es conocida como la 'era de los reptiles' y finalizó hace 66 millones de años."
+          "explain": "El Mesozoico es conocido como la era de los reptiles y finalizó hace 66 millones de años."
         },
         {
           "q": "¿Qué evento marcó el límite entre el Mesozoico y el Cenozoico hace unos 66 millones de años?",
@@ -1030,6 +610,231 @@ window.SUBJECTS_DATA.biologia = {
           "answer": 0,
           "hint": "El cráter de Chicxulub en Yucatán es una prueba clave.",
           "explain": "Esta extinción permitió la posterior radiación adaptativa de los mamíferos en el Cenozoico."
+        },
+        {
+          "q": "¿Qué son los estromatolitos y cuál es su importancia en la historia de la Tierra?",
+          "options": [
+            "Estructuras rocosas formadas por cianobacterias fotosintéticas que liberaron el oxígeno primitivo a la atmósfera",
+            "Meteoritos ricos en hierro caídos en el Cenozoico",
+            "Fósiles de los primeros dinosaurios voladores",
+            "Cristales volcánicos de obsidiana"
+          ],
+          "answer": 0,
+          "hint": "Datan del Precámbrico y cambiaron la composición atmosférica terrestre.",
+          "explain": "La fotosíntesis oxigénica de las cianobacterias permitió la acumulación de O₂ y la formación de la capa de ozono."
+        },
+        {
+          "q": "¿Qué estudia la biogeografía como prueba evolutiva y qué es la radiación adaptativa?",
+          "options": [
+            "La biogeografía estudia la distribución geográfica de especies; la radiación adaptativa es la diversificación rápida hacia distintos nichos",
+            "La biogeografía estudia los volcanes; la radiación adaptativa es la desintegración radiactiva",
+            "Ambos términos se refieren solo a la flora polar",
+            "La biogeografía estudia los fósiles de peces abisales únicamente"
+          ],
+          "answer": 0,
+          "hint": "Pinzones de Galápagos y colonización de nuevos hábitats.",
+          "explain": "El aislamiento geográfico y la disponibilidad de nichos impulsan radiaciones adaptativas."
+        },
+        {
+          "q": "¿Qué diferencia hay entre selección natural y selección artificial?",
+          "options": [
+            "En la selección natural sobreviven y se reproducen más los mejor adaptados al entorno; en la artificial decide el ser humano",
+            "La selección natural solo ocurre en laboratorio",
+            "La selección artificial evita cualquier cambio genético",
+            "Ambas dependen de las mareas"
+          ],
+          "answer": 0,
+          "hint": "Razas de perros o variedades agrícolas frente a poblaciones silvestres.",
+          "explain": "El ser humano selecciona rasgos deseables en la cría o cultivo; la naturaleza filtra según eficacia biológica."
+        },
+        {
+          "q": "¿Qué plantea la hipótesis de Oparin y Haldane sobre el origen de la vida en la Tierra primitiva?",
+          "options": [
+            "Que compuestos inorgánicos reaccionaron en la atmósfera/océanos primitivos formando moléculas orgánicas complejas hasta dar coacervados/protocélulas",
+            "Que la vida llegó en naves espaciales hace 10.000 años",
+            "Que las plantas aparecieron antes que las moléculas orgánicas",
+            "Que la vida se genera espontáneamente a partir de carne podrida en días"
+          ],
+          "answer": 0,
+          "hint": "Experimentada posteriormente por Miller y Urey.",
+          "explain": "Propone una evolución química previa a la evolución biológica a partir de gases y energía de la Tierra primitiva."
+        },
+        {
+          "q": "¿Qué explica la teoría endosimbiótica sobre el origen de las mitocondrias y los cloroplastos?",
+          "options": [
+            "Que derivan de bacterias aerobias y cianobacterias fotosintéticas engullidas por una célula eucariota ancestral sin ser digeridas",
+            "Que se formaron a partir del núcleo celular al dividirse",
+            "Que son virus que invaden células vegetales",
+            "Que aparecieron por cristalización de sales"
+          ],
+          "answer": 0,
+          "hint": "Tienen su propio ADN circular y ribosomas similares a los bacterianos.",
+          "explain": "La endosimbiosis explica el doble membrane-system y el genoma propio de mitocondrias y cloroplastos."
+        },
+        {
+          "q": "¿Qué es la deriva genética?",
+          "options": [
+            "El cambio en la frecuencia de los alelos de una población debido al azar (como en cuellos de botella o efecto fundador)",
+            "El desplazamiento de los continentes sobre el manto",
+            "La migración estacional de las aves",
+            "La fusión de dos gametos idénticos"
+          ],
+          "answer": 0,
+          "hint": "Su efecto es especialmente notable en poblaciones pequeñas.",
+          "explain": "A diferencia de la selección natural, la deriva genética actúa por muestreo aleatorio."
+        },
+        {
+          "q": "¿Qué es el 'efecto cuello de botella' en una población?",
+          "options": [
+            "Una drástica reducción del tamaño poblacional (por catástrofe o caza) que reduce mucho la variabilidad genética",
+            "Un aumento explosivo de individuos por falta de depredadores",
+            "La adaptación de plantas a suelos salinos",
+            "La formación de un nuevo océano"
+          ],
+          "answer": 0,
+          "hint": "Quedan pocos supervivientes y solo una fracción de los alelos originales.",
+          "explain": "El cuello de botella empobrece el acervo génico y aumenta el riesgo de endogamia y vulnerabilidad."
+        },
+        {
+          "q": "¿Qué es una prueba embriológica de la evolución?",
+          "options": [
+            "La similitud en las primeras etapas del desarrollo embrionario entre vertebrados distintos",
+            "La presencia de plumas en embriones de reptiles",
+            "Que todos los embriones tienen el mismo número de células adultas",
+            "La ausencia de genes en el embrión"
+          ],
+          "answer": 0,
+          "hint": "Embriones de peces, anfibios, aves y mamíferos comparten rasgos tempranos.",
+          "explain": "Compartir rutas básicas de desarrollo embrionario refleja un ancestro común."
+        },
+        {
+          "q": "¿En qué era geológica surgieron los primeros animales con esqueleto duro (explosión cámbrica) y colonizaron la tierra las plantas y anfibios?",
+          "options": [
+            "Paleozoico",
+            "Cenozoico",
+            "Hádico",
+            "Arcaico"
+          ],
+          "answer": 0,
+          "hint": "Incluye periodos como Cámbrico, Ordovícico, Silúrico, Devónico, Carbonífero y Pérmico.",
+          "explain": "Durante el Paleozoico hubo una gran diversificación marina y la conquista del medio terrestre."
+        },
+        {
+          "q": "¿Qué es una discordancia estratigráfica?",
+          "options": [
+            "Una interrupción en el registro sedimentario debida a erosión o falta de depósito antes de formarse nuevos estratos",
+            "Un pliegue simétrico en roca caliza",
+            "Una falla normal con salto vertical de 2 metros",
+            "Un mineral formado por enfriamiento rápido"
+          ],
+          "answer": 0,
+          "hint": "Indica un 'vacío' de tiempo geológico entre dos conjuntos de rocas.",
+          "explain": "Las discordancias ayudan a reconstruir episodios de emersión, erosión y deformación."
+        },
+        {
+          "q": "¿Qué significa el principio del actualismo (o uniformismo) en geología?",
+          "options": [
+            "Que los procesos geológicos que actúan hoy en la Tierra son los mismos que actuaron en el pasado",
+            "Que la Tierra actual no tiene procesos geológicos activos",
+            "Que todos los fósiles tienen menos de un millón de años",
+            "Que los continentes nunca se han movido"
+          ],
+          "answer": 0,
+          "hint": "'El presente es la clave del pasado'.",
+          "explain": "Permite interpretar rocas y relieves antiguos observando cómo actúan ríos, volcanes o glaciares hoy."
+        },
+        {
+          "q": "¿Cuál es la diferencia entre datación relativa y datación absoluta?",
+          "options": [
+            "La relativa ordena sucesos o estratos (más antiguo/más joven); la absoluta calcula una edad numérica aproximada (ej. mediante isótopos radiactivos)",
+            "La absoluta solo usa fósiles y la relativa usa radiocarbono",
+            "La relativa da fechas exactas en años y la absoluta no",
+            "No existe diferencia entre ambas"
+          ],
+          "answer": 0,
+          "hint": "La desintegración radiactiva es clave en la datación absoluta.",
+          "explain": "La estratigrafía y fósiles guía dan edades relativas; los métodos radiométricos aportan edades numéricas."
+        }
+      ]
+    },
+    {
+      "id": "ecologia_sostenibilidad",
+      "title": "3. Ecología, Dinámica de Ecosistemas y Sostenibilidad",
+      "summary": "Biotopo y biocenosis, nicho ecológico, relaciones intra e interespecíficas, flujo de energía, ciclos de materia, sucesiones, impacto ambiental y sostenibilidad.",
+      "flashcards": [
+        {
+          "concept": "Regla del 10 %",
+          "detail": "Solo ~10 % de la energía pasa de un nivel trófico al siguiente."
+        },
+        {
+          "concept": "Materia vs. Energía",
+          "detail": "La materia se recicla en ciclo cerrado; la energía fluye de forma unidireccional."
+        },
+        {
+          "concept": "Desarrollo sostenible",
+          "detail": "Satisfacer necesidades presentes sin comprometer a generaciones futuras."
+        }
+      ],
+      "questions": [
+        {
+          "q": "¿Qué papel cumplen los descomponedores en un ecosistema?",
+          "options": [
+            "Transforman materia orgánica en inorgánica reutilizable",
+            "Realizan la fotosíntesis",
+            "Son consumidores primarios",
+            "Destruyen el suelo fértil"
+          ],
+          "answer": 0,
+          "hint": "Hongos y bacterias.",
+          "explain": "Cierran el ciclo de la materia devolviendo sales minerales al medio."
+        },
+        {
+          "q": "¿Qué porcentaje aproximado de energía pasa de un nivel trófico al siguiente (regla del 10 %)?",
+          "options": [
+            "10 %",
+            "50 %",
+            "90 %",
+            "100 %"
+          ],
+          "answer": 0,
+          "hint": "El resto se disipa en metabolismo y calor.",
+          "explain": "Solo alrededor del 10 % de la energía se transfiere al nivel trófico superior."
+        },
+        {
+          "q": "¿Qué relación interespecífica beneficia a ambas especies (+/+)?",
+          "options": [
+            "Mutualismo / Simbiosis",
+            "Parasitismo",
+            "Depredación",
+            "Comensalismo"
+          ],
+          "answer": 0,
+          "hint": "Ejemplo: abejas y plantas con flor, o líquenes.",
+          "explain": "En el mutualismo ambos organismos obtienen beneficio."
+        },
+        {
+          "q": "¿Cómo se denominan los organismos autótrofos que fabrican materia orgánica a partir de inorgánica?",
+          "options": [
+            "Productores",
+            "Consumidores primarios",
+            "Descomponedores",
+            "Carroñeros"
+          ],
+          "answer": 0,
+          "hint": "Constituyen el primer nivel trófico.",
+          "explain": "Plantas, algas y cianobacterias forman la base trófica."
+        },
+        {
+          "q": "¿Qué gas es el principal responsable del efecto invernadero intensificado por actividad humana?",
+          "options": [
+            "Dióxido de carbono (CO₂)",
+            "Nitrógeno (N₂)",
+            "Argón (Ar)",
+            "Helio (He)"
+          ],
+          "answer": 0,
+          "hint": "Se libera masivamente al quemar combustibles fósiles.",
+          "explain": "El aumento de CO₂ retiene radiación infrarroja en la atmósfera."
         },
         {
           "q": "¿Cuál es la diferencia entre biocenosis y biotopo en un ecosistema?",
@@ -1052,7 +857,7 @@ window.SUBJECTS_DATA.biologia = {
             "Una cueva excavada en la roca"
           ],
           "answer": 0,
-          "hint": "Se suele comparar con la 'profesión' de la especie, mientras el hábitat es su 'dirección'.",
+          "hint": "Se suele comparar con la función de la especie, mientras el hábitat es el lugar donde vive.",
           "explain": "El nicho ecológico abarca todas las condiciones y recursos que utiliza una especie para sobrevivir."
         },
         {
@@ -1068,7 +873,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "La energía entra como luz solar y se disipa en calor; los elementos químicos se reciclan constantemente."
         },
         {
-          "q": "¿Qué relación interespecífica existe entre el tiburón y el pez rémora que viaja pegado a él aprovechando restos de comida sin perjudicarle (+/0)?",
+          "q": "¿Qué relación interespecífica existe entre el tiburón y el pez rémora que aprovecha restos sin perjudicarle (+/0)?",
           "options": [
             "Comensalismo",
             "Parasitismo",
@@ -1104,7 +909,7 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "Al morir las algas proliferantes, las bacterias aerobias consumen el oxígeno disuelto provocando anoxia."
         },
         {
-          "q": "¿Qué es la bioacumulación (y biomagnificación) en las cadenas tróficas?",
+          "q": "¿Qué es la bioacumulación y biomagnificación en las cadenas tróficas?",
           "options": [
             "El aumento progresivo de la concentración de sustancias tóxicas no degradables (como mercurio o DDT) al subir de nivel trófico",
             "La acumulación de glucosa en las hojas durante la noche",
@@ -1118,7 +923,7 @@ window.SUBJECTS_DATA.biologia = {
         {
           "q": "¿Qué diferencia existe entre una sucesión ecológica primaria y una secundaria?",
           "options": [
-            "La primaria parte de un terreno virgen sin suelo ni vida previa (ej. isla volcánica nueva); la secundaria ocurre tras una perturbación donde ya existía suelo (ej. incendio)",
+            "La primaria parte de un sustrato sin suelo ni vida previa; la secundaria ocurre tras una perturbación donde ya existía suelo",
             "La primaria ocurre en el mar y la secundaria en tierra firme",
             "La primaria dura 1 año y la secundaria 10.000 años",
             "En la secundaria nunca vuelven a crecer plantas"
@@ -1140,150 +945,6 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "El ozono estratosférico filtra la radiación UV-B y UV-C que daña el ADN."
         },
         {
-          "q": "¿Qué pruebas aportó Alfred Wegener para formular su teoría de la Deriva Continental?",
-          "options": [
-            "Pruebas geográficas (encaje de continentes), paleontológicas (fósiles idénticos separados por océanos), geológicas y paleoclimáticas",
-            "Imágenes de satélite del movimiento actual de las placas",
-            "El estudio de las ondas sísmicas en el núcleo externo",
-            "La datación del fondo oceánico con sonar"
-          ],
-          "answer": 0,
-          "hint": "Wegener propuso que existió un supercontinente llamado Pangea.",
-          "explain": "Wegener reunió múltiples evidencias en superficie, aunque no supo explicar el mecanismo motor."
-        },
-        {
-          "q": "¿Cuál es la diferencia entre la corteza continental y la corteza oceánica?",
-          "options": [
-            "La continental es más gruesa, menos densa y más antigua (predomina el granito); la oceánica es más delgada, densa y joven (predomina el basalto)",
-            "La oceánica está formada por granito y tiene 70 km de espesor",
-            "La continental se crea en las dorsales oceánicas",
-            "Ambas tienen exactamente la misma densidad y antigüedad"
-          ],
-          "answer": 0,
-          "hint": "Por su mayor densidad, la litosfera oceánica subduce bajo la continental.",
-          "explain": "La corteza oceánica (5-10 km, basáltica) se renueva continuamente; la continental (30-70 km) persiste."
-        },
-        {
-          "q": "¿Qué capa interna de la Tierra es líquida y genera el campo magnético terrestre mediante corrientes de convección metálicas?",
-          "options": [
-            "Núcleo externo",
-            "Núcleo interno",
-            "Manto superior",
-            "Corteza continental"
-          ],
-          "answer": 0,
-          "hint": "Está compuesto principalmente por hierro y níquel fundidos.",
-          "explain": "Las ondas sísmicas S no atraviesan el núcleo externo, demostrando su estado líquido."
-        },
-        {
-          "q": "¿Qué ocurre en una zona de subducción (borde convergente)?",
-          "options": [
-            "Una placa litosférica densa (generalmente oceánica) se hunde bajo otra placa hacia el manto, generando fosas, terremotos y volcanes",
-            "Dos placas se separan formando un valle de rift",
-            "Dos placas se deslizan lateralmente sin destruir litosfera",
-            "Se forma un atolón de coral sin actividad sísmica"
-          ],
-          "answer": 0,
-          "hint": "Ejemplo: la fosa de Perú-Chile y la cordillera de los Andes.",
-          "explain": "En la subducción se destruye litosfera oceánica y se produce intensa sismicidad y magmatismo."
-        },
-        {
-          "q": "¿Cómo se formó la cordillera del Himalaya?",
-          "options": [
-            "Por la colisión continental (obducción) entre la placa Índica y la placa Euroasiática",
-            "Por la separación de dos placas oceánicas",
-            "Por una falla transformante como la de San Andrés",
-            "Por un punto caliente submarino"
-          ],
-          "answer": 0,
-          "hint": "Ninguna de las dos placas continentales subduce fácilmente por su baja densidad.",
-          "explain": "El choque entre dos litosferas continentales pliega y eleva los sedimentos formando grandes cordilleras intracontinentales."
-        },
-        {
-          "q": "¿Qué caracteriza a una falla transformante (borde pasivo o conservativo), como la falla de San Andrés?",
-          "options": [
-            "Dos placas se desplazan lateralmente en sentidos opuestos, generando frecuentes terremotos pero sin crear ni destruir litosfera",
-            "Asciende magma continuamente formando islas volcánicas",
-            "Se forman grandes fosas oceánicas de 11 km de profundidad",
-            "No existe actividad sísmica"
-          ],
-          "answer": 0,
-          "hint": "El rozamiento entre bloques acumula tensión que se libera bruscamente.",
-          "explain": "En los bordes transformantes hay cizalla horizontal con sismos superficiales intensos."
-        },
-        {
-          "q": "¿Cómo se originan archipiélagos volcánicos intraplaca como las islas Hawái?",
-          "options": [
-            "Por el desplazamiento de una placa litosférica sobre un punto caliente (pluma térmica profunda del manto)",
-            "Por la subducción de África bajo Europa",
-            "Por la erosión glaciar del fondo marino",
-            "Por el impacto de meteoritos"
-          ],
-          "answer": 0,
-          "hint": "Las islas forman una cadena alineada donde la más joven tiene vulcanismo activo.",
-          "explain": "El punto caliente permanece fijo en el manto mientras la placa se mueve encima perforándola sucesivamente."
-        },
-        {
-          "q": "¿Qué diferencia hay entre el hipocentro (foco) y el epicentro de un terremoto?",
-          "options": [
-            "El hipocentro es el punto interior donde se origina la rotura; el epicentro es el punto de la superficie situado en su vertical",
-            "El epicentro está en el núcleo y el hipocentro en la atmósfera",
-            "El hipocentro mide los daños y el epicentro la energía",
-            "Son exactamente el mismo punto"
-          ],
-          "answer": 0,
-          "hint": "Epi- significa 'sobre' o 'encima'.",
-          "explain": "Las ondas sísmicas parten del hipocentro subterráneo y llegan primero al epicentro en superficie."
-        },
-        {
-          "q": "¿Qué diferencia a la escala de Richter (o magnitud momento) de la escala Mercalli (EMS)?",
-          "options": [
-            "La magnitud mide la energía liberada por el seísmo; la intensidad (Mercalli) mide los daños y efectos observados en superficie",
-            "La escala Mercalli usa sismógrafos y la de Richter encuestas a vecinos",
-            "La de Richter va del I al XII en números romanos",
-            "Ambas miden exactamente lo mismo"
-          ],
-          "answer": 0,
-          "hint": "Un terremoto tiene una única magnitud, pero su intensidad varía según la distancia y construcciones.",
-          "explain": "La magnitud cuantifica la energía en el foco; la intensidad evalúa el impacto destructivo local."
-        },
-        {
-          "q": "¿Qué tipo de erupción volcánica es más explosiva y peligrosa?",
-          "options": [
-            "La de magmas viscosos y ricos en sílice y gases (erupciones plinianas o peleanas)",
-            "La de magmas muy fluidos y pobres en gases (erupciones hawaianas)",
-            "Las erupciones submarinas profundas a 4.000 metros",
-            "Los géiseres de agua caliente"
-          ],
-          "answer": 0,
-          "hint": "La alta viscosidad impide escapar los gases suavemente, acumulando presión.",
-          "explain": "Los magmas ácidos viscosos retienen gases y originan explosiones violentas y nubes ardientes."
-        },
-        {
-          "q": "¿Cuál es el motor principal que impulsa el movimiento de las placas litosféricas?",
-          "options": [
-            "El calor interno de la Tierra (corrientes de convección en el manto y el tirón gravitatorio de la placa que subduce)",
-            "La fuerza del viento sobre los océanos",
-            "La rotación de la Luna alrededor del Sol",
-            "La presión atmosférica"
-          ],
-          "answer": 0,
-          "hint": "Procede del calor residual de formación y de la desintegración radiactiva en el interior terrestre.",
-          "explain": "La energía geotérmica genera convección en el manto y arrastre en las zonas de subducción."
-        },
-        {
-          "q": "¿Qué son las ondas sísmicas P y S?",
-          "options": [
-            "Ondas internas; las P (primarias) son más rápidas y atraviesan sólidos y líquidos, mientras las S (secundarias) solo atraviesan sólidos",
-            "Ondas marinas provocadas por huracanes",
-            "Ondas superficiales que solo viajan por el aire",
-            "Las S son más rápidas que las P y atraviesan el núcleo líquido"
-          ],
-          "answer": 0,
-          "hint": "Gracias a su comportamiento se dedujo la estructura interna de la Tierra.",
-          "explain": "Las ondas P son longitudinales (sólidos y fluidos) y las S transversales (únicamente medios sólidos)."
-        },
-        {
           "q": "¿Qué son las bacterias fijadoras de nitrógeno (como Rhizobium en raíces de leguminosas)?",
           "options": [
             "Bacterias capaces de transformar el nitrógeno atmosférico (N₂) en compuestos nitrogenados asimilables por las plantas",
@@ -1293,7 +954,7 @@ window.SUBJECTS_DATA.biologia = {
           ],
           "answer": 0,
           "hint": "Forman una simbiosis mutualista en los nódulos radicales de las leguminosas.",
-          "explain": "El N₂ atmosférico es inerte para las plantas; estas bacterias lo convierten en amonio/nitratos."
+          "explain": "El N₂ atmosférico es inerte para las plantas; estas bacterias lo convierten en formas asimilables."
         },
         {
           "q": "¿Qué es la huella ecológica?",
@@ -1305,7 +966,7 @@ window.SUBJECTS_DATA.biologia = {
           ],
           "answer": 0,
           "hint": "Se mide en hectáreas globales por habitante y año.",
-          "explain": "La huella ecológica mide el impacto ambiental de nuestro modo de vida frente a la biocapacidad del planeta."
+          "explain": "La huella ecológica mide el impacto ambiental de nuestro consumo frente a la biocapacidad."
         },
         {
           "q": "¿Qué es una especie invasora?",
@@ -1317,55 +978,19 @@ window.SUBJECTS_DATA.biologia = {
           ],
           "answer": 0,
           "hint": "Ejemplo en España: el mejillón cebra, el galápago de Florida o el avispón asiático.",
-          "explain": "Las especies invasoras son una de las principales causas de pérdida de biodiversidad mundial."
+          "explain": "Las especies invasoras son una de las principales causas de pérdida de biodiversidad."
         },
         {
-          "q": "¿Qué son las pirámides tróficas de energía y por qué nunca pueden ser invertidas?",
+          "q": "¿Por qué las pirámides tróficas de energía nunca pueden ser invertidas?",
           "options": [
-            "Representan la energía disponible en cada nivel trófico y siempre se estrechan hacia arriba porque se pierde ~90 % en cada paso",
-            "Representan el número de individuos y siempre tienen más carnívoros que plantas",
-            "Miden únicamente el peso seco de los descomponedores",
-            "Pueden invertirse en los bosques caducifolios"
+            "Porque la energía disponible disminuye en cada nivel trófico al perderse ~90 % en cada paso",
+            "Porque siempre hay más carnívoros que plantas",
+            "Porque solo miden el peso seco de los descomponedores",
+            "Porque solo existen en ecosistemas acuáticos"
           ],
           "answer": 0,
-          "hint": "Cumplen las leyes de la termodinámica.",
+          "hint": "Reflejan el flujo energético y la pérdida de calor metabólico.",
           "explain": "Cada nivel trófico dispone siempre de menos energía que el inferior, por lo que la pirámide energética es siempre recta."
-        },
-        {
-          "q": "¿Qué es la selección artificial?",
-          "options": [
-            "La cría selectiva realizada por el ser humano eligiendo individuos con rasgos deseables para reproducirlos",
-            "La supervivencia del más apto en la selva sin intervención humana",
-            "La fabricación de animales robóticos",
-            "La mutación espontánea en bacterias"
-          ],
-          "answer": 0,
-          "hint": "Dio origen a las razas de perros, ganado y variedades agrícolas como el maíz o la col.",
-          "explain": "Darwin utilizó la selección artificial como analogía para explicar la selección natural."
-        },
-        {
-          "q": "¿Qué estudia la biogeografía como prueba de la evolución?",
-          "options": [
-            "La distribución geográfica de las especies, mostrando que especies próximas viven en regiones cercanas o aisladas de un mismo tronco",
-            "La composición química de las estrellas",
-            "El desarrollo embrionario de los anfibios",
-            "La estructura interna de las mitocondrias"
-          ],
-          "answer": 0,
-          "hint": "Los pinzones de las islas Galápagos son el ejemplo más famoso.",
-          "explain": "El aislamiento geográfico en islas o continentes separados explica la divergencia evolutiva de grupos emparentados."
-        },
-        {
-          "q": "¿Qué es la radiación adaptativa?",
-          "options": [
-            "La rápida diversificación de una especie ancestral en múltiples especies adaptadas a distintos nichos ecológicos",
-            "La emisión de rayos gamma por rocas de granito",
-            "La extinción simultánea de todos los mamíferos",
-            "El calentamiento de la piel al sol"
-          ],
-          "answer": 0,
-          "hint": "Ocurre cuando se colonizan nuevos hábitats con nichos vacíos.",
-          "explain": "A partir de un ancestro común surgen especies con distintas adaptaciones tróficas o morfológicas."
         },
         {
           "q": "¿Qué se entiende por desarrollo sostenible?",
@@ -1377,19 +1002,19 @@ window.SUBJECTS_DATA.biologia = {
           ],
           "answer": 0,
           "hint": "Equilibra progreso económico, bienestar social y conservación ambiental.",
-          "explain": "Definición del Informe Brundtland: uso racional de recursos respetando los límites de regeneración."
+          "explain": "Busca un uso responsable de recursos respetando los límites de regeneración del planeta."
         },
         {
           "q": "¿Qué diferencia hay entre el efecto invernadero natural y el calentamiento global antrópico?",
           "options": [
-            "El natural es beneficioso y mantiene la temperatura media terrestre en ~15 °C; el antrópico es el sobrecalentamiento por exceso de gases emitidos",
-            "El efecto invernadero natural es tóxico y debería eliminarse por completo",
-            "El calentamiento global se debe únicamente a la cercanía al Sol",
-            "No existe ninguna relación entre ambos"
+            "El natural mantiene una temperatura habitable en la Tierra; el antrópico es el calentamiento adicional por exceso de gases emitidos",
+            "El efecto invernadero natural es tóxico y debe eliminarse",
+            "El calentamiento global se debe solo a la órbita terrestre",
+            "No existe relación entre ambos"
           ],
           "answer": 0,
-          "hint": "Sin efecto invernadero natural la Tierra estaría helada a unos -18 °C.",
-          "explain": "El problema actual no es el fenómeno en sí, sino su intensificación acelerada por emisiones humanas."
+          "hint": "Sin efecto invernadero natural la media terrestre sería mucho más fría.",
+          "explain": "El problema actual es la intensificación acelerada del efecto invernadero por emisiones humanas."
         },
         {
           "q": "¿Cómo se denomina la relación en la que un organismo vive a expensas de otro causándole perjuicio sin matarlo de inmediato (+/-)?",
@@ -1404,76 +1029,16 @@ window.SUBJECTS_DATA.biologia = {
           "explain": "El parásito obtiene alimento del hospedador debilitándolo, pero le conviene mantenerlo vivo."
         },
         {
-          "q": "¿Qué es el bandeado magnético simétrico del fondo oceánico?",
-          "options": [
-            "Franjas paralelas a las dorsales con polaridad magnética normal e invertida registradas en el basalto al enfriarse",
-            "Zonas donde las brújulas dejan de funcionar por completo",
-            "Cables submarinos instalados en los océanos",
-            "Corrientes de agua fría en los polos"
-          ],
-          "answer": 0,
-          "hint": "Demostró la expansión del fondo oceánico (Hess, Vine y Matthews).",
-          "explain": "La simetría magnética a ambos lados de las dorsales prueba que la corteza oceánica se crea allí y se separa."
-        },
-        {
-          "q": "¿Qué es un cratón o escudo continental?",
-          "options": [
-            "Una región continental muy antigua y geológicamente estable que no ha sufrido deformaciones orogénicas recientes",
-            "Un volcán en erupción continua",
-            "La fosa más profunda del océano Pacífico",
-            "Una placa oceánica recién formada"
-          ],
-          "answer": 0,
-          "hint": "Constituyen los núcleos primitivos de los continentes.",
-          "explain": "Los cratones conservan las rocas más antiguas de la corteza continental (miles de millones de años)."
-        },
-        {
-          "q": "¿Qué fenómeno ocurre en un rift continental (como el Gran Valle del Rift en África oriental)?",
-          "options": [
-            "El abombamiento y fractura de la litosfera continental por ascenso térmico, primer paso hacia la apertura de un nuevo océano",
-            "El choque frontal de dos continentes",
-            "La desaparición de una dorsal oceánica",
-            "La formación de un glaciar permanente"
-          ],
-          "answer": 0,
-          "hint": "Si el proceso continúa, el mar acabará inundando el valle como ocurrió en el mar Rojo.",
-          "explain": "Un rift intracontinental marca el inicio de la fragmentación de una placa continental."
-        },
-        {
-          "q": "¿Por qué en los márgenes continentales pasivos (como las costas atlánticas de España o Brasil) apenas hay terremotos ni volcanes?",
-          "options": [
-            "Porque el continente y el fondo oceánico adyacente pertenecen a la misma placa litosférica (no hay límite de placa)",
-            "Porque allí la corteza es líquida",
-            "Porque el agua del Atlántico enfría el núcleo terrestre",
-            "Porque no existen sedimentos marinos"
-          ],
-          "answer": 0,
-          "hint": "La placa Euroasiática incluye tanto la península ibérica como parte del fondo atlántico.",
-          "explain": "Al estar en el interior de una placa y no en un borde activo, la actividad sísmica y volcánica es mínima."
-        },
-        {
-          "q": "¿Qué son los estromatolitos y cuál es su importancia en la historia de la Tierra?",
-          "options": [
-            "Estructuras rocosas formadas por cianobacterias fotosintéticas que liberaron el oxígeno primitivo a la atmósfera",
-            "Meteoritos ricos en hierro caídos en el Cenozoico",
-            "Fósiles de los primeros dinosaurios voladores",
-            "Cristales volcánicos de obsidiana"
-          ],
-          "answer": 0,
-          "hint": "Datan del Precámbrico y cambiaron la composición atmosférica terrestre.",
-          "explain": "La fotosíntesis oxigénica de las cianobacterias permitió la acumulación de O₂ y la formación de la capa de ozono."
-        },
-        {
           "q": "¿Qué es la biodiversidad y cuáles son sus tres niveles principales?",
           "options": [
-            "La variedad de vida en la Tierra, que abarca diversidad genética, diversidad de especies y diversidad de ecosistemas",
-            "El número total de animales domésticos de un país",
+            "La variedad de vida en la Tierra: diversidad genética, diversidad de especies y diversidad de ecosistemas",
+            "Solo el número de especies de mamíferos y aves",
             "Únicamente las especies en peligro de extinción",
-            "La cantidad de agua dulce disponible en los ríos"
+            "La cantidad de agua dulce en los glaciares"
           ],
           "answer": 0,
-          "hint": "No solo incluye especies, sino también genes dentro de cada especie y hábitats.",
-          "explain": "La biodiversidad comprende la variabilidad genética intraespecífica, la riqueza de especies y los ecosistemas."
+          "hint": "Abarca genes dentro de una especie, especies y hábitats.",
+          "explain": "La biodiversidad incluye la variabilidad genética, la riqueza de especies y los ecosistemas."
         },
         {
           "q": "¿Qué factor abiótico es el principal limitante de la fotosíntesis en los ecosistemas marinos profundos (zona afótica)?",
@@ -1484,8 +1049,269 @@ window.SUBJECTS_DATA.biologia = {
             "La gravedad"
           ],
           "answer": 0,
-          "hint": "Por debajo de unos 200 metros de profundidad apenas penetra la radiación luminosa.",
-          "explain": "Sin luz no pueden vivir organismos fotosintéticos en la zona afótica."
+          "hint": "En profundidad la luz solar se atenúa hasta desaparecer.",
+          "explain": "Sin luz solar no puede realizarse la fotosíntesis en la zona afótica."
+        },
+        {
+          "q": "¿Qué es una red trófica y en qué se diferencia de una cadena trófica?",
+          "options": [
+            "Una red trófica interconecta varias cadenas tróficas reales de un ecosistema, mostrando que muchas especies tienen varias dietas",
+            "Una red trófica es exclusiva de los ríos y una cadena de los bosques",
+            "En una cadena trófica no hay productores",
+            "No hay diferencia alguna"
+          ],
+          "answer": 0,
+          "hint": "Representa de forma más realista las relaciones alimentarias.",
+          "explain": "Los ecosistemas reales contienen múltiples interacciones cruzadas entre distintos organismos."
+        },
+        {
+          "q": "¿Qué es un servicio ecosistémico de regulación (como los humedales o bosques de ribera)?",
+          "options": [
+            "Un beneficio natural como la filtración del agua, regulación climática o control de inundaciones",
+            "La venta de madera o pesca comercial",
+            "El turismo de aventura en montañas",
+            "La construcción de carreteras"
+          ],
+          "answer": 0,
+          "hint": "Ayudan a mantener el equilibrio ambiental y proteger poblaciones.",
+          "explain": "Los ecosistemas regulan procesos clave como el ciclo hídrico, la erosión o la captura de carbono."
+        }
+      ]
+    },
+    {
+      "id": "tectonica_riesgos",
+      "title": "4. Dinámica Terrestre, Tectónica de Placas y Riesgos Geológicos",
+      "summary": "Deriva continental, estructura interna de la Tierra, bordes divergentes, convergentes y transformantes, puntos calientes, ondas sísmicas, vulcanismo, relieve y prevención de riesgos.",
+      "flashcards": [
+        {
+          "concept": "Bordes de placa",
+          "detail": "Divergente (dorsal), convergente (subducción/colisión) y transformante (falla)."
+        },
+        {
+          "concept": "Hipocentro vs. Epicentro",
+          "detail": "Hipocentro: foco interior del seísmo. Epicentro: proyección en superficie."
+        },
+        {
+          "concept": "Riesgo geológico",
+          "detail": "Depende de peligrosidad, exposición y vulnerabilidad."
+        }
+      ],
+      "questions": [
+        {
+          "q": "¿Qué son las placas litosféricas?",
+          "options": [
+            "Fragmentos rígidos de litosfera que se desplazan sobre el manto sublitosférico/astenosfera",
+            "Capas de la atmósfera",
+            "Nubes de ceniza volcánica",
+            "Corrientes marinas profundas"
+          ],
+          "answer": 0,
+          "hint": "Tectónica de placas.",
+          "explain": "La litosfera está dividida en placas cuyo movimiento origina terremotos, volcanes y cordilleras."
+        },
+        {
+          "q": "¿Qué ocurre en un borde divergente (como una dorsal oceánica)?",
+          "options": [
+            "Dos placas litosféricas se separan y asciende magma creando nueva litosfera oceánica",
+            "Dos placas chocan formando una fosa profunda",
+            "Dos placas se deslizan lateralmente sin cambiar su área",
+            "Se detiene toda actividad térmica interna"
+          ],
+          "answer": 0,
+          "hint": "También llamado borde constructivo.",
+          "explain": "En las dorsales oceánicas se genera nueva corteza oceánica al separarse las placas."
+        },
+        {
+          "q": "¿Qué pruebas aportó Alfred Wegener para formular su teoría de la Deriva Continental?",
+          "options": [
+            "Pruebas geográficas (encaje de continentes), paleontológicas (fósiles idénticos separados por océanos), geológicas y paleoclimáticas",
+            "Imágenes de satélite del movimiento actual de las placas",
+            "El estudio de las ondas sísmicas en el núcleo externo",
+            "La datación del fondo oceánico con sonar"
+          ],
+          "answer": 0,
+          "hint": "Wegener propuso que existió un supercontinente llamado Pangea.",
+          "explain": "Wegener reunió múltiples evidencias en superficie, aunque no supo explicar el mecanismo motor."
+        },
+        {
+          "q": "¿Cuál es la diferencia general entre la corteza continental y la corteza oceánica?",
+          "options": [
+            "La continental es más gruesa, menos densa y más antigua; la oceánica es más delgada, más densa y más joven",
+            "La oceánica tiene 70 km de espesor y está formada por granito",
+            "La continental se crea en las dorsales oceánicas",
+            "Ambas tienen exactamente la misma densidad y antigüedad"
+          ],
+          "answer": 0,
+          "hint": "Por su mayor densidad, la litosfera oceánica suele subducir.",
+          "explain": "La corteza oceánica es más delgada y densa que la continental, y se renueva en las dorsales."
+        },
+        {
+          "q": "¿Qué capa interna de la Tierra es líquida y genera el campo magnético terrestre?",
+          "options": [
+            "Núcleo externo",
+            "Núcleo interno",
+            "Manto superior",
+            "Corteza continental"
+          ],
+          "answer": 0,
+          "hint": "Está compuesto principalmente por hierro y níquel fundidos.",
+          "explain": "Las ondas sísmicas S no atraviesan el núcleo externo, demostrando su estado líquido."
+        },
+        {
+          "q": "¿Qué ocurre en una zona de subducción (borde convergente)?",
+          "options": [
+            "Una placa litosférica densa se hunde bajo otra hacia el manto, generando fosas, terremotos y vulcanismo",
+            "Dos placas se separan formando un valle de rift",
+            "Dos placas se deslizan lateralmente sin destruir litosfera",
+            "Se forma un atolón de coral sin actividad sísmica"
+          ],
+          "answer": 0,
+          "hint": "Ejemplo: la fosa de Perú-Chile y la cordillera de los Andes.",
+          "explain": "En la subducción se destruye litosfera oceánica y se produce intensa sismicidad y magmatismo."
+        },
+        {
+          "q": "¿Cómo se formó la cordillera del Himalaya?",
+          "options": [
+            "Por la colisión continental entre la placa Índica y la placa Euroasiática",
+            "Por la separación de dos placas oceánicas",
+            "Por una falla transformante como la de San Andrés",
+            "Por un punto caliente submarino"
+          ],
+          "answer": 0,
+          "hint": "Choque entre dos masas continentales de baja densidad.",
+          "explain": "El choque entre dos litosferas continentales pliega y eleva materiales formando grandes cordilleras."
+        },
+        {
+          "q": "¿Qué caracteriza a una falla transformante (borde pasivo o conservativo), como la falla de San Andrés?",
+          "options": [
+            "Dos placas se desplazan lateralmente en sentidos opuestos, generando terremotos sin crear ni destruir litosfera",
+            "Asciende magma continuamente formando islas volcánicas",
+            "Se forman grandes fosas oceánicas",
+            "No existe actividad sísmica"
+          ],
+          "answer": 0,
+          "hint": "El rozamiento entre bloques acumula tensión que se libera bruscamente.",
+          "explain": "En los bordes transformantes hay desplazamiento horizontal con sismos."
+        },
+        {
+          "q": "¿Cómo se originan archipiélagos volcánicos intraplaca como las islas Hawái?",
+          "options": [
+            "Por el desplazamiento de una placa litosférica sobre un punto caliente (pluma térmica profunda del manto)",
+            "Por la subducción de África bajo Europa",
+            "Por la erosión glaciar del fondo marino",
+            "Por el impacto de meteoritos"
+          ],
+          "answer": 0,
+          "hint": "El punto caliente permanece fijo mientras la placa se mueve sobre él.",
+          "explain": "El punto caliente perfora la placa en movimiento formando una cadena de volcanes de distinta edad."
+        },
+        {
+          "q": "¿Qué diferencia hay entre el hipocentro (foco) y el epicentro de un terremoto?",
+          "options": [
+            "El hipocentro es el punto interior donde se origina la rotura; el epicentro es el punto de la superficie situado en su vertical",
+            "El epicentro está en el núcleo y el hipocentro en la atmósfera",
+            "El hipocentro mide los daños y el epicentro la energía",
+            "Son exactamente el mismo punto"
+          ],
+          "answer": 0,
+          "hint": "Epi- significa 'sobre' o 'encima'.",
+          "explain": "Las ondas sísmicas parten del hipocentro subterráneo y llegan primero al epicentro en superficie."
+        },
+        {
+          "q": "¿Qué diferencia a la magnitud de un terremoto de su intensidad (escala macrosísmica)?",
+          "options": [
+            "La magnitud mide la energía liberada en el foco; la intensidad mide los efectos y daños observados en superficie",
+            "La intensidad usa sismógrafos y la magnitud encuestas a vecinos",
+            "La magnitud se expresa en números romanos y la intensidad en julios",
+            "Ambas miden exactamente lo mismo"
+          ],
+          "answer": 0,
+          "hint": "Un seísmo tiene una única magnitud, pero su intensidad varía según el lugar.",
+          "explain": "La magnitud cuantifica la energía en el origen; la intensidad evalúa el impacto local."
+        },
+        {
+          "q": "¿Qué tipo de erupción volcánica suele ser más explosiva?",
+          "options": [
+            "La de magmas viscosos y ricos en sílice y gases",
+            "La de magmas muy fluidos y pobres en gases",
+            "Las erupciones submarinas tranquilas",
+            "Los géiseres de agua caliente"
+          ],
+          "answer": 0,
+          "hint": "La alta viscosidad dificulta la salida suave de los gases.",
+          "explain": "Los magmas viscosos retienen gases y favorecen erupciones más explosivas."
+        },
+        {
+          "q": "¿Cuál es el motor principal que impulsa el movimiento de las placas litosféricas?",
+          "options": [
+            "El calor interno de la Tierra (corrientes de convección en el manto y arrastre de la placa que subduce)",
+            "La fuerza del viento sobre los océanos",
+            "La rotación de la Luna alrededor del Sol",
+            "La presión atmosférica"
+          ],
+          "answer": 0,
+          "hint": "Procede del calor interno terrestre.",
+          "explain": "La energía geotérmica genera convección en el manto y fuerzas de arrastre en las placas."
+        },
+        {
+          "q": "¿Qué son las ondas sísmicas P y S?",
+          "options": [
+            "Ondas internas; las P (primarias) son más rápidas y atraviesan sólidos y fluidos, mientras las S (secundarias) solo atraviesan sólidos",
+            "Ondas marinas provocadas por huracanes",
+            "Ondas superficiales que solo viajan por el aire",
+            "Las S son más rápidas que las P y atraviesan el núcleo líquido"
+          ],
+          "answer": 0,
+          "hint": "Su comportamiento permitió conocer el interior terrestre.",
+          "explain": "Las ondas P viajan por sólidos y líquidos; las S no se propagan por líquidos como el núcleo externo."
+        },
+        {
+          "q": "¿Qué es el bandeado magnético simétrico del fondo oceánico?",
+          "options": [
+            "Franjas paralelas a las dorsales con polaridad magnética normal e invertida registradas en las rocas al enfriarse",
+            "Zonas donde las brújulas dejan de funcionar por completo",
+            "Cables submarinos instalados en los océanos",
+            "Corrientes de agua fría en los polos"
+          ],
+          "answer": 0,
+          "hint": "Apoyó la expansión del fondo oceánico.",
+          "explain": "La simetría magnética a ambos lados de las dorsales muestra que el fondo oceánico se forma allí y se separa."
+        },
+        {
+          "q": "¿Qué es un cratón o escudo continental?",
+          "options": [
+            "Una región continental muy antigua y geológicamente estable que no ha sufrido deformaciones orogénicas recientes",
+            "Un volcán en erupción continua",
+            "La fosa más profunda del océano Pacífico",
+            "Una placa oceánica recién formada"
+          ],
+          "answer": 0,
+          "hint": "Constituyen núcleos antiguos de los continentes.",
+          "explain": "Los cratones conservan rocas continentales antiguas y estables."
+        },
+        {
+          "q": "¿Qué fenómeno ocurre en un rift continental (como el Gran Valle del Rift en África oriental)?",
+          "options": [
+            "El adelgazamiento y fractura de la litosfera continental por extensión, primer paso hacia la apertura de un nuevo océano",
+            "El choque frontal de dos continentes",
+            "La desaparición de una dorsal oceánica",
+            "La formación de un glaciar permanente"
+          ],
+          "answer": 0,
+          "hint": "Marca el inicio de la fragmentación continental.",
+          "explain": "Un rift intracontinental puede evolucionar hasta formar una cuenca oceánica."
+        },
+        {
+          "q": "¿Por qué en los márgenes continentales pasivos suele haber menor actividad sísmica y volcánica que en los activos?",
+          "options": [
+            "Porque el continente y el fondo oceánico adyacente pertenecen a la misma placa litosférica",
+            "Porque allí la corteza es líquida",
+            "Porque el agua del océano enfría el manto",
+            "Porque no existen sedimentos marinos"
+          ],
+          "answer": 0,
+          "hint": "No coinciden con un límite activo de placa.",
+          "explain": "Al no estar en un borde de placa activo, carecen de subducción o colisión directa."
         },
         {
           "q": "¿Qué es el ciclo de Wilson en tectónica de placas?",
@@ -1496,32 +1322,80 @@ window.SUBJECTS_DATA.biologia = {
             "La rotación del núcleo interno"
           ],
           "answer": 0,
-          "hint": "Explica la formación y ruptura periódica de supercontinentes como Rodinia o Pangea.",
-          "explain": "El ciclo de Wilson integra la apertura y cierre de cuencas oceánicas a lo largo de cientos de millones de años."
+          "hint": "Explica la apertura y cierre de océanos a lo largo del tiempo geológico.",
+          "explain": "El ciclo de Wilson describe cómo se abren y cierran cuencas oceánicas y se reúnen continentes."
         },
         {
           "q": "¿Qué diferencia hay entre erosión, transporte y sedimentación en el modelado del relieve?",
           "options": [
-            "La erosión desgasta y arranca materiales; el transporte los desplaza; la sedimentación los deposita cuando el agente pierde energía",
+            "La erosión desgasta y arranca materiales; el transporte los desplaza; la sedimentación los deposita cuando pierde energía el agente",
             "La sedimentación ocurre antes que la meteorización",
             "Son procesos internos impulsados por el magma",
             "Solo ocurren en los desiertos"
           ],
           "answer": 0,
-          "hint": "Son procesos geológicos externos impulsados por la energía solar y la gravedad.",
-          "explain": "Los agentes externos (ríos, glaciares, viento, mar) esculpen el relieve mediante erosión, transporte y depósito."
+          "hint": "Procesos geológicos externos.",
+          "explain": "Los agentes externos modelan el relieve erosionando, transportando y sedimentando materiales."
         },
         {
           "q": "¿Qué es la isostasia?",
           "options": [
-            "El equilibrio gravitatorio por el cual la litosfera 'flota' sobre el manto plástico ajustando su altura según su espesor y densidad",
+            "El equilibrio gravitatorio por el cual la litosfera 'flota' sobre el manto ajustando su altura según su espesor y densidad",
             "La temperatura constante del núcleo terrestre",
             "La alineación de los planetas del sistema solar",
             "Un tipo de roca metamórfica"
           ],
           "answer": 0,
-          "hint": "Funciona de manera similar a un iceberg flotando en el agua.",
-          "explain": "Cuando una cordillera se erosiona o se funde un casquete glaciar, la litosfera asciende para recuperar el equilibrio isostático."
+          "hint": "Comparable a un bloque flotando en equilibrio.",
+          "explain": "Cambios de carga (como erosión o deshielo glaciar) provocan ajustes verticales isostáticos."
+        },
+        {
+          "q": "¿Qué diferencia hay entre peligrosidad (peligro geológico), vulnerabilidad y riesgo geológico?",
+          "options": [
+            "La peligrosidad es la probabilidad de que ocurra un fenómeno; la vulnerabilidad es el grado de daño posible; el riesgo combina ambos y la exposición",
+            "Significan exactamente lo mismo",
+            "El riesgo solo depende de la magnitud del terremoto",
+            "La vulnerabilidad es la fuerza del magma"
+          ],
+          "answer": 0,
+          "hint": "Si no hay personas ni bienes expuestos, el riesgo es nulo aunque haya peligro.",
+          "explain": "Riesgo = Peligrosidad × Exposición × Vulnerabilidad."
+        },
+        {
+          "q": "¿Qué medida es preventiva (no estructural) frente a riesgos geológicos como inundaciones o deslizamientos?",
+          "options": [
+            "La ordenación del territorio evitando construir en zonas inundables o laderas inestables",
+            "Construir un dique tras una inundación",
+            "Reparar carreteras rotas después de un seísmo",
+            "Medir la temperatura del agua de mar"
+          ],
+          "answer": 0,
+          "hint": "Evita situar poblaciones y infraestructuras en zonas de peligro.",
+          "explain": "La planificación territorial y los mapas de peligrosidad son esenciales para prevenir daños."
+        },
+        {
+          "q": "¿Qué es una falla geológica y cómo se diferencia de un pliegue?",
+          "options": [
+            "Una falla es una fractura con desplazamiento de bloques en rocas rígidas; un pliegue es una deformación ondulada en rocas plásticas",
+            "Un pliegue es una fractura con magma y una falla es un fósil",
+            "Ambos ocurren solo en el núcleo terrestre",
+            "Una falla siempre forma un volcán"
+          ],
+          "answer": 0,
+          "hint": "Depende del comportamiento mecánico de la roca y condiciones de presión/temperatura.",
+          "explain": "Ante esfuerzos tectónicos, las rocas plásticas se pliegan y las rígidas se fracturan en fallas."
+        },
+        {
+          "q": "¿Qué es la meteorización y cuáles son sus dos tipos principales?",
+          "options": [
+            "La alteración y disgregación de las rocas en superficie; puede ser física (mecánica) o química",
+            "El transporte de arena por el viento",
+            "La fusión de las rocas en el manto",
+            "La formación de un tsunami"
+          ],
+          "answer": 0,
+          "hint": "Ocurre in situ sin transporte previo.",
+          "explain": "La meteorización física fragmenta la roca y la química altera su composición mineralógica."
         }
       ]
     }
