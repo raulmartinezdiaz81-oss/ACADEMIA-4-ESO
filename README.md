@@ -1,11 +1,3 @@
 # Academia 4ESO
 
-Aplicación web educativa (PWA) enfocada en **4.º de la ESO** con estética oscura, sistema de euros (€), modo estudio **Ocultar / Ver**, generador de preguntas, tienda de temas/vales y constructor de ciudad **Distrito Urbano 4ESO**.
-
-## Estructura de carpetas
-
-- `index.html` — Interfaz principal y vistas.
-- `styles.css` — Estilos oscuros, temas desbloqueables y cuadrícula urbana.
-- `app.js` — Lógica de estudio, práctica, simulacros, economía en €, tienda y guardado local.
-- `city-builder.js` — Motor del minijuego **Distrito Urbano 4ESO** (parcelas, planos, niveles, población y prestigio).
-- `asignaturas/` — Cada asignatura en su propio archivo modular (`matematicas.js`, `lengua.js`, `valenciano.js`, `ingles.js`, `ingles-oral.js`, `biologia.js`, `historia.js`, `fopp.js`).
+Plataforma educativa PWA para **4.º de la ESO** con saldo inicial a **0,00 €**, bancos de **100+ preguntas por asignatura** + **generadores infinitos**, modo estudio Ocultar/Ver, tienda de temas/vales y minijuego **Stack City 4ESO** (apilar rascacielos con grúa ganando bloques al acertar preguntas).

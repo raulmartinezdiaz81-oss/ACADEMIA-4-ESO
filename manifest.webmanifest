@@ -1,7 +1,7 @@
 {
   "name": "Academia 4ESO",
   "short_name": "Academia 4ESO",
-  "description": "Plataforma de estudio, generador infinito, simulacros, tienda en euros y constructor de ciudad para 4.º de la ESO.",
+  "description": "Plataforma de estudio, generador infinito, simulacros, tienda en euros y Stack City 4ESO para 4.º de la ESO.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",
