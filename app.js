@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "academia_4eso_state_v3";
+  const STORAGE_KEY = "academia_4eso_state_v5";
 
   const AVATARS = ["🦊", "🎧", "⚡", "🪐", "🎮", "🔥", "🌙", "🧠"];
   const THEMES = [
@@ -15,6 +15,15 @@
     { id: "v3", title: "Capricho dulce o merienda especial", costEur: 10, desc: "Vale de recompensa por constancia en el estudio." }
   ];
 
+  const WINDOW_PEOPLE = ["🧑", "👩", "🧔", "👧", "🧒", "🧑‍🔬", "🎧"];
+  const BIRD_ICONS = ["🕊️", "🦅", "🐦", "🦉"];
+  const TIME_PHASES = [
+    { id: "dawn", label: "Amanecer", icon: "🌅", windowLitProb: 0.45, skyTint: "dawn" },
+    { id: "day", label: "Día despejado", icon: "☀️", windowLitProb: 0.28, skyTint: "day" },
+    { id: "sunset", label: "Atardecer dorado", icon: "🌇", windowLitProb: 0.65, skyTint: "sunset" },
+    { id: "night", label: "Noche estrellada", icon: "🌙", windowLitProb: 0.88, skyTint: "night" }
+  ];
+
   function defaultState() {
     return {
       studentName: "Estudiante 4.º ESO",
@@ -27,7 +36,8 @@
       lastActiveDay: new Date().toISOString().slice(0, 10),
       completedQuestions: 0,
       correctQuestions: 0,
-      cityTiles: window.CityBuilder.createEmptyTiles(),
+      towerFloors: window.CityBuilder.createEmptyFloors(),
+      spireLevel: 0,
       cityCredits: 2,
       vouchers: DEFAULT_VOUCHERS,
       subjectProgress: {}
@@ -50,10 +60,39 @@
   let examScore = 0;
   let examFinished = false;
 
-  let selectedTileIndex = 0;
-  let selectedBlueprintId = window.CityBuilder.BUILDINGS[0].id;
-  let cityChallengeQuestion = null;
-  let cityChallengeAnswered = false;
+  let selectedFloorIndex = 0;
+  let selectedModuleId = window.CityBuilder.MODULES[0].id;
+  let towerYaw = -22;
+  let towerPitch = 10;
+  let towerChallengeQuestion = null;
+  let towerChallengeAnswered = false;
+
+  let simMinutes = 7 * 60 + 30;
+  let autoCycleEnabled = true;
+  let lifeTickCounter = 0;
+  let activeWindowPeepers = {};
+  let skyBirds = [
+    { id: 1, icon: "🕊️", x: 12, y: 18, speed: 1.4, dir: 1 },
+    { id: 2, icon: "🐦", x: 68, y: 34, speed: 1.9, dir: -1 },
+    { id: 3, icon: "🦅", x: 38, y: 12, speed: 1.1, dir: 1 }
+  ];
+
+  function normalizeFloors(rawFloors) {
+    const base = window.CityBuilder.createEmptyFloors();
+    if (!Array.isArray(rawFloors)) return base;
+    return base.map((emptyFloor, idx) => {
+      const item = rawFloors[idx];
+      if (!item || !item.moduleId) return emptyFloor;
+      const validMod = window.CityBuilder.getModule(item.moduleId);
+      if (!validMod) return emptyFloor;
+      return {
+        floorNumber: idx + 1,
+        moduleId: item.moduleId,
+        level: Math.max(1, Number(item.level || 1)),
+        reinforced: Boolean(item.reinforced)
+      };
+    });
+  }
 
   function loadState() {
     try {
@@ -63,9 +102,8 @@
       return {
         ...defaultState(),
         ...parsed,
-        cityTiles: Array.isArray(parsed.cityTiles) && parsed.cityTiles.length === window.CityBuilder.GRID_SIZE
-          ? parsed.cityTiles
-          : window.CityBuilder.createEmptyTiles()
+        spireLevel: Math.max(0, Number(parsed.spireLevel || 0)),
+        towerFloors: normalizeFloors(parsed.towerFloors || parsed.cityTiles)
       };
     } catch {
       return defaultState();
@@ -89,6 +127,68 @@
     el.textContent = msg;
     container.appendChild(el);
     setTimeout(() => el.remove(), 3200);
+  }
+
+  function getTimePhaseInfo() {
+    const h = Math.floor((simMinutes % 1440) / 60);
+    const m = Math.floor(simMinutes % 60);
+    const hhmm = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+
+    let phase = TIME_PHASES[1];
+    if (h >= 5 && h < 8) phase = TIME_PHASES[0];
+    else if (h >= 8 && h < 18) phase = TIME_PHASES[1];
+    else if (h >= 18 && h < 21) phase = TIME_PHASES[2];
+    else phase = TIME_PHASES[3];
+
+    return { h, m, hhmm, phase };
+  }
+
+  function updateAmbientLife() {
+    if (autoCycleEnabled) {
+      simMinutes = (simMinutes + 18) % 1440;
+    }
+    lifeTickCounter += 1;
+
+    const { phase } = getTimePhaseInfo();
+    const nextPeepers = {};
+    state.towerFloors.forEach((fl, idx) => {
+      if (!fl.moduleId) return;
+      const chance = phase.id === "night" ? 0.36 : 0.24;
+      if (Math.random() < chance) {
+        nextPeepers[idx] = {
+          person: WINDOW_PEOPLE[Math.floor(Math.random() * WINDOW_PEOPLE.length)],
+          side: Math.random() < 0.5 ? "left" : "right"
+        };
+      }
+    });
+    activeWindowPeepers = nextPeepers;
+
+    const hasGarden = state.towerFloors.some(f => f.moduleId === "terraza_zen");
+    const targetBirdCount = hasGarden ? 5 : 3;
+    while (skyBirds.length < targetBirdCount) {
+      skyBirds.push({
+        id: Date.now() + Math.random(),
+        icon: phase.id === "night" ? "🦉" : BIRD_ICONS[Math.floor(Math.random() * BIRD_ICONS.length)],
+        x: Math.random() * 85,
+        y: 8 + Math.random() * 45,
+        speed: 1.1 + Math.random() * 1.4,
+        dir: Math.random() < 0.5 ? 1 : -1
+      });
+    }
+
+    skyBirds = skyBirds.map(b => {
+      let nx = b.x + b.speed * b.dir * 2.4;
+      let ndir = b.dir;
+      if (nx > 90) { nx = 90; ndir = -1; }
+      if (nx < 4) { nx = 4; ndir = 1; }
+      const ny = Math.max(6, Math.min(62, b.y + Math.sin(lifeTickCounter + b.id) * 3.5));
+      const icon = phase.id === "night" ? "🦉" : (b.icon === "🦉" ? BIRD_ICONS[b.id % BIRD_ICONS.length] : b.icon);
+      return { ...b, x: nx, y: ny, dir: ndir, icon };
+    });
+
+    if (currentView === "city") {
+      renderTowerBuilder();
+    }
   }
 
   function getLevelInfo(xp) {
@@ -147,7 +247,7 @@
 
     if (viewName === "dashboard") renderDashboard();
     if (viewName === "subject") renderSubjectWorkspace();
-    if (viewName === "city") renderCityBuilder();
+    if (viewName === "city") renderTowerBuilder();
     if (viewName === "shop") renderShop();
   }
 
@@ -180,7 +280,7 @@
       `;
     }).join("");
 
-    const cityStats = window.CityBuilder.computeCityStats(state.cityTiles);
+    const towerStats = window.CityBuilder.computeTowerStats(state.towerFloors, state.spireLevel);
     const acc = state.completedQuestions > 0
       ? Math.round((state.correctQuestions / state.completedQuestions) * 100)
       : 0;
@@ -194,12 +294,12 @@
           <div class="muted" style="font-size:0.78rem;">Acierto global: ${acc}%</div>
         </div>
         <div class="card-elevated">
-          <div class="muted" style="font-size:0.78rem;">DISTRITO URBANO 4ESO</div>
-          <div style="font-size:1.35rem; font-weight:800; font-family:var(--font-mono); margin-top:4px; color:var(--accent-primary);">${cityStats.builtCount} / ${window.CityBuilder.GRID_SIZE} parcelas</div>
-          <div class="muted" style="font-size:0.78rem;">Población: ${cityStats.population} hab · Prestigio ${cityStats.prestige}</div>
+          <div class="muted" style="font-size:0.78rem;">RASCACIELOS 3D INFINITO</div>
+          <div style="font-size:1.35rem; font-weight:800; font-family:var(--font-mono); margin-top:4px; color:var(--accent-primary);">${towerStats.heightMeters} m · Aguja Nv.${towerStats.spireLevel}</div>
+          <div class="muted" style="font-size:0.78rem;">${towerStats.builtFloors}/${towerStats.maxFloors} plantas · Prestigio ${towerStats.prestige}</div>
         </div>
         <div class="card-elevated">
-          <div class="muted" style="font-size:0.78rem;">PLANOS DE CONSTRUCCIÓN</div>
+          <div class="muted" style="font-size:0.78rem;">PLANOS DE OBRA</div>
           <div style="font-size:1.35rem; font-weight:800; font-family:var(--font-mono); margin-top:4px; color:#6ee7b7;">${state.cityCredits} planos</div>
           <div class="muted" style="font-size:0.78rem;">Gana planos acertando preguntas</div>
         </div>
@@ -250,7 +350,7 @@
           </div>
         </div>
         <div class="flex-gap">
-          <button type="button" class="btn btn-success btn-sm" data-action="go-city" data-subj="${subj.id}">🏙️ Construir Ciudad con este tema</button>
+          <button type="button" class="btn btn-success btn-sm" data-action="go-city" data-subj="${subj.id}">🏙️ Subir Torre 3D con este tema</button>
         </div>
       `;
     }
@@ -378,10 +478,14 @@
   }
 
   function rewardCorrectAnswer(subjId, eurGain = 0.5, xpGain = 15, planoGain = 1) {
+    const towerBonus = window.CityBuilder.computeTowerStats(state.towerFloors, state.spireLevel);
+    const totalXp = xpGain + Math.round(towerBonus.bonusXp * 0.15);
+    const totalEur = +(eurGain + towerBonus.incomeEur * 0.05).toFixed(2);
+
     state.completedQuestions += 1;
     state.correctQuestions += 1;
-    state.euros = +(state.euros + eurGain).toFixed(2);
-    state.xp += xpGain;
+    state.euros = +(state.euros + totalEur).toFixed(2);
+    state.xp += totalXp;
     state.cityCredits += planoGain;
 
     if (!state.subjectProgress[subjId]) {
@@ -390,6 +494,7 @@
     state.subjectProgress[subjId].answered += 1;
     state.subjectProgress[subjId].correct += 1;
     saveState();
+    return { totalEur, totalXp, planoGain };
   }
 
   function recordWrongAnswer(subjId) {
@@ -412,7 +517,7 @@
       <div class="card">
         <div class="flex-between mb-2">
           <span class="badge-pill">⚡ Práctica · ${topic.title}</span>
-          <span class="muted" style="font-size:0.82rem;">Acierto: +0,50 € · +15 XP · +1 Plano Ciudad</span>
+          <span class="muted" style="font-size:0.82rem;">Acierto: +0,50 € · +15 XP · +1 Plano Torre</span>
         </div>
         <h3 style="font-size:1.1rem; font-weight:700; margin-top:8px;">${q.q}</h3>
 
@@ -450,8 +555,8 @@
     activeQuestion.selectedIdx = idx;
     const subj = getSubject(currentSubjectId);
     if (idx === activeQuestion.answer) {
-      rewardCorrectAnswer(subj.id, 0.5, 15, 1);
-      toast("¡Acierto! +0,50 € · +15 XP · +1 Plano de Ciudad");
+      const r = rewardCorrectAnswer(subj.id, 0.5, 15, 1);
+      toast(`¡Acierto! +${r.totalEur.toFixed(2).replace(".", ",")} € · +${r.totalXp} XP · +1 Plano`);
     } else {
       recordWrongAnswer(subj.id);
       toast("Revisa la explicación y sigue sumando.");
@@ -556,98 +661,188 @@
     renderSubjectWorkspace();
   }
 
-  // --- CITY BUILDER ---
-  function goCityWithSubject(subjId) {
+  function goTowerWithSubject(subjId) {
     currentSubjectId = subjId;
-    cityChallengeQuestion = null;
+    towerChallengeQuestion = null;
     switchView("city");
   }
 
-  function pickCityChallengeQuestion() {
+  function pickTowerChallengeQuestion() {
     const subj = getSubject(currentSubjectId);
     const topics = subj?.topics || [];
     const topic = topics[Math.floor(Math.random() * topics.length)];
-    cityChallengeQuestion = pickQuestionForTopic(topic, true);
-    cityChallengeAnswered = false;
+    towerChallengeQuestion = pickQuestionForTopic(topic, true);
+    towerChallengeAnswered = false;
   }
 
-  function renderCityBuilder() {
-    const stats = window.CityBuilder.computeCityStats(state.cityTiles);
+  function renderTowerBuilder() {
+    const stats = window.CityBuilder.computeTowerStats(state.towerFloors, state.spireLevel);
+    const highestBuilt = window.CityBuilder.getHighestBuiltIndex(state.towerFloors);
+    const nextBuildableIdx = Math.min(state.towerFloors.length - 1, highestBuilt + 1);
+    const { hhmm, phase } = getTimePhaseInfo();
+
+    if (selectedFloorIndex < 0 || selectedFloorIndex >= state.towerFloors.length) {
+      selectedFloorIndex = nextBuildableIdx;
+    }
+
     const metricsEl = document.getElementById("cityMetrics");
     if (metricsEl) {
       metricsEl.innerHTML = `
         <div class="city-stat">
-          <div class="city-stat-label">Población</div>
-          <div class="city-stat-val">${stats.population}</div>
+          <div class="city-stat-label">Altura Total</div>
+          <div class="city-stat-val">${stats.heightMeters} m <span style="font-size:0.75rem; color:var(--text-muted);">(${stats.builtFloors}/${stats.maxFloors}p · Aguja ${stats.spireLevel})</span></div>
         </div>
         <div class="city-stat">
-          <div class="city-stat-label">Prestigio</div>
-          <div class="city-stat-val" style="color:var(--accent-primary);">${stats.prestige}</div>
+          <div class="city-stat-label">Estabilidad</div>
+          <div class="city-stat-val" style="color:${stats.stability >= 70 ? "#6ee7b7" : "#fcd34d"};">${stats.stability}%</div>
         </div>
         <div class="city-stat">
           <div class="city-stat-label">Planos Disp.</div>
-          <div class="city-stat-val" style="color:#6ee7b7;">${state.cityCredits}</div>
+          <div class="city-stat-val" style="color:var(--accent-primary);">${state.cityCredits}</div>
         </div>
         <div class="city-stat">
-          <div class="city-stat-label">Bonus XP / Ciclo</div>
-          <div class="city-stat-val" style="color:#d8b4fe;">+${stats.bonusXp}</div>
+          <div class="city-stat-label">Hora & Cielo</div>
+          <div class="city-stat-val" style="color:#fde68a;">${phase.icon} ${hhmm} · ${phase.label}</div>
         </div>
       `;
     }
 
-    const gridEl = document.getElementById("cityGrid");
-    if (gridEl) {
-      gridEl.innerHTML = state.cityTiles.map(tile => {
-        const b = tile.buildingId ? window.CityBuilder.getBuilding(tile.buildingId) : null;
-        const selCls = tile.index === selectedTileIndex ? "selected" : "";
-        const builtCls = b ? "built" : "";
+    const viewportEl = document.getElementById("towerViewport");
+    if (viewportEl) {
+      viewportEl.dataset.sky = phase.id;
+    }
+
+    const birdsLayerEl = document.getElementById("towerBirdsLayer");
+    if (birdsLayerEl) {
+      birdsLayerEl.innerHTML = skyBirds.map(b => `
+        <span class="sky-bird ${b.dir < 0 ? "flip" : ""}" style="left:${b.x}%; top:${b.y}%;">${b.icon}</span>
+      `).join("");
+    }
+
+    const cycleBtn = document.getElementById("toggleCycleBtn");
+    if (cycleBtn) {
+      cycleBtn.textContent = autoCycleEnabled ? "⏸ Ciclo Auto: ON" : "▶ Ciclo Auto: OFF";
+    }
+
+    const towerStackEl = document.getElementById("tower3DStack");
+    if (towerStackEl) {
+      towerStackEl.style.transform = `rotateX(${towerPitch}deg) rotateY(${towerYaw}deg)`;
+
+      const spireHtml = stats.spireLevel > 0 ? `
+        <div class="tower-spire-3d">
+          <span>🗼 AGUJA INFINITA Nv.${stats.spireLevel} (+${stats.spireLevel * 42}m)</span>
+        </div>
+      ` : "";
+
+      const orderedFloors = [...state.towerFloors].reverse();
+      const floorsHtml = orderedFloors.map(fl => {
+        const idx = fl.floorNumber - 1;
+        const mod = fl.moduleId ? window.CityBuilder.getModule(fl.moduleId) : null;
+        const buildable = window.CityBuilder.canPlaceAt(state.towerFloors, idx);
+        const isSelected = idx === selectedFloorIndex;
+        const peeper = activeWindowPeepers[idx];
+
+        const winSeed = (fl.floorNumber * 7 + lifeTickCounter) % 100;
+        const isLit = mod ? (winSeed / 100) < phase.windowLitProb : false;
+
+        const classes = [
+          "tower-floor-3d",
+          mod ? "built" : buildable ? "next-slot" : "locked-slot",
+          isSelected ? "selected" : "",
+          fl.reinforced ? "reinforced" : "",
+          isLit ? "lit" : ""
+        ].filter(Boolean).join(" ");
+
+        const label = mod
+          ? `${mod.emoji} P${fl.floorNumber} · ${mod.name} (Nv.${fl.level})${peeper ? ` · ${peeper.person} asomado` : ""}`
+          : buildable
+            ? `＋ Planta ${fl.floorNumber} (Siguiente nivel)`
+            : `🔒 Planta ${fl.floorNumber}`;
+
+        const leftWinHtml = mod ? `<span class="win-pane ${isLit ? "on" : ""}">${peeper && peeper.side === "left" ? peeper.person : "🪟"}</span>` : "";
+        const rightWinHtml = mod ? `<span class="win-pane ${isLit ? "on" : ""}">${peeper && peeper.side === "right" ? peeper.person : "🪟"}</span>` : "";
+
         return `
-          <div class="city-tile ${selCls} ${builtCls}" data-action="select-tile" data-index="${tile.index}">
-            ${b ? `<span class="city-tile-lvl">Nv.${tile.level}</span>` : ""}
-            <span class="city-tile-emoji">${b ? b.emoji : "＋"}</span>
-            <span class="city-tile-name">${b ? b.name : `P-${tile.index + 1}`}</span>
+          <div class="${classes}" data-action="select-floor" data-index="${idx}" title="${label}">
+            <span class="floor-badge">P${fl.floorNumber}</span>
+            <span class="floor-main">${leftWinHtml} ${mod ? `${mod.emoji} ${mod.name}` : buildable ? "＋ Construir" : "—"} ${rightWinHtml}</span>
+            <span class="floor-meta">${mod ? `Nv.${fl.level}${fl.reinforced ? "·🛡️" : ""}` : buildable ? "Libre" : ""}</span>
           </div>
         `;
       }).join("");
+
+      towerStackEl.innerHTML = spireHtml + floorsHtml;
     }
 
-    const bpEl = document.getElementById("cityBlueprints");
-    if (bpEl) {
-      bpEl.innerHTML = window.CityBuilder.BUILDINGS.map(b => `
-        <button type="button" class="blueprint-btn ${b.id === selectedBlueprintId ? "active" : ""}" data-action="select-blueprint" data-bp="${b.id}">
-          <div style="font-weight:700;">${b.emoji} ${b.name}</div>
-          <div class="muted" style="font-size:0.72rem;">1 Plano · ${b.costEur} € · +${b.popGain} hab</div>
+    const modListEl = document.getElementById("cityBlueprints");
+    if (modListEl) {
+      modListEl.innerHTML = window.CityBuilder.MODULES.map(m => `
+        <button type="button" class="blueprint-btn ${m.id === selectedModuleId ? "active" : ""}" data-action="select-blueprint" data-bp="${m.id}">
+          <div style="font-weight:700;">${m.emoji} ${m.name}</div>
+          <div class="muted" style="font-size:0.72rem;">1 Plano · ${m.costEur} € · +${m.popGain} hab</div>
         </button>
       `).join("");
     }
 
-    const tile = state.cityTiles[selectedTileIndex];
-    const currentB = tile?.buildingId ? window.CityBuilder.getBuilding(tile.buildingId) : null;
+    const floorObj = state.towerFloors[selectedFloorIndex];
+    const currentMod = floorObj?.moduleId ? window.CityBuilder.getModule(floorObj.moduleId) : null;
+    const buildable = window.CityBuilder.canPlaceAt(state.towerFloors, selectedFloorIndex);
     const selInfoEl = document.getElementById("selectedTileInfo");
-    if (selInfoEl) {
-      if (currentB) {
+
+    const allBuilt = highestBuilt === state.towerFloors.length - 1;
+    const spireActionHtml = allBuilt ? `
+      <div class="card-elevated mt-3" style="border-color:rgba(168,85,247,0.45);">
+        <div class="flex-between">
+          <div>
+            <strong>🗼 Expansión Infinita: Aguja Orbital (Nivel actual: ${state.spireLevel})</strong>
+            <p class="muted" style="font-size:0.8rem;">Añade +42 m de altura y prestigio infinito cada vez que subas la aguja.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-action="upgrade-spire">🚀 Subir Aguja (2 Planos + 5 €)</button>
+        </div>
+      </div>
+    ` : "";
+
+    if (selInfoEl && floorObj) {
+      const peeper = activeWindowPeepers[selectedFloorIndex];
+      const peeperText = peeper ? ` · En la ventana: ${peeper.person} mirando fuera.` : "";
+
+      if (currentMod) {
         selInfoEl.innerHTML = `
           <div class="flex-between">
             <div>
-              <strong>${currentB.emoji} ${currentB.name} (Nivel ${tile.level})</strong>
-              <p class="muted" style="font-size:0.8rem;">${currentB.desc}</p>
+              <strong>Planta ${floorObj.floorNumber} (${floorObj.floorNumber * 14} m): ${currentMod.emoji} ${currentMod.name} · Nivel ${floorObj.level}</strong>
+              <p class="muted" style="font-size:0.8rem;">${currentMod.desc}${floorObj.reinforced ? " · Reforzada (+14% estabilidad)." : ""}${peeperText}</p>
             </div>
             <div class="flex-gap">
-              <button type="button" class="btn btn-sm btn-primary" data-action="upgrade-tile">⬆ Mejorar (1 Plano)</button>
-              <button type="button" class="btn btn-sm btn-outline" data-action="demolish-tile">Demoler</button>
+              <button type="button" class="btn btn-sm btn-primary" data-action="upgrade-floor">⬆ Subir Nv (1 Plano)</button>
+              <button type="button" class="btn btn-sm btn-success" data-action="reinforce-floor" ${floorObj.reinforced ? "disabled" : ""}>🛡️ Reforzar (2 €)</button>
+              <button type="button" class="btn btn-sm btn-outline" data-action="demolish-floor">Demoler</button>
             </div>
           </div>
+          ${spireActionHtml}
         `;
-      } else {
-        const bp = window.CityBuilder.getBuilding(selectedBlueprintId);
+      } else if (buildable) {
+        const bp = window.CityBuilder.getModule(selectedModuleId);
         selInfoEl.innerHTML = `
           <div class="flex-between">
             <div>
-              <strong>Parcela #${selectedTileIndex + 1} libre</strong>
-              <p class="muted" style="font-size:0.8rem;">Listo para levantar: ${bp.emoji} ${bp.name} (${bp.costEur} € + 1 Plano).</p>
+              <strong>Planta ${floorObj.floorNumber} lista para levantar (${floorObj.floorNumber * 14} m)</strong>
+              <p class="muted" style="font-size:0.8rem;">Módulo elegido: ${bp.emoji} ${bp.name} (${bp.costEur} € + 1 Plano).</p>
             </div>
-            <button type="button" class="btn btn-sm btn-primary" data-action="build-tile">🏗️ Construir aquí</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="build-floor">🏗️ Levantar planta</button>
           </div>
+          ${spireActionHtml}
+        `;
+      } else {
+        selInfoEl.innerHTML = `
+          <div class="flex-between">
+            <div>
+              <strong>Planta ${floorObj.floorNumber} bloqueada por altura</strong>
+              <p class="muted" style="font-size:0.8rem;">Primero completa las plantas inferiores en orden (siguiente libre: Planta ${nextBuildableIdx + 1}).</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" data-action="select-floor" data-index="${nextBuildableIdx}">Ir a Planta ${nextBuildableIdx + 1}</button>
+          </div>
+          ${spireActionHtml}
         `;
       }
     }
@@ -658,23 +853,23 @@
       subjSelect.innerHTML = subjects.map(s => `<option value="${s.id}" ${s.id === currentSubjectId ? "selected" : ""}>${s.icon} ${s.name}</option>`).join("");
     }
 
-    if (!cityChallengeQuestion) pickCityChallengeQuestion();
+    if (!towerChallengeQuestion) pickTowerChallengeQuestion();
     const qBox = document.getElementById("cityQuestionBox");
-    if (qBox && cityChallengeQuestion) {
-      const cq = cityChallengeQuestion;
+    if (qBox && towerChallengeQuestion) {
+      const cq = towerChallengeQuestion;
       qBox.innerHTML = `
         <p style="font-weight:700; font-size:0.92rem;">${cq.q}</p>
         <div class="option-list">
           ${cq.options.map((opt, i) => {
             let cls = "option-btn";
-            if (cityChallengeAnswered) {
+            if (towerChallengeAnswered) {
               if (i === cq.answer) cls += " correct";
               else if (i === cq.selectedIdx && i !== cq.answer) cls += " wrong";
             }
-            return `<button type="button" class="${cls}" ${cityChallengeAnswered ? "disabled" : ""} data-action="answer-city" data-index="${i}">${opt}</button>`;
+            return `<button type="button" class="${cls}" ${towerChallengeAnswered ? "disabled" : ""} data-action="answer-city" data-index="${i}">${opt}</button>`;
           }).join("")}
         </div>
-        ${cityChallengeAnswered ? `
+        ${towerChallengeAnswered ? `
           <div class="feedback-panel mt-3">
             <div>${cq.explain || ""}</div>
             <button type="button" class="btn btn-sm btn-primary mt-3" data-action="next-city-challenge">Siguiente reto de obra →</button>
@@ -684,13 +879,36 @@
     }
   }
 
-  function buildOnSelectedTile() {
-    const tile = state.cityTiles[selectedTileIndex];
-    if (!tile || tile.buildingId) return;
-    const bp = window.CityBuilder.getBuilding(selectedBlueprintId);
+  function upgradeSpire() {
+    if (state.cityCredits < 2) {
+      toast("Necesitas 2 Planos para ampliar la Aguja Infinita.");
+      return;
+    }
+    if (state.euros < 5) {
+      toast("Necesitas 5,00 € para ampliar la Aguja Infinita.");
+      return;
+    }
+    state.cityCredits -= 2;
+    state.euros = +(state.euros - 5).toFixed(2);
+    state.spireLevel += 1;
+    state.xp += 60;
+    saveState();
+    toast(`¡Aguja Infinita subida a Nivel ${state.spireLevel}! +42 m y +60 XP`);
+    renderTowerBuilder();
+  }
+
+  function buildOnSelectedFloor() {
+    const idx = selectedFloorIndex;
+    const floor = state.towerFloors[idx];
+    if (!floor || floor.moduleId) return;
+    if (!window.CityBuilder.canPlaceAt(state.towerFloors, idx)) {
+      toast("Debes levantar primero las plantas anteriores.");
+      return;
+    }
+    const bp = window.CityBuilder.getModule(selectedModuleId);
     if (!bp) return;
     if (state.cityCredits < 1) {
-      toast("Necesitas al menos 1 Plano. ¡Responde bien al reto de la derecha!");
+      toast("Necesitas al menos 1 Plano. ¡Responde bien al reto!");
       return;
     }
     if (state.euros < bp.costEur) {
@@ -699,54 +917,77 @@
     }
     state.cityCredits -= 1;
     state.euros = +(state.euros - bp.costEur).toFixed(2);
-    tile.buildingId = bp.id;
-    tile.level = 1;
-    state.xp += 25;
+    floor.moduleId = bp.id;
+    floor.level = 1;
+    state.xp += 30;
+    if (idx + 1 < state.towerFloors.length) {
+      selectedFloorIndex = idx + 1;
+    }
     saveState();
-    toast(`¡${bp.name} construido en la parcela #${selectedTileIndex + 1}! +25 XP`);
-    renderCityBuilder();
+    toast(`¡Planta ${floor.floorNumber} (${bp.name}) levantada! +30 XP`);
+    renderTowerBuilder();
   }
 
-  function upgradeSelectedTile() {
-    const tile = state.cityTiles[selectedTileIndex];
-    if (!tile || !tile.buildingId) return;
+  function upgradeSelectedFloor() {
+    const floor = state.towerFloors[selectedFloorIndex];
+    if (!floor || !floor.moduleId) return;
     if (state.cityCredits < 1) {
-      toast("Necesitas 1 Plano para mejorar este edificio.");
+      toast("Necesitas 1 Plano para subir el nivel de esta planta.");
       return;
     }
     state.cityCredits -= 1;
-    tile.level += 1;
-    state.xp += 20;
+    floor.level += 1;
+    state.xp += 22;
     saveState();
-    toast(`¡Edificio subido a Nivel ${tile.level}! +20 XP`);
-    renderCityBuilder();
+    toast(`¡Planta ${floor.floorNumber} subida a Nivel ${floor.level}! +22 XP`);
+    renderTowerBuilder();
   }
 
-  function demolishSelectedTile() {
-    const tile = state.cityTiles[selectedTileIndex];
-    if (!tile || !tile.buildingId) return;
-    tile.buildingId = null;
-    tile.level = 0;
+  function reinforceSelectedFloor() {
+    const floor = state.towerFloors[selectedFloorIndex];
+    if (!floor || !floor.moduleId || floor.reinforced) return;
+    if (state.euros < 2) {
+      toast("Necesitas 2,00 € para reforzar la estructura.");
+      return;
+    }
+    state.euros = +(state.euros - 2).toFixed(2);
+    floor.reinforced = true;
+    state.xp += 15;
     saveState();
-    toast("Parcela despejada.");
-    renderCityBuilder();
+    toast(`¡Planta ${floor.floorNumber} reforzada! Mayor estabilidad.`);
+    renderTowerBuilder();
   }
 
-  function answerCityChallenge(idx) {
-    if (cityChallengeAnswered || !cityChallengeQuestion) return;
-    cityChallengeAnswered = true;
-    cityChallengeQuestion.selectedIdx = idx;
-    if (idx === cityChallengeQuestion.answer) {
-      rewardCorrectAnswer(currentSubjectId, 0.5, 15, 1);
-      toast("¡Obra aprobada! +1 Plano de Ciudad · +0,50 € · +15 XP");
+  function demolishSelectedFloor() {
+    const floor = state.towerFloors[selectedFloorIndex];
+    if (!floor || !floor.moduleId) return;
+    const highest = window.CityBuilder.getHighestBuiltIndex(state.towerFloors);
+    if (selectedFloorIndex !== highest) {
+      toast("Solo puedes demoler la planta más alta actual para no dejar huecos.");
+      return;
+    }
+    floor.moduleId = null;
+    floor.level = 0;
+    floor.reinforced = false;
+    saveState();
+    toast(`Planta ${floor.floorNumber} desmontada.`);
+    renderTowerBuilder();
+  }
+
+  function answerTowerChallenge(idx) {
+    if (towerChallengeAnswered || !towerChallengeQuestion) return;
+    towerChallengeAnswered = true;
+    towerChallengeQuestion.selectedIdx = idx;
+    if (idx === towerChallengeQuestion.answer) {
+      const r = rewardCorrectAnswer(currentSubjectId, 0.5, 15, 1);
+      toast(`¡Aprobado! +1 Plano · +${r.totalEur.toFixed(2).replace(".", ",")} € · +${r.totalXp} XP`);
     } else {
       recordWrongAnswer(currentSubjectId);
       toast("No ha sumado plano esta vez. ¡Revisa y prueba otra!");
     }
-    renderCityBuilder();
+    renderTowerBuilder();
   }
 
-  // --- SHOP & REWARDS ---
   function renderShop() {
     const themesBox = document.getElementById("shopThemesGrid");
     if (themesBox) {
@@ -840,7 +1081,6 @@
     toast(`¡Vale canjeado: "${v.title}"! Enseñadlo en casa.`);
   }
 
-  // --- PROFILE & EXPORT/IMPORT ---
   function openProfileModal() {
     const modal = document.getElementById("profileModal");
     if (!modal) return;
@@ -884,10 +1124,15 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        state = { ...defaultState(), ...parsed };
+        state = {
+          ...defaultState(),
+          ...parsed,
+          spireLevel: Math.max(0, Number(parsed.spireLevel || 0)),
+          towerFloors: normalizeFloors(parsed.towerFloors || parsed.cityTiles)
+        };
         saveState();
         renderDashboard();
-        renderCityBuilder();
+        renderTowerBuilder();
         toast("Progreso importado correctamente.");
       } catch {
         toast("El archivo JSON no es válido.");
@@ -900,7 +1145,7 @@
     state = defaultState();
     saveState();
     renderDashboard();
-    renderCityBuilder();
+    renderTowerBuilder();
     toast("Progreso reiniciado.");
   }
 
@@ -928,7 +1173,7 @@
     } else if (action === "open-subject") {
       openSubject(target.dataset.subj);
     } else if (action === "go-city") {
-      goCityWithSubject(target.dataset.subj);
+      goTowerWithSubject(target.dataset.subj);
     } else if (action === "select-topic") {
       selectTopic(Number(target.dataset.index));
     } else if (action === "set-mode") {
@@ -958,23 +1203,42 @@
     } else if (action === "restart-exam") {
       startTopicExam();
       renderSubjectWorkspace();
-    } else if (action === "select-tile") {
-      selectedTileIndex = Number(target.dataset.index);
-      renderCityBuilder();
+    } else if (action === "select-floor") {
+      selectedFloorIndex = Number(target.dataset.index);
+      renderTowerBuilder();
+    } else if (action === "rotate-tower") {
+      const dir = target.dataset.dir;
+      if (dir === "left") towerYaw -= 14;
+      if (dir === "right") towerYaw += 14;
+      if (dir === "up") towerPitch = Math.min(24, towerPitch + 5);
+      if (dir === "down") towerPitch = Math.max(0, towerPitch - 5);
+      if (dir === "reset") { towerYaw = -22; towerPitch = 10; }
+      renderTowerBuilder();
+    } else if (action === "step-time") {
+      simMinutes = (simMinutes + 180) % 1440;
+      updateAmbientLife();
+      renderTowerBuilder();
+    } else if (action === "toggle-auto-cycle") {
+      autoCycleEnabled = !autoCycleEnabled;
+      renderTowerBuilder();
     } else if (action === "select-blueprint") {
-      selectedBlueprintId = target.dataset.bp;
-      renderCityBuilder();
-    } else if (action === "build-tile") {
-      buildOnSelectedTile();
-    } else if (action === "upgrade-tile") {
-      upgradeSelectedTile();
-    } else if (action === "demolish-tile") {
-      demolishSelectedTile();
+      selectedModuleId = target.dataset.bp;
+      renderTowerBuilder();
+    } else if (action === "build-floor") {
+      buildOnSelectedFloor();
+    } else if (action === "upgrade-floor") {
+      upgradeSelectedFloor();
+    } else if (action === "reinforce-floor") {
+      reinforceSelectedFloor();
+    } else if (action === "demolish-floor") {
+      demolishSelectedFloor();
+    } else if (action === "upgrade-spire") {
+      upgradeSpire();
     } else if (action === "answer-city") {
-      answerCityChallenge(Number(target.dataset.index));
+      answerTowerChallenge(Number(target.dataset.index));
     } else if (action === "next-city-challenge") {
-      pickCityChallengeQuestion();
-      renderCityBuilder();
+      pickTowerChallengeQuestion();
+      renderTowerBuilder();
     } else if (action === "buy-theme") {
       buyTheme(target.dataset.theme, Number(target.dataset.cost));
     } else if (action === "equip-theme") {
@@ -989,8 +1253,8 @@
   document.addEventListener("change", (event) => {
     if (event.target && event.target.id === "citySubjectSelect") {
       currentSubjectId = event.target.value;
-      pickCityChallengeQuestion();
-      renderCityBuilder();
+      pickTowerChallengeQuestion();
+      renderTowerBuilder();
     } else if (event.target && event.target.id === "importJsonInput") {
       importProgress(event);
     }
@@ -999,6 +1263,8 @@
   function init() {
     renderHUD();
     renderDashboard();
+    updateAmbientLife();
+    setInterval(updateAmbientLife, 2600);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }

@@ -15,7 +15,7 @@
         <div class="brand-badge">4E</div>
         <div>
           <div class="brand-title">Academia 4ESO</div>
-          <div class="brand-sub">Estudio activo · Generador infinito · Ciudad urbana · Tienda en €</div>
+          <div class="brand-sub">Estudio activo · Generador infinito · Torre 3D Viva · Tienda en €</div>
         </div>
       </div>
 
@@ -33,7 +33,7 @@
     <nav class="nav-tabs" aria-label="Navegación principal">
       <button type="button" class="nav-tab active" data-view="dashboard" data-action="switch-view">📚 Asignaturas</button>
       <button type="button" class="nav-tab" data-view="subject" data-action="switch-view">🧠 Taller de Estudio</button>
-      <button type="button" class="nav-tab" data-view="city" data-action="switch-view">🏙️ Ciudad 4ESO</button>
+      <button type="button" class="nav-tab" data-view="city" data-action="switch-view">🏙️ Torre 3D 4ESO</button>
       <button type="button" class="nav-tab" data-view="shop" data-action="switch-view">🛒 Tienda & Vales</button>
     </nav>
 
@@ -58,8 +58,17 @@
     <section id="view-city" class="view-section">
       <div class="flex-between mb-3">
         <div>
-          <h2 style="font-size:1.25rem; font-weight:800;">🏙️ Distrito Urbano 4ESO</h2>
-          <p class="muted" style="font-size:0.86rem;">Resuelve preguntas para ganar <strong>Planos</strong> y levanta tu ciudad moderna (Lofts, Labs, Skate Park, Sound Hub, Solar Grid, Sky Campus).</p>
+          <h2 style="font-size:1.25rem; font-weight:800;">🏙️ Rascacielos 3D Infinito</h2>
+          <p class="muted" style="font-size:0.86rem;">Sube hasta 24 plantas y amplía la <strong>Aguja Infinita</strong> sin límite: con ciclo automático día/noche, luces en ventanas, vecinos asomados y aves en el cielo.</p>
+        </div>
+      </div>
+
+      <div class="tower-how-to">
+        <strong>¿Cómo funciona la torre viva?</strong>
+        <div class="tower-rules-grid">
+          <div class="tower-rule-chip"><strong>1. Gana Planos:</strong> Responde bien al reto de la derecha (o en Práctica / Simulacro).</div>
+          <div class="tower-rule-chip"><strong>2. Sube sin techo:</strong> Completa las 24 plantas y luego mejora la Aguja Infinita (+42 m por nivel).</div>
+          <div class="tower-rule-chip"><strong>3. Vida y horario:</strong> Cambia el cielo (amanecer, día, atardecer, noche), se encienden ventanas, asoman vecinos y vuelan aves.</div>
         </div>
       </div>
 
@@ -67,13 +76,33 @@
 
       <div class="city-layout">
         <div class="card">
-          <div id="cityGrid" class="city-grid"></div>
+          <div id="towerViewport" class="tower-viewport" data-sky="day">
+            <div id="towerBirdsLayer" class="tower-birds-layer"></div>
+            <div class="tower-camera-bar">
+              <span class="badge-pill">Vista 3D Viva</span>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-outline" data-action="step-time" title="Avanzar 3 horas">🕒 +3h</button>
+                <button id="toggleCycleBtn" type="button" class="btn btn-sm btn-outline" data-action="toggle-auto-cycle">⏸ Ciclo Auto: ON</button>
+                <button type="button" class="btn btn-sm btn-outline" data-action="rotate-tower" data-dir="left" title="Girar izquierda">↺</button>
+                <button type="button" class="btn btn-sm btn-outline" data-action="rotate-tower" data-dir="right" title="Girar derecha">↻</button>
+                <button type="button" class="btn btn-sm btn-outline" data-action="rotate-tower" data-dir="up" title="Inclinar arriba">↑</button>
+                <button type="button" class="btn btn-sm btn-outline" data-action="rotate-tower" data-dir="down" title="Inclinar abajo">↓</button>
+                <button type="button" class="btn btn-sm btn-outline" data-action="rotate-tower" data-dir="reset">Centrar</button>
+              </div>
+            </div>
+
+            <div class="tower-scene">
+              <div id="tower3DStack" class="tower-3d-stack"></div>
+            </div>
+            <div class="tower-base-pad"></div>
+          </div>
+
           <div id="selectedTileInfo" class="card-elevated mt-3"></div>
         </div>
 
         <div class="card">
-          <h3 style="font-size:1rem; font-weight:700;">📐 Planos de Construcción</h3>
-          <p class="muted mt-2 mb-3" style="font-size:0.8rem;">Selecciona un edificio y haz clic en una parcela libre de la cuadrícula.</p>
+          <h3 style="font-size:1rem; font-weight:700;">📐 Módulos de Planta</h3>
+          <p class="muted mt-2 mb-3" style="font-size:0.8rem;">Elige el módulo para la siguiente planta libre o selecciona una planta ya construida para mejorarla o reforzarla.</p>
           <div id="cityBlueprints" class="blueprint-list"></div>
 
           <hr style="border:none; border-top:1px solid var(--border-subtle); margin:14px 0;" />

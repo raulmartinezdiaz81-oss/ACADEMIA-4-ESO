@@ -641,10 +641,34 @@ input:focus, select:focus, textarea:focus {
   overflow-wrap: anywhere;
 }
 
-/* --- CIUDAD URBANA --- */
+/* --- RASCACIELOS 3D INFINITO --- */
+.tower-how-to {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.84rem;
+}
+
+.tower-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tower-rule-chip {
+  background: rgba(9, 13, 22, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+
 .city-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 18px;
   align-items: start;
   min-width: 0;
@@ -656,7 +680,7 @@ input:focus, select:focus, textarea:focus {
 
 .city-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
   gap: 10px;
   margin-bottom: 14px;
   min-width: 0;
@@ -679,82 +703,208 @@ input:focus, select:focus, textarea:focus {
 
 .city-stat-val {
   font-family: var(--font-mono);
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-size: clamp(0.96rem, 1.45vw, 1.08rem);
   font-weight: 800;
   margin-top: 2px;
   overflow-wrap: anywhere;
 }
 
-.city-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(4px, 0.9vw, 8px);
-  background: #070b12;
-  padding: clamp(8px, 1.4vw, 12px);
+.tower-viewport {
+  position: relative;
+  perspective: 900px;
+  background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.24), rgba(14, 116, 144, 0.14) 48%, rgba(7, 11, 18, 0.96) 85%);
+  border: 1px solid rgba(34, 211, 238, 0.28);
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  width: 100%;
-  max-width: 640px;
-  margin-inline: auto;
-}
-
-.city-tile {
-  aspect-ratio: 1 / 1;
-  min-width: 0;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #101928, #0c131f);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 14px 12px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  padding: 3px;
-  text-align: center;
-  position: relative;
+  gap: 10px;
   overflow: hidden;
+  transition: background 0.6s ease;
 }
 
-.city-tile:hover {
-  transform: scale(1.03);
-  border-color: var(--accent-primary);
-  z-index: 2;
+.tower-viewport[data-sky="dawn"] {
+  background: radial-gradient(circle at 50% 18%, rgba(251, 146, 60, 0.34), rgba(168, 85, 247, 0.18) 52%, rgba(12, 17, 29, 0.96) 88%);
 }
 
-.city-tile.selected {
-  border-color: var(--accent-tertiary);
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45);
+.tower-viewport[data-sky="day"] {
+  background: radial-gradient(circle at 50% 14%, rgba(125, 211, 252, 0.36), rgba(37, 99, 235, 0.22) 55%, rgba(10, 22, 42, 0.94) 90%);
 }
 
-.city-tile.built {
-  background: linear-gradient(145deg, #172740, #111c30);
-  border-color: rgba(34, 211, 238, 0.35);
+.tower-viewport[data-sky="sunset"] {
+  background: radial-gradient(circle at 50% 20%, rgba(244, 63, 94, 0.36), rgba(245, 158, 11, 0.24) 52%, rgba(15, 10, 24, 0.96) 88%);
 }
 
-.city-tile-emoji {
-  font-size: clamp(1rem, 2.4vw, 1.45rem);
-  line-height: 1.1;
+.tower-viewport[data-sky="night"] {
+  background: radial-gradient(circle at 50% 12%, rgba(99, 102, 241, 0.24), rgba(15, 23, 42, 0.92) 55%, rgba(4, 7, 14, 0.99) 92%);
 }
 
-.city-tile-lvl {
+.tower-birds-layer {
   position: absolute;
-  top: 3px;
-  right: 4px;
+  inset: 44px 0 24px 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sky-bird {
+  position: absolute;
+  font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+  transition: left 2.4s linear, top 2.4s ease, transform 0.3s ease;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.sky-bird.flip {
+  transform: scaleX(-1);
+}
+
+.tower-camera-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.tower-scene {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 14px 8px 10px;
+  display: flex;
+  justify-content: center;
+  scrollbar-width: thin;
+}
+
+.tower-3d-stack {
+  width: min(100%, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease;
+}
+
+.tower-spire-3d {
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.35));
+  border: 1px solid rgba(216, 180, 254, 0.6);
   font-family: var(--font-mono);
-  font-size: clamp(0.55rem, 1vw, 0.65rem);
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f5d0fe;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+}
+
+.tower-floor-3d {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(90deg, rgba(16, 25, 40, 0.88), rgba(28, 42, 68, 0.94));
+  box-shadow: 0 5px 0 rgba(5, 8, 15, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 0;
+}
+
+.tower-floor-3d:hover {
+  transform: translateX(3px);
+  border-color: var(--accent-primary);
+}
+
+.tower-floor-3d.built {
+  background: linear-gradient(120deg, rgba(34, 211, 238, 0.2), rgba(22, 32, 51, 0.96) 45%, rgba(168, 85, 247, 0.2));
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.tower-floor-3d.built.lit {
+  box-shadow: 0 5px 0 rgba(5, 8, 15, 0.85), 0 0 12px rgba(253, 224, 71, 0.22);
+}
+
+.win-pane {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.65);
+  font-size: 0.72rem;
+}
+
+.win-pane.on {
+  background: rgba(254, 240, 138, 0.28);
+  box-shadow: 0 0 8px rgba(253, 224, 71, 0.45);
+}
+
+.tower-floor-3d.reinforced {
+  box-shadow: 0 5px 0 rgba(5, 8, 15, 0.85), 0 0 0 1px rgba(16, 185, 129, 0.55);
+}
+
+.tower-floor-3d.next-slot {
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.tower-floor-3d.locked-slot {
+  opacity: 0.42;
+  background: rgba(10, 15, 25, 0.55);
+}
+
+.tower-floor-3d.selected {
+  border-color: var(--accent-tertiary);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.55), 0 6px 14px rgba(0, 0, 0, 0.45);
+  transform: translateX(4px);
+}
+
+.floor-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(9, 13, 22, 0.65);
   color: var(--accent-primary);
 }
 
-.city-tile-name {
-  font-size: clamp(0.56rem, 1.1vw, 0.66rem);
-  color: var(--text-muted);
-  margin-top: 2px;
+.floor-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
+}
+
+.floor-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tower-base-pad {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 340px);
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.55), rgba(168, 85, 247, 0.55), transparent);
+  filter: blur(1px);
 }
 
 .blueprint-list {
@@ -901,14 +1051,14 @@ input:focus, select:focus, textarea:focus {
   min-width: 0;
 }
 
-/* --- TABLET Y MÓVIL VERTICAL --- */
+/* --- MÓVIL / VERTICAL --- */
 @media (max-width: 920px) {
   .city-layout {
     grid-template-columns: 1fr;
   }
 
-  .city-grid {
-    max-width: 520px;
+  .tower-scene {
+    max-height: 330px;
   }
 }
 
@@ -946,14 +1096,8 @@ input:focus, select:focus, textarea:focus {
     white-space: nowrap;
   }
 
-  .city-grid {
-    gap: 4px;
-    padding: 8px;
-    max-width: 100%;
-  }
-
-  .city-tile {
-    border-radius: 7px;
+  .tower-scene {
+    max-height: 280px;
   }
 
   .toast-container {
@@ -963,7 +1107,7 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
-/* --- PANTALLAS HORIZONTALES BAJAS (móvil / tablet apaisado) --- */
+/* --- HORIZONTAL BAJA --- */
 @media (orientation: landscape) and (max-height: 540px) {
   .app-shell {
     padding: 8px 14px calc(32px + env(safe-area-inset-bottom));
@@ -1005,14 +1149,12 @@ input:focus, select:focus, textarea:focus {
   }
 
   .city-layout {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 12px;
   }
 
-  .city-grid {
-    max-width: min(360px, 62dvh);
-    gap: 5px;
-    padding: 8px;
+  .tower-scene {
+    max-height: 220px;
   }
 
   .modal-card {
