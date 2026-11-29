@@ -1,4 +1,4 @@
-const CACHE_NAME = 'academia-4eso-v1';
+const CACHE_NAME = 'academia-4eso-v2';
 const CORE_ASSETS = [
   './',
   './index.html',

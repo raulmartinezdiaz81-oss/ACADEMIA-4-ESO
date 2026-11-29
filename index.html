@@ -10,15 +10,11 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top HUD -->
     <header class="topbar">
       <div class="brand-group">
         <div class="brand-badge">4E</div>
         <div>
-          <div class="brand-title">
-            Academia 4ESO
-            <span class="brand-pill">GitHub Ready</span>
-          </div>
+          <div class="brand-title">Academia 4ESO</div>
           <div class="brand-sub">Estudio activo · Generador infinito · Ciudad urbana · Tienda en €</div>
         </div>
       </div>
@@ -27,37 +23,32 @@
         <div class="hud-chip euros">💶 <span id="hudEuros" class="mono">10,00 €</span></div>
         <div class="hud-chip xp">⚡ <span id="hudXp" class="mono">Nv.1 · 0 XP</span></div>
         <div class="hud-chip streak">🔥 <span id="hudStreak" class="mono">1d racha</span></div>
-        <button class="profile-btn" onclick="window.App.openProfileModal()">
+        <button type="button" class="profile-btn" data-action="open-profile">
           <span id="hudAvatar" class="avatar-mini">⚡</span>
           <span id="hudStudentName">Estudiante 4.º ESO</span>
         </button>
       </div>
     </header>
 
-    <!-- Navigation -->
     <nav class="nav-tabs" aria-label="Navegación principal">
-      <button class="nav-tab active" data-view="dashboard" onclick="window.App.switchView('dashboard')">📚 Asignaturas</button>
-      <button class="nav-tab" data-view="subject" onclick="window.App.switchView('subject')">🧠 Taller de Estudio</button>
-      <button class="nav-tab" data-view="city" onclick="window.App.switchView('city')">🏙️ Ciudad 4ESO</button>
-      <button class="nav-tab" data-view="shop" onclick="window.App.switchView('shop')">🛒 Tienda & Vales</button>
-      <button class="nav-tab" data-view="videos" onclick="window.App.switchView('videos')">🎬 Recursos & Vídeos</button>
+      <button type="button" class="nav-tab active" data-view="dashboard" data-action="switch-view">📚 Asignaturas</button>
+      <button type="button" class="nav-tab" data-view="subject" data-action="switch-view">🧠 Taller de Estudio</button>
+      <button type="button" class="nav-tab" data-view="city" data-action="switch-view">🏙️ Ciudad 4ESO</button>
+      <button type="button" class="nav-tab" data-view="shop" data-action="switch-view">🛒 Tienda & Vales</button>
+      <button type="button" class="nav-tab" data-view="videos" data-action="switch-view">🎬 Recursos & Vídeos</button>
     </nav>
 
-    <!-- View 1: Subjects Dashboard -->
     <section id="view-dashboard" class="view-section active">
       <div id="quickSummaryStats" class="grid-3 mb-3"></div>
-
       <div class="flex-between mb-3">
         <div>
           <h2 style="font-size:1.25rem; font-weight:800;">Temario de 4.º de la ESO</h2>
           <p class="muted" style="font-size:0.86rem;">Elige una asignatura para estudiar con modo Ocultar/Ver, practicar o hacer simulacros.</p>
         </div>
       </div>
-
       <div id="subjectsGrid" class="grid-4"></div>
     </section>
 
-    <!-- View 2: Subject Workspace -->
     <section id="view-subject" class="view-section">
       <div id="workspaceHeader" class="workspace-top"></div>
       <div id="topicPills" class="topic-pills"></div>
@@ -65,7 +56,6 @@
       <div id="workspaceBody"></div>
     </section>
 
-    <!-- View 3: City Builder 4ESO -->
     <section id="view-city" class="view-section">
       <div class="flex-between mb-3">
         <div>
@@ -91,14 +81,13 @@
 
           <div class="flex-between mb-2">
             <h4 style="font-size:0.95rem; font-weight:700;">🎯 Reto para ganar Planos</h4>
-            <select id="citySubjectSelect" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="window.App.changeCitySubject(this.value)"></select>
+            <select id="citySubjectSelect" style="width:auto; padding:6px 10px; font-size:0.82rem;"></select>
           </div>
           <div id="cityQuestionBox" class="card-elevated mt-2"></div>
         </div>
       </div>
     </section>
 
-    <!-- View 4: Shop & Vouchers -->
     <section id="view-shop" class="view-section">
       <div class="grid-2">
         <div class="card">
@@ -117,14 +106,13 @@
             <div class="flex-gap">
               <input id="newVoucherTitle" type="text" placeholder="Ej: Elegir cena del viernes" style="flex:2;" />
               <input id="newVoucherCost" type="number" min="1" value="10" style="width:90px;" />
-              <button class="btn btn-primary btn-sm" onclick="window.App.addCustomVoucher()">Añadir</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="add-voucher">Añadir</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- View 5: Videos & Resources -->
     <section id="view-videos" class="view-section">
       <div class="card mb-3">
         <h3 style="font-size:1.05rem; font-weight:800;" class="mb-2">+ Guardar enlace o vídeo de repaso</h3>
@@ -134,18 +122,17 @@
           <input id="vidUrlInput" type="url" placeholder="https://..." />
           <input id="vidNoteInput" type="text" placeholder="Nota corta (opcional)" />
         </div>
-        <button class="btn btn-primary mt-3" onclick="window.App.addVideoResource()">Guardar recurso</button>
+        <button type="button" class="btn btn-primary mt-3" data-action="add-video">Guardar recurso</button>
       </div>
       <div id="videosGrid" class="grid-3"></div>
     </section>
   </div>
 
-  <!-- Profile & Backup Modal -->
-  <div id="profileModal" class="modal-backdrop" onclick="if(event.target===this) window.App.closeProfileModal()">
-    <div class="modal-card">
+  <div id="profileModal" class="modal-backdrop" data-action="close-profile">
+    <div class="modal-card" onclick="event.stopPropagation()">
       <div class="flex-between mb-3">
         <h3 style="font-size:1.15rem; font-weight:800;">Perfil y Copia de Seguridad</h3>
-        <button class="btn btn-sm btn-outline" onclick="window.App.closeProfileModal()">✕</button>
+        <button type="button" class="btn btn-sm btn-outline" data-action="close-profile">✕</button>
       </div>
 
       <label class="muted" style="font-size:0.82rem;">Nombre visible</label>
@@ -157,25 +144,24 @@
       <div class="card-elevated">
         <div style="font-weight:700; font-size:0.9rem;" class="mb-2">Datos locales (JSON)</div>
         <div class="flex-gap">
-          <button class="btn btn-sm btn-outline" onclick="window.App.exportProgress()">⬇ Exportar JSON</button>
+          <button type="button" class="btn btn-sm btn-outline" data-action="export-progress">⬇ Exportar JSON</button>
           <label class="btn btn-sm btn-outline" style="cursor:pointer;">
             ⬆ Importar JSON
-            <input type="file" accept="application/json" style="display:none;" onchange="window.App.importProgress(event)" />
+            <input id="importJsonInput" type="file" accept="application/json" style="display:none;" />
           </label>
-          <button class="btn btn-sm btn-outline" style="color:#fca5a5;" onclick="window.App.resetAllProgress()">Reiniciar todo</button>
+          <button type="button" class="btn btn-sm btn-outline" style="color:#fca5a5;" data-action="reset-progress">Reiniciar todo</button>
         </div>
       </div>
 
       <div class="flex-between mt-4">
         <span></span>
-        <button class="btn btn-primary" onclick="window.App.saveProfileModal()">Guardar cambios</button>
+        <button type="button" class="btn btn-primary" data-action="save-profile">Guardar cambios</button>
       </div>
     </div>
   </div>
 
   <div id="toastContainer" class="toast-container"></div>
 
-  <!-- Subject modules in dedicated folder -->
   <script src="asignaturas/matematicas.js"></script>
   <script src="asignaturas/lengua.js"></script>
   <script src="asignaturas/valenciano.js"></script>
@@ -185,7 +171,6 @@
   <script src="asignaturas/historia.js"></script>
   <script src="asignaturas/fopp.js"></script>
 
-  <!-- Core app & city builder -->
   <script src="city-builder.js"></script>
   <script src="app.js"></script>
 </body>

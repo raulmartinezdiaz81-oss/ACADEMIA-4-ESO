@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "academia_4eso_state_v1";
+  const STORAGE_KEY = "academia_4eso_state_v2";
 
   const AVATARS = ["🦊", "🎧", "⚡", "🪐", "🎮", "🔥", "🌙", "🧠"];
   const THEMES = [
@@ -60,21 +60,18 @@
   let currentView = "dashboard";
   let currentSubjectId = "matematicas";
   let currentTopicIndex = 0;
-  let currentMode = "study"; // 'study' | 'practice' | 'exam'
+  let currentMode = "study";
   let allHidden = false;
 
-  // Practice / Exam runtime state
   let activeQuestion = null;
   let answeredCurrent = false;
   let hintVisible = false;
 
-  // Exam runtime state
   let examQuestions = [];
   let examIndex = 0;
   let examScore = 0;
   let examFinished = false;
 
-  // City builder runtime state
   let selectedTileIndex = 0;
   let selectedBlueprintId = window.CityBuilder.BUILDINGS[0].id;
   let cityChallengeQuestion = null;
@@ -85,7 +82,13 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
-      return { ...defaultState(), ...parsed };
+      return {
+        ...defaultState(),
+        ...parsed,
+        cityTiles: Array.isArray(parsed.cityTiles) && parsed.cityTiles.length === window.CityBuilder.GRID_SIZE
+          ? parsed.cityTiles
+          : window.CityBuilder.createEmptyTiles()
+      };
     } catch {
       return defaultState();
     }
@@ -133,7 +136,7 @@
 
     if (nameEl) nameEl.textContent = state.studentName;
     if (avatarEl) avatarEl.textContent = state.avatar;
-    if (eurosEl) eurosEl.textContent = `${state.euros.toFixed(2).replace(".", ",")} €`;
+    if (eurosEl) eurosEl.textContent = `${Number(state.euros || 0).toFixed(2).replace(".", ",")} €`;
     if (xpEl) xpEl.textContent = `Nv.${lvl.level} · ${state.xp} XP`;
     if (streakEl) streakEl.textContent = `${state.streak}d racha`;
   }
@@ -178,7 +181,7 @@
     grid.innerHTML = subjects.map(subj => {
       const m = getSubjectMastery(subj);
       return `
-        <div class="card subject-card" style="--subj-color:${subj.color}" onclick="window.App.openSubject('${subj.id}')">
+        <div class="card subject-card" style="--subj-color:${subj.color}" data-action="open-subject" data-subj="${subj.id}">
           <div>
             <div class="subj-header">
               <div class="subj-icon">${subj.icon}</div>
@@ -232,6 +235,8 @@
     currentTopicIndex = 0;
     currentMode = "study";
     allHidden = false;
+    activeQuestion = null;
+    examQuestions = [];
     switchView("subject");
   }
 
@@ -260,7 +265,7 @@
     if (headerEl) {
       headerEl.innerHTML = `
         <div class="flex-gap">
-          <button class="btn btn-outline btn-sm" onclick="window.App.switchView('dashboard')">← Asignaturas</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="switch-view" data-view="dashboard">← Asignaturas</button>
           <span style="font-size:1.5rem;">${subj.icon}</span>
           <div>
             <h2 style="font-size:1.25rem; font-weight:800;">${subj.name}</h2>
@@ -268,7 +273,7 @@
           </div>
         </div>
         <div class="flex-gap">
-          <button class="btn btn-success btn-sm" onclick="window.App.goCityWithSubject('${subj.id}')">🏙️ Construir Ciudad con este tema</button>
+          <button type="button" class="btn btn-success btn-sm" data-action="go-city" data-subj="${subj.id}">🏙️ Construir Ciudad con este tema</button>
         </div>
       `;
     }
@@ -276,7 +281,7 @@
     const pillsEl = document.getElementById("topicPills");
     if (pillsEl) {
       pillsEl.innerHTML = topics.map((t, idx) => `
-        <button class="topic-pill ${idx === currentTopicIndex ? "active" : ""}" onclick="window.App.selectTopic(${idx})">
+        <button type="button" class="topic-pill ${idx === currentTopicIndex ? "active" : ""}" data-action="select-topic" data-index="${idx}">
           ${t.title}
         </button>
       `).join("");
@@ -285,9 +290,9 @@
     const modeBar = document.getElementById("modeBar");
     if (modeBar) {
       modeBar.innerHTML = `
-        <button class="btn ${currentMode === "study" ? "btn-primary" : "btn-outline"}" onclick="window.App.setMode('study')">👁️ Modo Estudio (Ocultar / Ver)</button>
-        <button class="btn ${currentMode === "practice" ? "btn-primary" : "btn-outline"}" onclick="window.App.setMode('practice')">⚡ Práctica Infinita (+€ & Planos)</button>
-        <button class="btn ${currentMode === "exam" ? "btn-primary" : "btn-outline"}" onclick="window.App.setMode('exam')">📝 Simulacro del Tema (5 preg.)</button>
+        <button type="button" class="btn ${currentMode === "study" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="study">👁️ Modo Estudio (Ocultar / Ver)</button>
+        <button type="button" class="btn ${currentMode === "practice" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="practice">⚡ Práctica Infinita (+€ & Planos)</button>
+        <button type="button" class="btn ${currentMode === "exam" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="exam">📝 Simulacro del Tema (5 preg.)</button>
       `;
     }
 
@@ -310,9 +315,9 @@
 
   function renderStudyMode(container, subj, topic) {
     const cards = topic.flashcards || [];
-    const speakBtn = subj.id === "ingles_oral" || subj.id === "ingles"
-      ? `<button class="btn btn-sm btn-outline" onclick="window.App.speakText('${escapeForJs(topic.summary)}', 'en-GB')">🔊 Escuchar resumen (EN)</button>`
-      : `<button class="btn btn-sm btn-outline" onclick="window.App.speakText('${escapeForJs(topic.summary)}', 'es-ES')">🔊 Escuchar resumen</button>`;
+    const isEnglish = subj.id === "ingles_oral" || subj.id === "ingles";
+    const speakLang = isEnglish ? "en-GB" : "es-ES";
+    const speakLabel = isEnglish ? "🔊 Escuchar resumen (EN)" : "🔊 Escuchar resumen";
 
     let speakingBlock = "";
     if (Array.isArray(topic.speakingPrompts) && topic.speakingPrompts.length) {
@@ -320,14 +325,14 @@
         <div class="card mt-4">
           <h4 style="font-weight:700; color:var(--accent-tertiary);">🎙️ Tarjetas de Speaking / Oral</h4>
           <div class="grid-2 mt-3">
-            ${topic.speakingPrompts.map(sp => `
+            ${topic.speakingPrompts.map((sp, spIdx) => `
               <div class="card-elevated">
                 <div style="font-weight:700; font-size:0.92rem;">${sp.title}</div>
                 <p class="mt-2" style="font-style:italic; font-size:0.88rem;">"${sp.text}"</p>
                 <div class="muted mt-2" style="font-size:0.78rem;">💡 ${sp.tip}</div>
                 <div class="flex-gap mt-3">
-                  <button class="btn btn-sm btn-primary" onclick="window.App.speakText('${escapeForJs(sp.text)}', 'en-GB', 0.95)">▶ Audio normal</button>
-                  <button class="btn btn-sm btn-outline" onclick="window.App.speakText('${escapeForJs(sp.text)}', 'en-GB', 0.72)">🐢 Lento</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-action="speak-prompt" data-prompt="${spIdx}" data-rate="0.95">▶ Audio normal</button>
+                  <button type="button" class="btn btn-sm btn-outline" data-action="speak-prompt" data-prompt="${spIdx}" data-rate="0.72">🐢 Lento</button>
                 </div>
               </div>
             `).join("")}
@@ -344,8 +349,8 @@
             <p class="muted mt-2" style="font-size:0.9rem;">${topic.summary}</p>
           </div>
           <div class="flex-gap">
-            ${speakBtn}
-            <button class="btn btn-sm btn-outline" onclick="window.App.toggleAllSecretCards()">
+            <button type="button" class="btn btn-sm btn-outline" data-action="speak-summary" data-lang="${speakLang}">${speakLabel}</button>
+            <button type="button" class="btn btn-sm btn-outline" data-action="toggle-all-secrets">
               ${allHidden ? "👁️ Mostrar todas" : "🙈 Ocultar todas"}
             </button>
           </div>
@@ -357,9 +362,9 @@
           <div class="hide-reveal-item">
             <div class="hide-reveal-head">
               <span class="hide-reveal-concept">${idx + 1}. ${fc.concept}</span>
-              <button class="btn btn-sm btn-outline" onclick="window.App.toggleSingleSecret(${idx})">Alternar</button>
+              <button type="button" class="btn btn-sm btn-outline" data-action="toggle-secret" data-index="${idx}">Alternar</button>
             </div>
-            <div id="secret-box-${idx}" class="secret-box ${allHidden ? "masked" : ""}" onclick="window.App.toggleSingleSecret(${idx})">
+            <div id="secret-box-${idx}" class="secret-box ${allHidden ? "masked" : ""}" data-action="toggle-secret" data-index="${idx}">
               <div class="secret-content">${fc.detail}</div>
             </div>
           </div>
@@ -368,11 +373,6 @@
 
       ${speakingBlock}
     `;
-  }
-
-  function escapeForJs(str) {
-    return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'").replace(/
-/g, " ");
   }
 
   function speakText(text, lang = "es-ES", rate = 1.0) {
@@ -446,13 +446,13 @@
               if (idx === q.answer) cls += " correct";
               else if (idx === q.selectedIdx && idx !== q.answer) cls += " wrong";
             }
-            return `<button class="${cls}" ${answeredCurrent ? "disabled" : ""} onclick="window.App.answerPractice(${idx})">${opt}</button>`;
+            return `<button type="button" class="${cls}" ${answeredCurrent ? "disabled" : ""} data-action="answer-practice" data-index="${idx}">${opt}</button>`;
           }).join("")}
         </div>
 
         <div class="flex-gap mt-4">
-          ${q.hint && !answeredCurrent ? `<button class="btn btn-sm btn-outline" onclick="window.App.showPracticeHint()">💡 Ver pista</button>` : ""}
-          ${answeredCurrent ? `<button class="btn btn-primary" onclick="window.App.nextPracticeQuestion()">Siguiente pregunta →</button>` : ""}
+          ${q.hint && !answeredCurrent ? `<button type="button" class="btn btn-sm btn-outline" data-action="show-hint">💡 Ver pista</button>` : ""}
+          ${answeredCurrent ? `<button type="button" class="btn btn-primary" data-action="next-practice">Siguiente pregunta →</button>` : ""}
         </div>
 
         ${hintVisible && !answeredCurrent ? `<div class="feedback-panel" style="border-left-color:var(--accent-warn);"><strong>Pista:</strong> ${q.hint}</div>` : ""}
@@ -465,11 +465,6 @@
         ` : ""}
       </div>
     `;
-  }
-
-  function showPracticeHint() {
-    hintVisible = true;
-    renderSubjectWorkspace();
   }
 
   function answerPractice(idx) {
@@ -522,8 +517,8 @@
           <h3 style="font-size:1.35rem; font-weight:800; margin-top:10px;">Has acertado ${examScore} de ${total} preguntas</h3>
           <p class="mt-2" style="font-size:1.05rem; color:var(--accent-primary); font-weight:700;">Calificación estimada: ${nota10} / 10</p>
           <div class="flex-gap mt-4">
-            <button class="btn btn-primary" onclick="window.App.restartExam()">Repetir simulacro</button>
-            <button class="btn btn-outline" onclick="window.App.setMode('study')">Volver a estudiar</button>
+            <button type="button" class="btn btn-primary" data-action="restart-exam">Repetir simulacro</button>
+            <button type="button" class="btn btn-outline" data-action="set-mode" data-mode="study">Volver a estudiar</button>
           </div>
         </div>
       `;
@@ -539,7 +534,7 @@
         </div>
         <h3 style="font-size:1.08rem; font-weight:700; margin-top:8px;">${q.q}</h3>
         <div class="option-list">
-          ${q.options.map((opt, idx) => `<button class="option-btn" onclick="window.App.answerExam(${idx})">${opt}</button>`).join("")}
+          ${q.options.map((opt, idx) => `<button type="button" class="option-btn" data-action="answer-exam" data-index="${idx}">${opt}</button>`).join("")}
         </div>
       </div>
     `;
@@ -560,11 +555,6 @@
       examFinished = true;
       toast(`Simulacro completado: ${examScore}/${examQuestions.length}`);
     }
-    renderSubjectWorkspace();
-  }
-
-  function restartExam() {
-    startTopicExam();
     renderSubjectWorkspace();
   }
 
@@ -589,9 +579,10 @@
     renderSubjectWorkspace();
   }
 
-  // --- CITY BUILDER (URBAN GRID 4ESO) ---
+  // --- CITY BUILDER ---
   function goCityWithSubject(subjId) {
     currentSubjectId = subjId;
+    cityChallengeQuestion = null;
     switchView("city");
   }
 
@@ -634,7 +625,7 @@
         const selCls = tile.index === selectedTileIndex ? "selected" : "";
         const builtCls = b ? "built" : "";
         return `
-          <div class="city-tile ${selCls} ${builtCls}" onclick="window.App.selectCityTile(${tile.index})">
+          <div class="city-tile ${selCls} ${builtCls}" data-action="select-tile" data-index="${tile.index}">
             ${b ? `<span class="city-tile-lvl">Nv.${tile.level}</span>` : ""}
             <span class="city-tile-emoji">${b ? b.emoji : "＋"}</span>
             <span class="city-tile-name">${b ? b.name : `P-${tile.index + 1}`}</span>
@@ -646,7 +637,7 @@
     const bpEl = document.getElementById("cityBlueprints");
     if (bpEl) {
       bpEl.innerHTML = window.CityBuilder.BUILDINGS.map(b => `
-        <button class="blueprint-btn ${b.id === selectedBlueprintId ? "active" : ""}" onclick="window.App.selectBlueprint('${b.id}')">
+        <button type="button" class="blueprint-btn ${b.id === selectedBlueprintId ? "active" : ""}" data-action="select-blueprint" data-bp="${b.id}">
           <div style="font-weight:700;">${b.emoji} ${b.name}</div>
           <div class="muted" style="font-size:0.72rem;">1 Plano · ${b.costEur} € · +${b.popGain} hab</div>
         </button>
@@ -665,8 +656,8 @@
               <p class="muted" style="font-size:0.8rem;">${currentB.desc}</p>
             </div>
             <div class="flex-gap">
-              <button class="btn btn-sm btn-primary" onclick="window.App.upgradeSelectedTile()">⬆ Mejorar (1 Plano)</button>
-              <button class="btn btn-sm btn-outline" onclick="window.App.demolishSelectedTile()">Demoler</button>
+              <button type="button" class="btn btn-sm btn-primary" data-action="upgrade-tile">⬆ Mejorar (1 Plano)</button>
+              <button type="button" class="btn btn-sm btn-outline" data-action="demolish-tile">Demoler</button>
             </div>
           </div>
         `;
@@ -678,13 +669,12 @@
               <strong>Parcela #${selectedTileIndex + 1} libre</strong>
               <p class="muted" style="font-size:0.8rem;">Listo para levantar: ${bp.emoji} ${bp.name} (${bp.costEur} € + 1 Plano).</p>
             </div>
-            <button class="btn btn-sm btn-primary" onclick="window.App.buildOnSelectedTile()">🏗️ Construir aquí</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="build-tile">🏗️ Construir aquí</button>
           </div>
         `;
       }
     }
 
-    // Challenge question panel for earning city blueprints
     const subjSelect = document.getElementById("citySubjectSelect");
     const subjects = getAllSubjects();
     if (subjSelect) {
@@ -704,27 +694,17 @@
               if (i === cq.answer) cls += " correct";
               else if (i === cq.selectedIdx && i !== cq.answer) cls += " wrong";
             }
-            return `<button class="${cls}" ${cityChallengeAnswered ? "disabled" : ""} onclick="window.App.answerCityChallenge(${i})">${opt}</button>`;
+            return `<button type="button" class="${cls}" ${cityChallengeAnswered ? "disabled" : ""} data-action="answer-city" data-index="${i}">${opt}</button>`;
           }).join("")}
         </div>
         ${cityChallengeAnswered ? `
           <div class="feedback-panel mt-3">
             <div>${cq.explain || ""}</div>
-            <button class="btn btn-sm btn-primary mt-3" onclick="window.App.newCityChallenge()">Siguiente reto de obra →</button>
+            <button type="button" class="btn btn-sm btn-primary mt-3" data-action="next-city-challenge">Siguiente reto de obra →</button>
           </div>
         ` : ""}
       `;
     }
-  }
-
-  function selectCityTile(idx) {
-    selectedTileIndex = idx;
-    renderCityBuilder();
-  }
-
-  function selectBlueprint(id) {
-    selectedBlueprintId = id;
-    renderCityBuilder();
   }
 
   function buildOnSelectedTile() {
@@ -789,17 +769,6 @@
     renderCityBuilder();
   }
 
-  function newCityChallenge() {
-    pickCityChallengeQuestion();
-    renderCityBuilder();
-  }
-
-  function changeCitySubject(subjId) {
-    currentSubjectId = subjId;
-    pickCityChallengeQuestion();
-    renderCityBuilder();
-  }
-
   // --- SHOP & REWARDS ---
   function renderShop() {
     const themesBox = document.getElementById("shopThemesGrid");
@@ -816,8 +785,8 @@
               ${active
                 ? `<span class="badge-pill">Activo</span>`
                 : owned
-                  ? `<button class="btn btn-sm btn-primary" onclick="window.App.equipTheme('${th.id}')">Activar</button>`
-                  : `<button class="btn btn-sm btn-success" onclick="window.App.buyTheme('${th.id}', ${th.priceEur})">Comprar</button>`
+                  ? `<button type="button" class="btn btn-sm btn-primary" data-action="equip-theme" data-theme="${th.id}">Activar</button>`
+                  : `<button type="button" class="btn btn-sm btn-success" data-action="buy-theme" data-theme="${th.id}" data-cost="${th.priceEur}">Comprar</button>`
               }
             </div>
           </div>
@@ -833,7 +802,7 @@
           <p class="muted mt-2" style="font-size:0.8rem;">${v.desc}</p>
           <div class="flex-between mt-3">
             <span style="font-family:var(--font-mono); font-weight:700; color:#6ee7b7;">${v.costEur} €</span>
-            <button class="btn btn-sm btn-primary" onclick="window.App.redeemVoucher('${v.id}')">Canjear vale</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="redeem-voucher" data-id="${v.id}">Canjear vale</button>
           </div>
         </div>
       `).join("");
@@ -846,7 +815,7 @@
       return;
     }
     state.euros = +(state.euros - cost).toFixed(2);
-    state.unlockedThemes.push(themeId);
+    if (!state.unlockedThemes.includes(themeId)) state.unlockedThemes.push(themeId);
     state.themeId = themeId;
     saveState();
     toast("¡Tema desbloqueado y activado!");
@@ -902,7 +871,7 @@
       <div class="card-elevated">
         <div class="flex-between">
           <span class="badge-pill">${vid.subject || "4.º ESO"}</span>
-          <button class="btn btn-sm btn-outline" onclick="window.App.removeVideo(${idx})">✕</button>
+          <button type="button" class="btn btn-sm btn-outline" data-action="remove-video" data-index="${idx}">✕</button>
         </div>
         <h4 style="font-weight:700; margin-top:10px;">${vid.title}</h4>
         <p class="muted mt-2" style="font-size:0.82rem;">${vid.note || ""}</p>
@@ -937,12 +906,6 @@
     renderVideos();
   }
 
-  function removeVideo(idx) {
-    state.videos.splice(idx, 1);
-    saveState();
-    renderVideos();
-  }
-
   // --- PROFILE & EXPORT/IMPORT ---
   function openProfileModal() {
     const modal = document.getElementById("profileModal");
@@ -951,7 +914,7 @@
     const avPicker = document.getElementById("avatarPicker");
     if (avPicker) {
       avPicker.innerHTML = AVATARS.map(av => `
-        <button type="button" class="btn btn-sm ${state.avatar === av ? "btn-primary" : "btn-outline"}" onclick="window.App.pickAvatar('${av}')">${av}</button>
+        <button type="button" class="btn btn-sm ${state.avatar === av ? "btn-primary" : "btn-outline"}" data-action="pick-avatar" data-avatar="${av}">${av}</button>
       `).join("");
     }
     modal.classList.add("open");
@@ -959,11 +922,6 @@
 
   function closeProfileModal() {
     document.getElementById("profileModal")?.classList.remove("open");
-  }
-
-  function pickAvatar(av) {
-    state.avatar = av;
-    openProfileModal();
   }
 
   function saveProfileModal() {
@@ -1005,13 +963,111 @@
   }
 
   function resetAllProgress() {
-    if (!confirm("¿Seguro que quieres reiniciar todo el progreso, euros y ciudad?")) return;
     state = defaultState();
     saveState();
     renderDashboard();
     renderCityBuilder();
     toast("Progreso reiniciado.");
   }
+
+  // Central click delegation so every button/tile works reliably
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-action]");
+    if (!target) return;
+
+    const action = target.dataset.action;
+
+    if (action === "switch-view") {
+      switchView(target.dataset.view);
+    } else if (action === "open-profile") {
+      openProfileModal();
+    } else if (action === "close-profile") {
+      closeProfileModal();
+    } else if (action === "pick-avatar") {
+      state.avatar = target.dataset.avatar;
+      openProfileModal();
+    } else if (action === "save-profile") {
+      saveProfileModal();
+    } else if (action === "export-progress") {
+      exportProgress();
+    } else if (action === "reset-progress") {
+      resetAllProgress();
+    } else if (action === "open-subject") {
+      openSubject(target.dataset.subj);
+    } else if (action === "go-city") {
+      goCityWithSubject(target.dataset.subj);
+    } else if (action === "select-topic") {
+      selectTopic(Number(target.dataset.index));
+    } else if (action === "set-mode") {
+      setMode(target.dataset.mode);
+    } else if (action === "speak-summary") {
+      const subj = getSubject(currentSubjectId);
+      const topic = subj?.topics?.[currentTopicIndex];
+      if (topic) speakText(topic.summary, target.dataset.lang || "es-ES", 1.0);
+    } else if (action === "speak-prompt") {
+      const subj = getSubject(currentSubjectId);
+      const topic = subj?.topics?.[currentTopicIndex];
+      const sp = topic?.speakingPrompts?.[Number(target.dataset.prompt)];
+      if (sp) speakText(sp.text, "en-GB", Number(target.dataset.rate || 0.95));
+    } else if (action === "toggle-all-secrets") {
+      toggleAllSecretCards();
+    } else if (action === "toggle-secret") {
+      toggleSingleSecret(Number(target.dataset.index));
+    } else if (action === "answer-practice") {
+      answerPractice(Number(target.dataset.index));
+    } else if (action === "show-hint") {
+      hintVisible = true;
+      renderSubjectWorkspace();
+    } else if (action === "next-practice") {
+      nextPracticeQuestion();
+    } else if (action === "answer-exam") {
+      answerExam(Number(target.dataset.index));
+    } else if (action === "restart-exam") {
+      startTopicExam();
+      renderSubjectWorkspace();
+    } else if (action === "select-tile") {
+      selectedTileIndex = Number(target.dataset.index);
+      renderCityBuilder();
+    } else if (action === "select-blueprint") {
+      selectedBlueprintId = target.dataset.bp;
+      renderCityBuilder();
+    } else if (action === "build-tile") {
+      buildOnSelectedTile();
+    } else if (action === "upgrade-tile") {
+      upgradeSelectedTile();
+    } else if (action === "demolish-tile") {
+      demolishSelectedTile();
+    } else if (action === "answer-city") {
+      answerCityChallenge(Number(target.dataset.index));
+    } else if (action === "next-city-challenge") {
+      pickCityChallengeQuestion();
+      renderCityBuilder();
+    } else if (action === "buy-theme") {
+      buyTheme(target.dataset.theme, Number(target.dataset.cost));
+    } else if (action === "equip-theme") {
+      equipTheme(target.dataset.theme);
+    } else if (action === "add-voucher") {
+      addCustomVoucher();
+    } else if (action === "redeem-voucher") {
+      redeemVoucher(target.dataset.id);
+    } else if (action === "add-video") {
+      addVideoResource();
+    } else if (action === "remove-video") {
+      state.videos.splice(Number(target.dataset.index), 1);
+      saveState();
+      renderVideos();
+    }
+  });
+
+  document.addEventListener("change", (event) => {
+    if (event.target && event.target.id === "citySubjectSelect") {
+      currentSubjectId = event.target.value;
+      pickCityChallengeQuestion();
+      renderCityBuilder();
+    } else if (event.target && event.target.id === "importJsonInput") {
+      importProgress(event);
+    }
+  });
 
   function init() {
     renderHUD();
@@ -1022,41 +1078,4 @@
   }
 
   window.addEventListener("DOMContentLoaded", init);
-
-  window.App = {
-    switchView,
-    openSubject,
-    selectTopic,
-    setMode,
-    toggleSingleSecret,
-    toggleAllSecretCards,
-    speakText,
-    showPracticeHint,
-    answerPractice,
-    nextPracticeQuestion,
-    answerExam,
-    restartExam,
-    goCityWithSubject,
-    selectCityTile,
-    selectBlueprint,
-    buildOnSelectedTile,
-    upgradeSelectedTile,
-    demolishSelectedTile,
-    answerCityChallenge,
-    newCityChallenge,
-    changeCitySubject,
-    buyTheme,
-    equipTheme,
-    addCustomVoucher,
-    redeemVoucher,
-    addVideoResource,
-    removeVideo,
-    openProfileModal,
-    closeProfileModal,
-    pickAvatar,
-    saveProfileModal,
-    exportProgress,
-    importProgress,
-    resetAllProgress
-  };
 })();
