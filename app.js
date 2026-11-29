@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "academia_4eso_state_v2";
+  const STORAGE_KEY = "academia_4eso_state_v3";
 
   const AVATARS = ["🦊", "🎧", "⚡", "🪐", "🎮", "🔥", "🌙", "🧠"];
   const THEMES = [
@@ -13,27 +13,6 @@
     { id: "v1", title: "Elegir peli o serie de la noche", costEur: 8, desc: "Vale pactable para elegir plan de pantalla en casa." },
     { id: "v2", title: "Tarde sin tareas extra", costEur: 12, desc: "Canjeable cuando no haya entregas pendientes." },
     { id: "v3", title: "Capricho dulce o merienda especial", costEur: 10, desc: "Vale de recompensa por constancia en el estudio." }
-  ];
-
-  const DEFAULT_VIDEOS = [
-    {
-      title: "Ecuaciones y funciones en 4.º ESO (Repaso rápido)",
-      subject: "Matemáticas",
-      url: "https://www.youtube.com/results?search_query=ecuaciones+funciones+4+eso",
-      note: "Búsqueda rápida de videotutoriales visuales de 4.º ESO."
-    },
-    {
-      title: "Pronoms febles i ortografia en valencià",
-      subject: "Valencià",
-      url: "https://www.youtube.com/results?search_query=pronoms+febles+valencia+eso",
-      note: "Repaso audiovisual de pronombres débiles y normativa."
-    },
-    {
-      title: "Genética mendeliana y ADN explicado claro",
-      subject: "Biología",
-      url: "https://www.youtube.com/results?search_query=genetica+mendeliana+adn+4+eso",
-      note: "Esquemas de cuadros de Punnett, alelos y ADN."
-    }
   ];
 
   function defaultState() {
@@ -51,7 +30,6 @@
       cityTiles: window.CityBuilder.createEmptyTiles(),
       cityCredits: 2,
       vouchers: DEFAULT_VOUCHERS,
-      videos: DEFAULT_VIDEOS,
       subjectProgress: {}
     };
   }
@@ -171,7 +149,6 @@
     if (viewName === "subject") renderSubjectWorkspace();
     if (viewName === "city") renderCityBuilder();
     if (viewName === "shop") renderShop();
-    if (viewName === "videos") renderVideos();
   }
 
   function renderDashboard() {
@@ -863,49 +840,6 @@
     toast(`¡Vale canjeado: "${v.title}"! Enseñadlo en casa.`);
   }
 
-  // --- VIDEOS & RESOURCES ---
-  function renderVideos() {
-    const list = document.getElementById("videosGrid");
-    if (!list) return;
-    list.innerHTML = state.videos.map((vid, idx) => `
-      <div class="card-elevated">
-        <div class="flex-between">
-          <span class="badge-pill">${vid.subject || "4.º ESO"}</span>
-          <button type="button" class="btn btn-sm btn-outline" data-action="remove-video" data-index="${idx}">✕</button>
-        </div>
-        <h4 style="font-weight:700; margin-top:10px;">${vid.title}</h4>
-        <p class="muted mt-2" style="font-size:0.82rem;">${vid.note || ""}</p>
-        <a class="btn btn-sm btn-primary mt-3" href="${vid.url}" target="_blank" rel="noopener noreferrer">Abrir recurso ↗</a>
-      </div>
-    `).join("");
-  }
-
-  function addVideoResource() {
-    const titleEl = document.getElementById("vidTitleInput");
-    const subjEl = document.getElementById("vidSubjInput");
-    const urlEl = document.getElementById("vidUrlInput");
-    const noteEl = document.getElementById("vidNoteInput");
-
-    const title = (titleEl?.value || "").trim();
-    const url = (urlEl?.value || "").trim();
-    if (!title || !url) {
-      toast("Indica al menos un título y un enlace.");
-      return;
-    }
-    state.videos.unshift({
-      title,
-      subject: (subjEl?.value || "4.º ESO").trim(),
-      url,
-      note: (noteEl?.value || "").trim()
-    });
-    titleEl.value = "";
-    urlEl.value = "";
-    noteEl.value = "";
-    saveState();
-    toast("Recurso añadido.");
-    renderVideos();
-  }
-
   // --- PROFILE & EXPORT/IMPORT ---
   function openProfileModal() {
     const modal = document.getElementById("profileModal");
@@ -970,7 +904,6 @@
     toast("Progreso reiniciado.");
   }
 
-  // Central click delegation so every button/tile works reliably
   document.addEventListener("click", (event) => {
     const target = event.target.closest("[data-action]");
     if (!target) return;
@@ -1050,12 +983,6 @@
       addCustomVoucher();
     } else if (action === "redeem-voucher") {
       redeemVoucher(target.dataset.id);
-    } else if (action === "add-video") {
-      addVideoResource();
-    } else if (action === "remove-video") {
-      state.videos.splice(Number(target.dataset.index), 1);
-      saveState();
-      renderVideos();
     }
   });
 
