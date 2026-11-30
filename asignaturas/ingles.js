@@ -2,23 +2,31 @@ window.SUBJECTS_DATA = window.SUBJECTS_DATA || {};
 window.SUBJECTS_DATA.ingles = {
   "id": "ingles",
   "name": "Inglés",
-  "shortTag": "4.º ESO · Grammar & Reading",
+  "shortTag": "4.º ESO · Grammar, Vocabulary & Use of English",
   "icon": "🇬🇧",
   "color": "#38bdf8",
-  "description": "Tenses review, conditionals, passive voice, modal verbs and relative clauses.",
+  "description": "Narrative tenses, conditionals (0, 1st, 2nd, 3rd), passive voice, modal verbs, relative clauses, reported speech and Use of English.",
   "topics": [
     {
       "id": "tenses_conditionals",
-      "title": "1. Narrative Tenses & Conditionals",
-      "summary": "Past simple/continuous, Present perfect (for/since/yet/already) and Conditionals.",
+      "title": "1. Narrative Tenses, Future & Conditionals",
+      "summary": "Past simple/continuous/perfect, Present perfect (for/since/yet/already/just/ever), used to, and Conditionals (0, 1st, 2nd, 3rd).",
       "flashcards": [
         {
-          "concept": "Second Conditional",
-          "detail": "If + Past Simple, would + infinitive."
+          "concept": "Conditionals Summary",
+          "detail": "0: If+Pres, Pres | 1st: If+Pres, will+inf | 2nd: If+Past, would+inf | 3rd: If+Past Perf, would have+pp."
         },
         {
           "concept": "For vs. Since",
-          "detail": "'For' + duration; 'Since' + starting point."
+          "detail": "'For' + duration (ten years); 'Since' + starting point (2018, primary school)."
+        },
+        {
+          "concept": "Past Continuous vs. Past Simple",
+          "detail": "Long background action ('was watching') interrupted by short action ('rang')."
+        },
+        {
+          "concept": "Present Perfect Markers",
+          "detail": "'Just' (recent), 'already' (+), 'yet' (-/? at end), 'ever' (? experience)."
         }
       ],
       "questions": [
@@ -83,7 +91,7 @@ window.SUBJECTS_DATA.ingles = {
           "explain": "Use Past Continuous ('was watching') for the background action in progress."
         },
         {
-          "q": "[1] If she ____ harder, she will pass the exam.",
+          "q": "Complete the First Conditional: 'If she ____ harder, she will pass the exam.'",
           "options": [
             "studies",
             "study",
@@ -91,11 +99,11 @@ window.SUBJECTS_DATA.ingles = {
             "will study"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
+          "hint": "First conditional uses Present Simple in the 'if' clause.",
           "explain": "First conditional: If + Present Simple (3rd person singular: studies)."
         },
         {
-          "q": "[2] If we ____ in London, we would speak English every day.",
+          "q": "Complete the Second Conditional: 'If we ____ in London, we would speak English every day.'",
           "options": [
             "lived",
             "live",
@@ -103,11 +111,11 @@ window.SUBJECTS_DATA.ingles = {
             "living"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
+          "hint": "Imaginary situation in the present -> Past Simple.",
           "explain": "Second conditional: If + Past Simple ('lived')."
         },
         {
-          "q": "[3] I haven't finished my homework ____.",
+          "q": "Choose the right adverb: 'I haven't finished my homework ____.'",
           "options": [
             "yet",
             "already",
@@ -115,11 +123,11 @@ window.SUBJECTS_DATA.ingles = {
             "since"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
+          "hint": "Placed at the end of negative and interrogative Present Perfect sentences.",
           "explain": "'Yet' is used at the end of negative and interrogative Present Perfect sentences."
         },
         {
-          "q": "[4] Have you ____ been to Scotland?",
+          "q": "Complete the question: 'Have you ____ been to Scotland?'",
           "options": [
             "ever",
             "never",
@@ -127,11 +135,11 @@ window.SUBJECTS_DATA.ingles = {
             "for"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Ever' means 'at any time' in questions."
+          "hint": "Means 'at any time' in questions.",
+          "explain": "'Ever' means 'at any time' in Present Perfect questions."
         },
         {
-          "q": "[5] While they ____ football, it started to rain.",
+          "q": "Choose the correct tense: 'While they ____ football, it started to rain.'",
           "options": [
             "were playing",
             "played",
@@ -139,11 +147,11 @@ window.SUBJECTS_DATA.ingles = {
             "are playing"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Ongoing past action interrupted by another event."
+          "hint": "Ongoing past action interrupted by another event.",
+          "explain": "Past Continuous ('were playing') describes the action in progress."
         },
         {
-          "q": "[6] If I were you, I ____ accept that job offer.",
+          "q": "Advice with Second Conditional: 'If I were you, I ____ accept that job offer.'",
           "options": [
             "would",
             "will",
@@ -151,11 +159,11 @@ window.SUBJECTS_DATA.ingles = {
             "am"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Giving advice with Second Conditional: 'If I were you, I would...'."
+          "hint": "'If I were you, I would...'",
+          "explain": "Second conditional uses 'would' + base verb in the main clause."
         },
         {
-          "q": "[7] We have known each other ____ primary school.",
+          "q": "Complete: 'We have known each other ____ primary school.'",
           "options": [
             "since",
             "for",
@@ -163,11 +171,11 @@ window.SUBJECTS_DATA.ingles = {
             "while"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
+          "hint": "Starting point in the past.",
           "explain": "Starting point in the past -> 'since'."
         },
         {
-          "q": "[8] By the time we arrived, the film ____ already started.",
+          "q": "Past Perfect: 'By the time we arrived, the film ____ already started.'",
           "options": [
             "had",
             "has",
@@ -175,467 +183,115 @@ window.SUBJECTS_DATA.ingles = {
             "have"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Past Perfect ('had + past participle') for an action prior to another past action."
+          "hint": "Action that happened before another past action.",
+          "explain": "Past Perfect ('had + past participle') is used for an action prior to another past action."
         },
         {
-          "q": "[9] If she ____ harder, she will pass the exam.",
+          "q": "Third Conditional: 'If they had left earlier, they ____ the train.'",
           "options": [
-            "studies",
-            "study",
-            "studied",
-            "will study"
+            "would have caught",
+            "will catch",
+            "would catch",
+            "caught"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "First conditional: If + Present Simple (3rd person singular: studies)."
+          "hint": "If + Past Perfect, would have + past participle.",
+          "explain": "Third conditional expresses an unreal past situation: 'would have caught'."
         },
         {
-          "q": "[10] If we ____ in London, we would speak English every day.",
+          "q": "Zero Conditional: 'If you heat ice to 0°C, it ____.'",
           "options": [
-            "lived",
-            "live",
-            "will live",
-            "living"
+            "melts",
+            "will melt",
+            "melted",
+            "would melt"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Second conditional: If + Past Simple ('lived')."
+          "hint": "General scientific truth: If + Present Simple, Present Simple.",
+          "explain": "Zero conditional uses Present Simple in both clauses for general truths."
         },
         {
-          "q": "[11] I haven't finished my homework ____.",
+          "q": "Future intentions vs spontaneous decisions: 'Look at those dark clouds! It ____ rain.'",
           "options": [
-            "yet",
-            "already",
-            "just",
-            "since"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Yet' is used at the end of negative and interrogative Present Perfect sentences."
-        },
-        {
-          "q": "[12] Have you ____ been to Scotland?",
-          "options": [
-            "ever",
-            "never",
-            "since",
-            "for"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Ever' means 'at any time' in questions."
-        },
-        {
-          "q": "[13] While they ____ football, it started to rain.",
-          "options": [
-            "were playing",
-            "played",
-            "play",
-            "are playing"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Ongoing past action interrupted by another event."
-        },
-        {
-          "q": "[14] If I were you, I ____ accept that job offer.",
-          "options": [
-            "would",
+            "is going to",
             "will",
-            "can",
-            "am"
+            "shall",
+            "rains"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Giving advice with Second Conditional: 'If I were you, I would...'."
+          "hint": "Prediction based on present physical evidence.",
+          "explain": "Use 'be going to' for predictions based on visible evidence."
         },
         {
-          "q": "[15] We have known each other ____ primary school.",
+          "q": "Present Perfect vs Past Simple: 'My parents ____ to Rome three years ago.'",
           "options": [
-            "since",
-            "for",
-            "ago",
-            "while"
+            "went",
+            "have gone",
+            "have been",
+            "go"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Starting point in the past -> 'since'."
+          "hint": "'Three years ago' is a finished past time expression.",
+          "explain": "Finished time markers ('ago', 'yesterday', 'in 2020') require Past Simple ('went')."
         },
         {
-          "q": "[16] By the time we arrived, the film ____ already started.",
+          "q": "Used to: 'When I was a child, I ____ play in the park every afternoon.'",
           "options": [
-            "had",
-            "has",
-            "was",
-            "have"
+            "used to",
+            "use to",
+            "was used to",
+            "am used to"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Past Perfect ('had + past participle') for an action prior to another past action."
+          "hint": "Past habit that no longer happens.",
+          "explain": "'Used to + infinitive' expresses past habits or states."
         },
         {
-          "q": "[17] If she ____ harder, she will pass the exam.",
+          "q": "Unless (= If not): 'You won't pass the driving test ____ you practise more.'",
           "options": [
-            "studies",
-            "study",
-            "studied",
-            "will study"
+            "unless",
+            "if",
+            "provided",
+            "as long"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "First conditional: If + Present Simple (3rd person singular: studies)."
+          "hint": "Means 'if you don't'.",
+          "explain": "'Unless' means 'if ... not' and is followed by an affirmative verb."
         },
         {
-          "q": "[18] If we ____ in London, we would speak English every day.",
+          "q": "Present Perfect with 'just': 'Don't step on the floor! I've ____ mopped it.'",
           "options": [
-            "lived",
-            "live",
-            "will live",
-            "living"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Second conditional: If + Past Simple ('lived')."
-        },
-        {
-          "q": "[19] I haven't finished my homework ____.",
-          "options": [
-            "yet",
-            "already",
             "just",
+            "yet",
+            "ever",
             "since"
           ],
           "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Yet' is used at the end of negative and interrogative Present Perfect sentences."
-        },
-        {
-          "q": "[20] Have you ____ been to Scotland?",
-          "options": [
-            "ever",
-            "never",
-            "since",
-            "for"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Ever' means 'at any time' in questions."
-        },
-        {
-          "q": "[21] While they ____ football, it started to rain.",
-          "options": [
-            "were playing",
-            "played",
-            "play",
-            "are playing"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Ongoing past action interrupted by another event."
-        },
-        {
-          "q": "[22] If I were you, I ____ accept that job offer.",
-          "options": [
-            "would",
-            "will",
-            "can",
-            "am"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Giving advice with Second Conditional: 'If I were you, I would...'."
-        },
-        {
-          "q": "[23] We have known each other ____ primary school.",
-          "options": [
-            "since",
-            "for",
-            "ago",
-            "while"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Starting point in the past -> 'since'."
-        },
-        {
-          "q": "[24] By the time we arrived, the film ____ already started.",
-          "options": [
-            "had",
-            "has",
-            "was",
-            "have"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Past Perfect ('had + past participle') for an action prior to another past action."
-        },
-        {
-          "q": "[25] If she ____ harder, she will pass the exam.",
-          "options": [
-            "studies",
-            "study",
-            "studied",
-            "will study"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "First conditional: If + Present Simple (3rd person singular: studies)."
-        },
-        {
-          "q": "[26] If we ____ in London, we would speak English every day.",
-          "options": [
-            "lived",
-            "live",
-            "will live",
-            "living"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Second conditional: If + Past Simple ('lived')."
-        },
-        {
-          "q": "[27] I haven't finished my homework ____.",
-          "options": [
-            "yet",
-            "already",
-            "just",
-            "since"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Yet' is used at the end of negative and interrogative Present Perfect sentences."
-        },
-        {
-          "q": "[28] Have you ____ been to Scotland?",
-          "options": [
-            "ever",
-            "never",
-            "since",
-            "for"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Ever' means 'at any time' in questions."
-        },
-        {
-          "q": "[29] While they ____ football, it started to rain.",
-          "options": [
-            "were playing",
-            "played",
-            "play",
-            "are playing"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Ongoing past action interrupted by another event."
-        },
-        {
-          "q": "[30] If I were you, I ____ accept that job offer.",
-          "options": [
-            "would",
-            "will",
-            "can",
-            "am"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Giving advice with Second Conditional: 'If I were you, I would...'."
-        },
-        {
-          "q": "[31] We have known each other ____ primary school.",
-          "options": [
-            "since",
-            "for",
-            "ago",
-            "while"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Starting point in the past -> 'since'."
-        },
-        {
-          "q": "[32] By the time we arrived, the film ____ already started.",
-          "options": [
-            "had",
-            "has",
-            "was",
-            "have"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Past Perfect ('had + past participle') for an action prior to another past action."
-        },
-        {
-          "q": "[33] If she ____ harder, she will pass the exam.",
-          "options": [
-            "studies",
-            "study",
-            "studied",
-            "will study"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "First conditional: If + Present Simple (3rd person singular: studies)."
-        },
-        {
-          "q": "[34] If we ____ in London, we would speak English every day.",
-          "options": [
-            "lived",
-            "live",
-            "will live",
-            "living"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Second conditional: If + Past Simple ('lived')."
-        },
-        {
-          "q": "[35] I haven't finished my homework ____.",
-          "options": [
-            "yet",
-            "already",
-            "just",
-            "since"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Yet' is used at the end of negative and interrogative Present Perfect sentences."
-        },
-        {
-          "q": "[36] Have you ____ been to Scotland?",
-          "options": [
-            "ever",
-            "never",
-            "since",
-            "for"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Ever' means 'at any time' in questions."
-        },
-        {
-          "q": "[37] While they ____ football, it started to rain.",
-          "options": [
-            "were playing",
-            "played",
-            "play",
-            "are playing"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Ongoing past action interrupted by another event."
-        },
-        {
-          "q": "[38] If I were you, I ____ accept that job offer.",
-          "options": [
-            "would",
-            "will",
-            "can",
-            "am"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Giving advice with Second Conditional: 'If I were you, I would...'."
-        },
-        {
-          "q": "[39] We have known each other ____ primary school.",
-          "options": [
-            "since",
-            "for",
-            "ago",
-            "while"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Starting point in the past -> 'since'."
-        },
-        {
-          "q": "[40] By the time we arrived, the film ____ already started.",
-          "options": [
-            "had",
-            "has",
-            "was",
-            "have"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Past Perfect ('had + past participle') for an action prior to another past action."
-        },
-        {
-          "q": "[41] If she ____ harder, she will pass the exam.",
-          "options": [
-            "studies",
-            "study",
-            "studied",
-            "will study"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "First conditional: If + Present Simple (3rd person singular: studies)."
-        },
-        {
-          "q": "[42] If we ____ in London, we would speak English every day.",
-          "options": [
-            "lived",
-            "live",
-            "will live",
-            "living"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Second conditional: If + Past Simple ('lived')."
-        },
-        {
-          "q": "[43] I haven't finished my homework ____.",
-          "options": [
-            "yet",
-            "already",
-            "just",
-            "since"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Yet' is used at the end of negative and interrogative Present Perfect sentences."
-        },
-        {
-          "q": "[44] Have you ____ been to Scotland?",
-          "options": [
-            "ever",
-            "never",
-            "since",
-            "for"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "'Ever' means 'at any time' in questions."
-        },
-        {
-          "q": "[45] While they ____ football, it started to rain.",
-          "options": [
-            "were playing",
-            "played",
-            "play",
-            "are playing"
-          ],
-          "answer": 0,
-          "hint": "Check the verb tense and time markers.",
-          "explain": "Ongoing past action interrupted by another event."
+          "hint": "Means 'a very short time ago'.",
+          "explain": "'Just' goes between 'have/has' and the past participle for very recent actions."
         }
       ]
     },
     {
       "id": "passive_modals",
       "title": "2. Passive Voice, Modals & Relative Clauses",
-      "summary": "Active to passive transformations, modals of deduction/obligation and relative pronouns.",
+      "summary": "Active to passive transformations across tenses, modals of deduction/obligation/prohibition/advice and relative pronouns.",
       "flashcards": [
         {
-          "concept": "Passive Voice formula",
-          "detail": "Subject + form of 'to be' + Past Participle (+ by agent)."
+          "concept": "Passive Voice Formula",
+          "detail": "Subject + form of 'to be' (in active tense) + Past Participle (+ by agent)."
         },
         {
-          "concept": "Relative pronouns",
-          "detail": "who (people), which (things), where (places), whose (possession)."
+          "concept": "Relative Pronouns",
+          "detail": "who (people), which (things), where (places), when (time), whose (possession)."
+        },
+        {
+          "concept": "Must vs. Have to vs. Mustn't",
+          "detail": "'Must/have to': obligation; 'don't have to': no obligation; 'mustn't': prohibition."
+        },
+        {
+          "concept": "Modals of Deduction",
+          "detail": "'Must' (99% sure true), 'might/could' (possible), 'can't' (99% sure impossible)."
         }
       ],
       "questions": [
@@ -700,7 +356,7 @@ window.SUBJECTS_DATA.ingles = {
           "explain": "'Must' expresses strong obligation."
         },
         {
-          "q": "[1] English ____ in many countries around the world.",
+          "q": "Present Simple Passive: 'English ____ in many countries around the world.'",
           "options": [
             "is spoken",
             "speaks",
@@ -708,11 +364,11 @@ window.SUBJECTS_DATA.ingles = {
             "is speaking"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Simple passive: is/are + past participle ('is spoken')."
+          "hint": "Present Simple passive: is/are + past participle.",
+          "explain": "Present Simple passive uses 'is/are' + past participle ('is spoken')."
         },
         {
-          "q": "[2] This bridge ____ in 1925.",
+          "q": "Past Simple Passive: 'This bridge ____ in 1925.'",
           "options": [
             "was built",
             "built",
@@ -720,11 +376,11 @@ window.SUBJECTS_DATA.ingles = {
             "has built"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Past Simple passive with a past date ('in 1925')."
+          "hint": "Finished past date ('in 1925') + passive.",
+          "explain": "Past Simple passive with a past date ('in 1925') -> 'was built'."
         },
         {
-          "q": "[3] The book ____ I bought yesterday is thrilling.",
+          "q": "Relative pronouns: 'The book ____ I bought yesterday is thrilling.'",
           "options": [
             "which",
             "who",
@@ -732,11 +388,11 @@ window.SUBJECTS_DATA.ingles = {
             "whose"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
+          "hint": "Refers to an object/thing.",
           "explain": "'Which' (or 'that') refers to things/objects."
         },
         {
-          "q": "[4] He's the boy ____ sister plays in our basketball team.",
+          "q": "Possessive relative: 'He's the boy ____ sister plays in our basketball team.'",
           "options": [
             "whose",
             "who",
@@ -744,11 +400,11 @@ window.SUBJECTS_DATA.ingles = {
             "where"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
+          "hint": "Indicates possession ('his sister').",
           "explain": "'Whose' indicates possession."
         },
         {
-          "q": "[5] She's been running for an hour; she ____ be exhausted.",
+          "q": "Modal of deduction: 'She's been running for an hour; she ____ be exhausted.'",
           "options": [
             "must",
             "can't",
@@ -756,11 +412,11 @@ window.SUBJECTS_DATA.ingles = {
             "needn't"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
+          "hint": "Strong logical certainty based on evidence.",
           "explain": "'Must' expresses logical certainty based on evidence."
         },
         {
-          "q": "[6] You ____ bring any food; everything is already prepared.",
+          "q": "Lack of obligation: 'You ____ bring any food; everything is already prepared.'",
           "options": [
             "don't have to",
             "mustn't",
@@ -768,11 +424,11 @@ window.SUBJECTS_DATA.ingles = {
             "shouldn't to"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Don't have to' expresses lack of obligation."
+          "hint": "It is not necessary, though allowed.",
+          "explain": "'Don't have to' expresses lack of obligation (whereas 'mustn't' means prohibition)."
         },
         {
-          "q": "[7] The emails ____ sent tomorrow morning.",
+          "q": "Future Passive: 'The emails ____ sent tomorrow morning.'",
           "options": [
             "will be",
             "will",
@@ -780,11 +436,11 @@ window.SUBJECTS_DATA.ingles = {
             "was"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Future passive: will be + past participle."
+          "hint": "Future passive: will be + past participle.",
+          "explain": "Future passive uses 'will be' + past participle."
         },
         {
-          "q": "[8] A new hospital ____ built in our neighbourhood right now.",
+          "q": "Present Continuous Passive: 'A new hospital ____ built in our neighbourhood right now.'",
           "options": [
             "is being",
             "is",
@@ -792,467 +448,273 @@ window.SUBJECTS_DATA.ingles = {
             "has"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Continuous passive: is being + past participle."
+          "hint": "Action happening right now in passive voice.",
+          "explain": "Present Continuous passive: 'is/are being' + past participle."
         },
         {
-          "q": "[9] English ____ in many countries around the world.",
+          "q": "Prohibition: 'Passengers ____ smoke on the plane under any circumstances.'",
           "options": [
-            "is spoken",
-            "speaks",
-            "was spoke",
-            "is speaking"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Simple passive: is/are + past participle ('is spoken')."
-        },
-        {
-          "q": "[10] This bridge ____ in 1925.",
-          "options": [
-            "was built",
-            "built",
-            "is built",
-            "has built"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Past Simple passive with a past date ('in 1925')."
-        },
-        {
-          "q": "[11] The book ____ I bought yesterday is thrilling.",
-          "options": [
-            "which",
-            "who",
-            "where",
-            "whose"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Which' (or 'that') refers to things/objects."
-        },
-        {
-          "q": "[12] He's the boy ____ sister plays in our basketball team.",
-          "options": [
-            "whose",
-            "who",
-            "which",
-            "where"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Whose' indicates possession."
-        },
-        {
-          "q": "[13] She's been running for an hour; she ____ be exhausted.",
-          "options": [
-            "must",
-            "can't",
-            "shouldn't",
-            "needn't"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Must' expresses logical certainty based on evidence."
-        },
-        {
-          "q": "[14] You ____ bring any food; everything is already prepared.",
-          "options": [
+            "mustn't",
             "don't have to",
+            "might not",
+            "couldn't to"
+          ],
+          "answer": 0,
+          "hint": "Strict prohibition.",
+          "explain": "'Mustn't' expresses prohibition (it is forbidden)."
+        },
+        {
+          "q": "Advice: 'You look really tired. You ____ go to bed earlier tonight.'",
+          "options": [
+            "should",
             "mustn't",
             "can't",
-            "shouldn't to"
+            "have"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Don't have to' expresses lack of obligation."
+          "hint": "Giving a recommendation or piece of advice.",
+          "explain": "'Should' / 'ought to' is used to give advice."
         },
         {
-          "q": "[15] The emails ____ sent tomorrow morning.",
+          "q": "Present Perfect Passive: 'The stolen painting ____ already ____ found by the police.'",
           "options": [
-            "will be",
-            "will",
-            "are been",
-            "was"
+            "has / been",
+            "have / be",
+            "was / been",
+            "is / being"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Future passive: will be + past participle."
+          "hint": "Present Perfect passive: has/have been + past participle.",
+          "explain": "Singular subject ('the stolen painting') takes 'has been' + past participle."
         },
         {
-          "q": "[16] A new hospital ____ built in our neighbourhood right now.",
+          "q": "Relative pronoun for time: 'Summer is the season ____ most people go on holiday.'",
           "options": [
-            "is being",
-            "is",
-            "was",
-            "has"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Continuous passive: is being + past participle."
-        },
-        {
-          "q": "[17] English ____ in many countries around the world.",
-          "options": [
-            "is spoken",
-            "speaks",
-            "was spoke",
-            "is speaking"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Simple passive: is/are + past participle ('is spoken')."
-        },
-        {
-          "q": "[18] This bridge ____ in 1925.",
-          "options": [
-            "was built",
-            "built",
-            "is built",
-            "has built"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Past Simple passive with a past date ('in 1925')."
-        },
-        {
-          "q": "[19] The book ____ I bought yesterday is thrilling.",
-          "options": [
-            "which",
-            "who",
+            "when",
             "where",
+            "which",
             "whose"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Which' (or 'that') refers to things/objects."
+          "hint": "Refers to a period of time ('the season').",
+          "explain": "'When' is used in relative clauses referring to time."
         },
         {
-          "q": "[20] He's the boy ____ sister plays in our basketball team.",
+          "q": "Non-defining relative clause: 'My sister, ____ lives in Dublin, is coming to visit us.'",
           "options": [
-            "whose",
             "who",
+            "that",
             "which",
-            "where"
+            "whom"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Whose' indicates possession."
+          "hint": "In non-defining clauses (between commas), 'that' cannot be used.",
+          "explain": "Use 'who' (never 'that') for people in non-defining relative clauses."
+        }
+      ]
+    },
+    {
+      "id": "reported_use_english",
+      "title": "3. Reported Speech, Verb Patterns & Use of English",
+      "summary": "Reported statements and questions, gerunds vs. infinitives, comparatives/superlatives, quantifiers, prepositions and question tags.",
+      "flashcards": [
+        {
+          "concept": "Reported Speech Backshift",
+          "detail": "Present -> Past; Past -> Past Perfect; will -> would; tomorrow -> the next day."
         },
         {
-          "q": "[21] She's been running for an hour; she ____ be exhausted.",
-          "options": [
-            "must",
-            "can't",
-            "shouldn't",
-            "needn't"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Must' expresses logical certainty based on evidence."
+          "concept": "Gerund (-ing) vs. To + Infinitive",
+          "detail": "-ing: enjoy, mind, avoid, finish | to + inf: decide, hope, plan, want, promise."
         },
         {
-          "q": "[22] You ____ bring any food; everything is already prepared.",
-          "options": [
-            "don't have to",
-            "mustn't",
-            "can't",
-            "shouldn't to"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Don't have to' expresses lack of obligation."
+          "concept": "Quantifiers",
+          "detail": "Countable plural: many, a few | Uncountable: much, a little."
         },
         {
-          "q": "[23] The emails ____ sent tomorrow morning.",
-          "options": [
-            "will be",
-            "will",
-            "are been",
-            "was"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Future passive: will be + past participle."
-        },
+          "concept": "Question Tags",
+          "detail": "Positive sentence -> negative tag ('You like it, don't you?'); Negative -> positive tag."
+        }
+      ],
+      "questions": [
         {
-          "q": "[24] A new hospital ____ built in our neighbourhood right now.",
+          "q": "Reported Speech (statements): 'I am tired,' said Tom. -> Tom said that he ____ tired.",
           "options": [
-            "is being",
-            "is",
             "was",
-            "has"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Continuous passive: is being + past participle."
-        },
-        {
-          "q": "[25] English ____ in many countries around the world.",
-          "options": [
-            "is spoken",
-            "speaks",
-            "was spoke",
-            "is speaking"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Simple passive: is/are + past participle ('is spoken')."
-        },
-        {
-          "q": "[26] This bridge ____ in 1925.",
-          "options": [
-            "was built",
-            "built",
-            "is built",
-            "has built"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Past Simple passive with a past date ('in 1925')."
-        },
-        {
-          "q": "[27] The book ____ I bought yesterday is thrilling.",
-          "options": [
-            "which",
-            "who",
-            "where",
-            "whose"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Which' (or 'that') refers to things/objects."
-        },
-        {
-          "q": "[28] He's the boy ____ sister plays in our basketball team.",
-          "options": [
-            "whose",
-            "who",
-            "which",
-            "where"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Whose' indicates possession."
-        },
-        {
-          "q": "[29] She's been running for an hour; she ____ be exhausted.",
-          "options": [
-            "must",
-            "can't",
-            "shouldn't",
-            "needn't"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Must' expresses logical certainty based on evidence."
-        },
-        {
-          "q": "[30] You ____ bring any food; everything is already prepared.",
-          "options": [
-            "don't have to",
-            "mustn't",
-            "can't",
-            "shouldn't to"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Don't have to' expresses lack of obligation."
-        },
-        {
-          "q": "[31] The emails ____ sent tomorrow morning.",
-          "options": [
-            "will be",
-            "will",
-            "are been",
-            "was"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Future passive: will be + past participle."
-        },
-        {
-          "q": "[32] A new hospital ____ built in our neighbourhood right now.",
-          "options": [
-            "is being",
             "is",
-            "was",
-            "has"
+            "has been",
+            "will be"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Continuous passive: is being + past participle."
+          "hint": "Backshift from Present Simple ('am') to Past Simple.",
+          "explain": "In reported speech, Present Simple shifts back to Past Simple ('was')."
         },
         {
-          "q": "[33] English ____ in many countries around the world.",
+          "q": "Reported Speech (time expressions): 'I will call you tomorrow,' she said. -> She said she would call me ____.",
           "options": [
-            "is spoken",
-            "speaks",
-            "was spoke",
-            "is speaking"
+            "the next day",
+            "yesterday",
+            "tomorrow",
+            "last day"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Simple passive: is/are + past participle ('is spoken')."
+          "hint": "'Tomorrow' changes in reported speech.",
+          "explain": "'Tomorrow' shifts to 'the next day' or 'the following day'."
         },
         {
-          "q": "[34] This bridge ____ in 1925.",
+          "q": "Reported Questions: 'Where do you live?' he asked me. -> He asked me where ____.",
           "options": [
-            "was built",
-            "built",
-            "is built",
-            "has built"
+            "I lived",
+            "did I live",
+            "do I live",
+            "I live"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Past Simple passive with a past date ('in 1925')."
+          "hint": "Reported questions use affirmative word order (Subject + Verb) without 'do/did'.",
+          "explain": "Reported questions follow statement word order: 'where I lived'."
         },
         {
-          "q": "[35] The book ____ I bought yesterday is thrilling.",
+          "q": "Gerund vs Infinitive: 'She enjoys ____ novels in her free time.'",
           "options": [
-            "which",
-            "who",
-            "where",
-            "whose"
+            "reading",
+            "to read",
+            "read",
+            "to reading"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Which' (or 'that') refers to things/objects."
+          "hint": "Verbs of liking/disliking ('enjoy', 'mind', 'avoid') take -ing.",
+          "explain": "'Enjoy' is always followed by a gerund (-ing form)."
         },
         {
-          "q": "[36] He's the boy ____ sister plays in our basketball team.",
+          "q": "Gerund vs Infinitive: 'They decided ____ to Madrid by train.'",
           "options": [
-            "whose",
-            "who",
-            "which",
-            "where"
+            "to travel",
+            "travelling",
+            "travel",
+            "to travelling"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Whose' indicates possession."
+          "hint": "'Decide', 'hope', 'plan', 'want' are followed by to + infinitive.",
+          "explain": "'Decide' is followed by 'to + infinitive' ('to travel')."
         },
         {
-          "q": "[37] She's been running for an hour; she ____ be exhausted.",
+          "q": "Comparative & Superlative: 'Mount Everest is ____ mountain in the world.'",
           "options": [
-            "must",
-            "can't",
-            "shouldn't",
-            "needn't"
+            "the highest",
+            "higher than",
+            "the most high",
+            "as high as"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Must' expresses logical certainty based on evidence."
+          "hint": "Short adjective (1 syllable) in superlative form.",
+          "explain": "One-syllable adjectives form the superlative with 'the + -est' ('the highest')."
         },
         {
-          "q": "[38] You ____ bring any food; everything is already prepared.",
+          "q": "Comparative: 'This exam was ____ than the previous one.'",
           "options": [
-            "don't have to",
-            "mustn't",
-            "can't",
-            "shouldn't to"
+            "more difficult",
+            "difficulter",
+            "the most difficult",
+            "most difficult"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Don't have to' expresses lack of obligation."
+          "hint": "Long adjective (3 syllables) comparing two things.",
+          "explain": "Adjectives with 2+ syllables (not ending in -y) use 'more + adjective + than'."
         },
         {
-          "q": "[39] The emails ____ sent tomorrow morning.",
+          "q": "Quantifiers: 'There isn't ____ milk left in the fridge.'",
           "options": [
-            "will be",
-            "will",
-            "are been",
-            "was"
+            "much",
+            "many",
+            "a few",
+            "several"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Future passive: will be + past participle."
+          "hint": "'Milk' is an uncountable noun in a negative sentence.",
+          "explain": "'Much' is used with uncountable nouns in negative and interrogative sentences."
         },
         {
-          "q": "[40] A new hospital ____ built in our neighbourhood right now.",
+          "q": "Quantifiers: 'How ____ students are there in your class?'",
           "options": [
-            "is being",
-            "is",
-            "was",
-            "has"
+            "many",
+            "much",
+            "little",
+            "less"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Continuous passive: is being + past participle."
+          "hint": "'Students' is a plural countable noun.",
+          "explain": "'How many' is used with plural countable nouns."
         },
         {
-          "q": "[41] English ____ in many countries around the world.",
+          "q": "Prepositions after adjectives: 'My brother is very interested ____ robotics and 3D printing.'",
           "options": [
-            "is spoken",
-            "speaks",
-            "was spoke",
-            "is speaking"
+            "in",
+            "on",
+            "at",
+            "for"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Present Simple passive: is/are + past participle ('is spoken')."
+          "hint": "Fixed collocation: interested + ____.",
+          "explain": "The adjective 'interested' takes the preposition 'in'."
         },
         {
-          "q": "[42] This bridge ____ in 1925.",
+          "q": "Prepositions after adjectives: 'She is really good ____ solving maths problems.'",
           "options": [
-            "was built",
-            "built",
-            "is built",
-            "has built"
+            "at",
+            "in",
+            "on",
+            "with"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "Past Simple passive with a past date ('in 1925')."
+          "hint": "Ability or skill: good/bad + ____ + -ing.",
+          "explain": "Use 'good at' / 'bad at' to talk about skills."
         },
         {
-          "q": "[43] The book ____ I bought yesterday is thrilling.",
+          "q": "Question tags: 'You haven't seen my keys, ____?'",
           "options": [
-            "which",
-            "who",
-            "where",
-            "whose"
+            "have you",
+            "haven't you",
+            "did you",
+            "do you"
           ],
           "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Which' (or 'that') refers to things/objects."
-        },
-        {
-          "q": "[44] He's the boy ____ sister plays in our basketball team.",
-          "options": [
-            "whose",
-            "who",
-            "which",
-            "where"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Whose' indicates possession."
-        },
-        {
-          "q": "[45] She's been running for an hour; she ____ be exhausted.",
-          "options": [
-            "must",
-            "can't",
-            "shouldn't",
-            "needn't"
-          ],
-          "answer": 0,
-          "hint": "Check passive structure, relative clauses or modal meaning.",
-          "explain": "'Must' expresses logical certainty based on evidence."
+          "hint": "Negative main clause -> affirmative question tag with the same auxiliary.",
+          "explain": "With 'haven't seen', the question tag is affirmative: 'have you?'."
         }
       ]
     }
   ]
 };
 window.SUBJECTS_DATA.ingles.topics[0].generator = () => {
-      const subjects = ["She", "They", "My brother", "We", "Tom"];
-      const s = subjects[Math.floor(Math.random() * subjects.length)];
-      const years = [2016, 2019, 2020, 2021, 2023];
-      const y = years[Math.floor(Math.random() * years.length)];
-      return {
-        q: `Complete the sentence: '${s} ____ studied English since ${y}.'`,
-        options: [s === "She" || s === "My brother" || s === "Tom" ? "has" : "have", "did", "was", "are"],
-        answer: 0,
-        hint: "Present Perfect uses 'have/has' + past participle with 'since'.",
-        explain: `With '${s}' and 'since ${y}', we need Present Perfect (${s === "She" || s === "My brother" || s === "Tom" ? "has" : "have"}).`
-      };
-    };
+  const subjects = ["She", "They", "My brother", "We", "Tom"];
+  const s = subjects[Math.floor(Math.random() * subjects.length)];
+  const years = [2016, 2019, 2020, 2021, 2023];
+  const y = years[Math.floor(Math.random() * years.length)];
+  const is3rd = (s === "She" || s === "My brother" || s === "Tom");
+  return {
+    q: `Complete the sentence: '${s} ____ studied English since ${y}.'`,
+    options: [is3rd ? "has" : "have", "did", "was", "are"],
+    answer: 0,
+    hint: "Present Perfect uses 'have/has' + past participle with 'since'.",
+    explain: `With '${s}' and 'since ${y}', we need Present Perfect (${is3rd ? "has" : "have"}).`
+  };
+};
+window.SUBJECTS_DATA.ingles.topics[1].generator = () => {
+  const bank = [
+    { q: "Passive: 'They clean the classrooms every day.' -> 'The classrooms ____ every day.'", ok: "are cleaned", bad: ["is cleaned", "cleaned", "were clean"], exp: "Plural subject ('classrooms') + Present Simple passive -> 'are cleaned'." },
+    { q: "Relative pronoun: 'That's the café ____ we met last summer.'", ok: "where", bad: ["which", "who", "whose"], exp: "'Where' refers to a place ('the café')." },
+    { q: "Modals: 'You ____ touch that wire! It's dangerous and forbidden.'", ok: "mustn't", bad: ["don't have to", "might", "needn't"], exp: "'Mustn't' expresses prohibition." },
+    { q: "Deduction: 'He's wearing a white coat and a stethoscope; he ____ be a doctor.'", ok: "must", bad: ["can't", "shouldn't", "wouldn't"], exp: "'Must' expresses strong logical deduction." }
+  ];
+  const p = bank[Math.floor(Math.random() * bank.length)];
+  return { q: p.q, options: [p.ok, ...p.bad], answer: 0, hint: "Check passive tense, relative pronoun or modal meaning.", explain: p.exp };
+};
+window.SUBJECTS_DATA.ingles.topics[2].generator = () => {
+  const bank = [
+    { q: "Verb patterns: 'I really don't mind ____ early on Saturdays.'", ok: "getting up", bad: ["to get up", "get up", "to getting up"], exp: "'Mind' is followed by a gerund (-ing)." },
+    { q: "Reported speech: 'I can swim fast,' said Leo. -> Leo said he ____ swim fast.", ok: "could", bad: ["can", "will", "may"], exp: "'Can' shifts back to 'could' in reported speech." },
+    { q: "Question tag: 'She speaks French very well, ____?'", ok: "doesn't she", bad: ["isn't she", "don't she", "hasn't she"], exp: "Present Simple affirmative ('speaks') takes 'doesn't she?'." },
+    { q: "Adjective + preposition: 'Are you afraid ____ spiders?'", ok: "of", bad: ["at", "in", "on"], exp: "Fixed collocation: 'afraid of'." }
+  ];
+  const p = bank[Math.floor(Math.random() * bank.length)];
+  return { q: p.q, options: [p.ok, ...p.bad], answer: 0, hint: "Review reported speech, verb patterns and collocations.", explain: p.exp };
+};
