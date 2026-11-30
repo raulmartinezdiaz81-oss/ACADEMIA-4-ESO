@@ -1,18 +1,12 @@
 (() => {
-  const STORAGE_KEY = "academia_4eso_state_v5";
+  const STORAGE_KEY = "academia_4eso_state_v6";
 
   const AVATARS = ["🦊", "🎧", "⚡", "🪐", "🎮", "🔥", "🌙", "🧠"];
   const THEMES = [
-    { id: "cyber", name: "Cyber Studio (Defecto)", cssClass: "", priceEur: 0, desc: "Oscuro azul-neón con acentos cian y violeta." },
-    { id: "solar", name: "Sunset Forge", cssClass: "theme-solar", priceEur: 6, desc: "Tonos ámbar, coral y dorado cálido." },
-    { id: "emerald", name: "Bio Grid", cssClass: "theme-emerald", priceEur: 6, desc: "Verde esmeralda y cian de alto contraste." },
-    { id: "crimson", name: "Neon Crimson", cssClass: "theme-crimson", priceEur: 8, desc: "Rosa carmesí y púrpura de estilo nocturno." }
-  ];
-
-  const DEFAULT_VOUCHERS = [
-    { id: "v1", title: "Elegir peli o serie de la noche", costEur: 8, desc: "Vale pactable para elegir plan de pantalla en casa." },
-    { id: "v2", title: "Tarde sin tareas extra", costEur: 12, desc: "Canjeable cuando no haya entregas pendientes." },
-    { id: "v3", title: "Capricho dulce o merienda especial", costEur: 10, desc: "Vale de recompensa por constancia en el estudio." }
+    { id: "cyber", name: "Cyber Studio (Defecto)", cssClass: "", priceXp: 0, desc: "Oscuro azul-neón con acentos cian y violeta." },
+    { id: "solar", name: "Sunset Forge", cssClass: "theme-solar", priceXp: 150, desc: "Tonos ámbar, coral y dorado cálido." },
+    { id: "emerald", name: "Bio Grid", cssClass: "theme-emerald", priceXp: 150, desc: "Verde esmeralda y cian de alto contraste." },
+    { id: "crimson", name: "Neon Crimson", cssClass: "theme-crimson", priceXp: 240, desc: "Rosa carmesí y púrpura de estilo nocturno." }
   ];
 
   function defaultState() {
@@ -21,21 +15,23 @@
       avatar: "⚡",
       themeId: "cyber",
       unlockedThemes: ["cyber"],
-      euros: 0,
       xp: 0,
       streak: 1,
+      bestStreak: 1,
+      answerStreak: 0,
       lastActiveDay: new Date().toISOString().slice(0, 10),
       completedQuestions: 0,
       correctQuestions: 0,
       cityBlocks: 0,
       cityTowers: window.CityBuilder.createInitialTowers(),
       activeTowerIndex: 0,
-      vouchers: DEFAULT_VOUCHERS,
-      subjectProgress: {}
+      subjectProgress: {},
+      missedQuestions: {}
     };
   }
 
   let state = loadState();
+  let draftAvatar = state.avatar;
   let currentView = "dashboard";
   let currentSubjectId = "matematicas";
   let currentTopicIndex = 0;
@@ -62,9 +58,15 @@
       return {
         ...defaultState(),
         ...parsed,
+        studentName: (typeof parsed.studentName === "string" && parsed.studentName.trim())
+          ? parsed.studentName.trim()
+          : "Estudiante 4.º ESO",
+        avatar: AVATARS.includes(parsed.avatar) ? parsed.avatar : "⚡",
         cityTowers: Array.isArray(parsed.cityTowers) && parsed.cityTowers.length === window.CityBuilder.TOWER_SLOTS.length
           ? parsed.cityTowers
-          : window.CityBuilder.createInitialTowers()
+          : window.CityBuilder.createInitialTowers(),
+        subjectProgress: parsed.subjectProgress && typeof parsed.subjectProgress === "object" ? parsed.subjectProgress : {},
+        missedQuestions: parsed.missedQuestions && typeof parsed.missedQuestions === "object" ? parsed.missedQuestions : {}
       };
     } catch {
       return defaultState();
@@ -91,8 +93,9 @@
   }
 
   function getLevelInfo(xp) {
-    const level = Math.floor(xp / 120) + 1;
-    const currentInLevel = xp % 120;
+    const safeXp = Math.max(0, Number(xp) || 0);
+    const level = Math.floor(safeXp / 120) + 1;
+    const currentInLevel = safeXp % 120;
     const pct = Math.round((currentInLevel / 120) * 100);
     return { level, currentInLevel, pct };
   }
@@ -107,15 +110,15 @@
     const lvl = getLevelInfo(state.xp);
     const nameEl = document.getElementById("hudStudentName");
     const avatarEl = document.getElementById("hudAvatar");
-    const eurosEl = document.getElementById("hudEuros");
     const xpEl = document.getElementById("hudXp");
     const streakEl = document.getElementById("hudStreak");
+    const blocksEl = document.getElementById("hudBlocks");
 
     if (nameEl) nameEl.textContent = state.studentName;
     if (avatarEl) avatarEl.textContent = state.avatar;
-    if (eurosEl) eurosEl.textContent = `${Number(state.euros || 0).toFixed(2).replace(".", ",")} €`;
     if (xpEl) xpEl.textContent = `Nv.${lvl.level} · ${state.xp} XP`;
     if (streakEl) streakEl.textContent = `${state.streak}d racha`;
+    if (blocksEl) blocksEl.textContent = `${state.cityBlocks} bloques`;
   }
 
   function getAllSubjects() {
@@ -132,7 +135,8 @@
     const prog = state.subjectProgress[subj.id] || { answered: 0, correct: 0 };
     const target = Math.max(30, (subj.topics || []).length * 25);
     const pct = Math.min(100, Math.round((prog.correct / target) * 100));
-    return { ...prog, pct };
+    const missedCount = (state.missedQuestions[subj.id] || []).length;
+    return { ...prog, pct, missedCount };
   }
 
   function switchView(viewName) {
@@ -163,12 +167,13 @@
       const m = getSubjectMastery(subj);
       const totalQs = (subj.topics || []).reduce((acc, t) => acc + (t.questions?.length || 0), 0);
       const hasInf = (subj.topics || []).some(t => typeof t.generator === "function");
+      const fallosBadge = m.missedCount > 0 ? ` · ${m.missedCount} fallos` : "";
       return `
         <div class="card subject-card" style="--subj-color:${subj.color}" data-action="open-subject" data-subj="${subj.id}">
           <div>
             <div class="subj-header">
               <div class="subj-icon">${subj.icon}</div>
-              <span class="subj-tag">${totalQs}+ preg.${hasInf ? " · ∞" : ""}</span>
+              <span class="subj-tag">${totalQs}+ preg.${hasInf ? " · ∞" : ""}${fallosBadge}</span>
             </div>
             <h3 class="subj-title">${subj.name}</h3>
             <p class="subj-desc mt-2">${subj.description}</p>
@@ -190,6 +195,7 @@
     const acc = state.completedQuestions > 0
       ? Math.round((state.correctQuestions / state.completedQuestions) * 100)
       : 0;
+    const totalMissed = Object.values(state.missedQuestions || {}).reduce((acc, arr) => acc + (arr?.length || 0), 0);
 
     const sumBox = document.getElementById("quickSummaryStats");
     if (sumBox) {
@@ -197,7 +203,7 @@
         <div class="card-elevated">
           <div class="muted" style="font-size:0.78rem;">PREGUNTAS RESUELTAS</div>
           <div style="font-size:1.35rem; font-weight:800; font-family:var(--font-mono); margin-top:4px;">${state.completedQuestions}</div>
-          <div class="muted" style="font-size:0.78rem;">Acierto global: ${acc}%</div>
+          <div class="muted" style="font-size:0.78rem;">Acierto: ${acc}% · Racha: ${state.answerStreak} (máx. ${state.bestStreak || state.answerStreak})</div>
         </div>
         <div class="card-elevated">
           <div class="muted" style="font-size:0.78rem;">STACK CITY 4ESO</div>
@@ -205,9 +211,9 @@
           <div class="muted" style="font-size:0.78rem;">Población: ${cityStats.population} hab · Altura máx: ${cityStats.maxFloors} pisos</div>
         </div>
         <div class="card-elevated">
-          <div class="muted" style="font-size:0.78rem;">BLOQUES DE GRÚA</div>
+          <div class="muted" style="font-size:0.78rem;">BLOQUES Y REPASO</div>
           <div style="font-size:1.35rem; font-weight:800; font-family:var(--font-mono); margin-top:4px; color:#6ee7b7;">${state.cityBlocks} bloques</div>
-          <div class="muted" style="font-size:0.78rem;">Acierta preguntas para conseguir bloques</div>
+          <div class="muted" style="font-size:0.78rem;">Pendientes de repasar: ${totalMissed} preguntas</div>
         </div>
       `;
     }
@@ -237,6 +243,29 @@
     };
   }
 
+  function addMissedQuestion(subjId, topicTitle, questionObj) {
+    if (!questionObj || !questionObj.q || !Array.isArray(questionObj.options)) return;
+    if (!state.missedQuestions[subjId]) state.missedQuestions[subjId] = [];
+    const list = state.missedQuestions[subjId];
+    const exists = list.some(item => item.q === questionObj.q);
+    if (!exists) {
+      list.push({
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        topicTitle: topicTitle || "",
+        q: questionObj.q,
+        options: [...questionObj.options],
+        answer: questionObj.answer,
+        hint: questionObj.hint || "",
+        explain: questionObj.explain || ""
+      });
+    }
+  }
+
+  function removeMissedQuestion(subjId, questionText) {
+    if (!state.missedQuestions[subjId]) return;
+    state.missedQuestions[subjId] = state.missedQuestions[subjId].filter(item => item.q !== questionText);
+  }
+
   function pickQuestionForTopic(topic, forceGenerator = false) {
     if (!topic) return null;
     if ((forceGenerator || Math.random() < 0.5) && typeof topic.generator === "function") {
@@ -257,6 +286,7 @@
     const topics = subj.topics || [];
     if (!topics[currentTopicIndex]) currentTopicIndex = 0;
     const topic = topics[currentTopicIndex];
+    const missedCount = (state.missedQuestions[subj.id] || []).length;
 
     const headerEl = document.getElementById("workspaceHeader");
     if (headerEl) {
@@ -287,9 +317,10 @@
     const modeBar = document.getElementById("modeBar");
     if (modeBar) {
       modeBar.innerHTML = `
-        <button type="button" class="btn ${currentMode === "study" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="study">👁️ Modo Estudio (Ocultar / Ver)</button>
-        <button type="button" class="btn ${currentMode === "practice" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="practice">⚡ Práctica Infinita (+€ & Bloques)</button>
-        <button type="button" class="btn ${currentMode === "exam" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="exam">📝 Simulacro del Tema (10 preg.)</button>
+        <button type="button" class="btn ${currentMode === "study" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="study">👁️ Modo Estudio</button>
+        <button type="button" class="btn ${currentMode === "practice" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="practice">⚡ Práctica Infinita (+XP & Bloques)</button>
+        <button type="button" class="btn ${currentMode === "exam" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="exam">📝 Simulacro (10 preg.)</button>
+        <button type="button" class="btn ${currentMode === "review" ? "btn-primary" : "btn-outline"}" data-action="set-mode" data-mode="review">🎯 Repaso de Fallos (${missedCount})</button>
       `;
     }
 
@@ -307,6 +338,8 @@
       renderPracticeMode(bodyEl, subj, topic);
     } else if (currentMode === "exam") {
       renderExamMode(bodyEl, subj, topic);
+    } else if (currentMode === "review") {
+      renderReviewMode(bodyEl, subj);
     }
   }
 
@@ -397,12 +430,19 @@
     renderSubjectWorkspace();
   }
 
-  function rewardCorrectAnswer(subjId, eurGain = 0.5, xpGain = 15, blockGain = 1) {
+  function rewardCorrectAnswer(subjId, baseXp = 15, baseBlocks = 1) {
     state.completedQuestions += 1;
     state.correctQuestions += 1;
-    state.euros = +(state.euros + eurGain).toFixed(2);
-    state.xp += xpGain;
-    state.cityBlocks += blockGain;
+    state.answerStreak = (state.answerStreak || 0) + 1;
+    if (state.answerStreak > (state.bestStreak || 0)) {
+      state.bestStreak = state.answerStreak;
+    }
+
+    const streakBonusXp = state.answerStreak >= 5 ? 10 : (state.answerStreak >= 3 ? 5 : 0);
+    const streakBonusBlock = (state.answerStreak > 0 && state.answerStreak % 5 === 0) ? 1 : 0;
+
+    state.xp += baseXp + streakBonusXp;
+    state.cityBlocks += baseBlocks + streakBonusBlock;
 
     if (!state.subjectProgress[subjId]) {
       state.subjectProgress[subjId] = { answered: 0, correct: 0 };
@@ -410,14 +450,22 @@
     state.subjectProgress[subjId].answered += 1;
     state.subjectProgress[subjId].correct += 1;
     saveState();
+
+    return {
+      xpEarned: baseXp + streakBonusXp,
+      blocksEarned: baseBlocks + streakBonusBlock,
+      streakBonusBlock
+    };
   }
 
-  function recordWrongAnswer(subjId) {
+  function recordWrongAnswer(subjId, topicTitle, questionObj) {
     state.completedQuestions += 1;
+    state.answerStreak = 0;
     if (!state.subjectProgress[subjId]) {
       state.subjectProgress[subjId] = { answered: 0, correct: 0 };
     }
     state.subjectProgress[subjId].answered += 1;
+    addMissedQuestion(subjId, topicTitle, questionObj);
     saveState();
   }
 
@@ -435,7 +483,7 @@
       <div class="card">
         <div class="flex-between mb-2">
           <span class="badge-pill">⚡ Práctica · ${topic.title} (${hasInfinite ? `${totalStatic} + ∞` : `${totalStatic} preg.`})</span>
-          <span class="muted" style="font-size:0.82rem;">Acierto: +0,50 € · +15 XP · +1 Bloque Torre</span>
+          <span class="muted" style="font-size:0.82rem;">Acierto: +15 XP · +1 Bloque · Racha: ${state.answerStreak}</span>
         </div>
         <h3 style="font-size:1.1rem; font-weight:700; margin-top:8px;">${q.q}</h3>
 
@@ -459,7 +507,7 @@
 
         ${answeredCurrent ? `
           <div class="feedback-panel" style="border-left-color:${q.selectedIdx === q.answer ? "#10b981" : "#ef4444"};">
-            <strong>${q.selectedIdx === q.answer ? "¡Correcto! Recompensa sumada." : "Respuesta revisada:"}</strong>
+            <strong>${q.selectedIdx === q.answer ? "¡Correcto! Recompensa sumada." : "Respuesta revisada (guardada en Repaso de Fallos):"}</strong>
             <p class="mt-2">${q.explain || ""}</p>
           </div>
         ` : ""}
@@ -472,12 +520,19 @@
     answeredCurrent = true;
     activeQuestion.selectedIdx = idx;
     const subj = getSubject(currentSubjectId);
+    const topic = subj?.topics?.[currentTopicIndex];
+
     if (idx === activeQuestion.answer) {
-      rewardCorrectAnswer(subj.id, 0.5, 15, 1);
-      toast("¡Acierto! +0,50 € · +15 XP · +1 Bloque para tu rascacielos");
+      removeMissedQuestion(subj.id, activeQuestion.q);
+      const gain = rewardCorrectAnswer(subj.id, 15, 1);
+      toast(
+        gain.streakBonusBlock > 0
+          ? `¡Racha de ${state.answerStreak}! +${gain.xpEarned} XP · +${gain.blocksEarned} Bloques`
+          : `¡Acierto! +${gain.xpEarned} XP · +${gain.blocksEarned} Bloque para tu rascacielos`
+      );
     } else {
-      recordWrongAnswer(subj.id);
-      toast("Revisa la explicación y sigue sumando.");
+      recordWrongAnswer(subj.id, topic?.title || "", activeQuestion);
+      toast("Guardada en Repaso de Fallos. ¡Revisa la explicación!");
     }
     renderSubjectWorkspace();
   }
@@ -549,12 +604,14 @@
   function answerExam(idx) {
     const q = examQuestions[examIndex];
     const subj = getSubject(currentSubjectId);
+    const topic = subj?.topics?.[currentTopicIndex];
     if (!q) return;
     if (idx === q.answer) {
       examScore += 1;
-      rewardCorrectAnswer(subj.id, 0.5, 20, 1);
+      removeMissedQuestion(subj.id, q.q);
+      rewardCorrectAnswer(subj.id, 20, 1);
     } else {
-      recordWrongAnswer(subj.id);
+      recordWrongAnswer(subj.id, topic?.title || "", q);
     }
     examIndex += 1;
     if (examIndex >= examQuestions.length) {
@@ -564,14 +621,102 @@
     renderSubjectWorkspace();
   }
 
+  function renderReviewMode(container, subj) {
+    const missedList = state.missedQuestions[subj.id] || [];
+    if (!missedList.length) {
+      container.innerHTML = `
+        <div class="card">
+          <span class="badge-pill">🎯 Repaso de Fallos</span>
+          <h3 style="font-size:1.15rem; font-weight:700; margin-top:10px;">¡Sin fallos pendientes en ${subj.name}!</h3>
+          <p class="muted mt-2">Las preguntas que falles en Práctica, Simulacro o Ciudad aparecerán aquí para que puedas superarlas y ganar XP y bloques.</p>
+          <button type="button" class="btn btn-primary mt-4" data-action="set-mode" data-mode="practice">Ir a Práctica Infinita →</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (!activeQuestion || !missedList.some(m => m.q === activeQuestion.q)) {
+      activeQuestion = shuffleQuestionOptions({ ...missedList[0] });
+      answeredCurrent = false;
+      hintVisible = false;
+    }
+
+    const q = activeQuestion;
+    container.innerHTML = `
+      <div class="card">
+        <div class="flex-between mb-2">
+          <span class="badge-pill">🎯 Repaso de Fallos · ${missedList.length} pendiente(s)</span>
+          <span class="muted" style="font-size:0.82rem;">${q.topicTitle || subj.name}</span>
+        </div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-top:8px;">${q.q}</h3>
+
+        <div class="option-list">
+          ${q.options.map((opt, idx) => {
+            let cls = "option-btn";
+            if (answeredCurrent) {
+              if (idx === q.answer) cls += " correct";
+              else if (idx === q.selectedIdx && idx !== q.answer) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" ${answeredCurrent ? "disabled" : ""} data-action="answer-review" data-index="${idx}">${opt}</button>`;
+          }).join("")}
+        </div>
+
+        <div class="flex-gap mt-4">
+          ${q.hint && !answeredCurrent ? `<button type="button" class="btn btn-sm btn-outline" data-action="show-hint">💡 Ver pista</button>` : ""}
+          ${answeredCurrent ? `<button type="button" class="btn btn-primary" data-action="next-review">Siguiente fallo →</button>` : ""}
+        </div>
+
+        ${hintVisible && !answeredCurrent ? `<div class="feedback-panel" style="border-left-color:var(--accent-warn);"><strong>Pista:</strong> ${q.hint}</div>` : ""}
+
+        ${answeredCurrent ? `
+          <div class="feedback-panel" style="border-left-color:${q.selectedIdx === q.answer ? "#10b981" : "#ef4444"};">
+            <strong>${q.selectedIdx === q.answer ? "¡Fallo superado! +15 XP · +1 Bloque" : "Sigue intentándolo, revisa la explicación:"}</strong>
+            <p class="mt-2">${q.explain || ""}</p>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function answerReview(idx) {
+    if (answeredCurrent || !activeQuestion) return;
+    answeredCurrent = true;
+    activeQuestion.selectedIdx = idx;
+    const subj = getSubject(currentSubjectId);
+    if (idx === activeQuestion.answer) {
+      removeMissedQuestion(subj.id, activeQuestion.q);
+      const gain = rewardCorrectAnswer(subj.id, 15, 1);
+      toast(`¡Fallo corregido! +${gain.xpEarned} XP · +${gain.blocksEarned} Bloque`);
+    } else {
+      recordWrongAnswer(subj.id, activeQuestion.topicTitle || "", activeQuestion);
+      toast("Aún no es correcta. Revisa la explicación.");
+    }
+    renderSubjectWorkspace();
+  }
+
+  function nextReviewQuestion() {
+    const subj = getSubject(currentSubjectId);
+    const missedList = state.missedQuestions[subj.id] || [];
+    if (!missedList.length) {
+      activeQuestion = null;
+    } else {
+      const nextItem = missedList.find(m => m.q !== activeQuestion?.q) || missedList[0];
+      activeQuestion = shuffleQuestionOptions({ ...nextItem });
+    }
+    answeredCurrent = false;
+    hintVisible = false;
+    renderSubjectWorkspace();
+  }
+
   function setMode(mode) {
     currentMode = mode;
+    activeQuestion = null;
+    answeredCurrent = false;
+    hintVisible = false;
     if (mode === "practice") {
       const subj = getSubject(currentSubjectId);
       const topic = subj?.topics?.[currentTopicIndex];
       activeQuestion = pickQuestionForTopic(topic, false);
-      answeredCurrent = false;
-      hintVisible = false;
     } else if (mode === "exam") {
       startTopicExam();
     }
@@ -597,6 +742,7 @@
     const topics = subj?.topics || [];
     const topic = topics[Math.floor(Math.random() * topics.length)];
     cityChallengeQuestion = pickQuestionForTopic(topic, Math.random() < 0.5);
+    if (cityChallengeQuestion) cityChallengeQuestion._topicTitle = topic?.title || subj?.name || "";
     cityChallengeAnswered = false;
   }
 
@@ -634,6 +780,16 @@
       `).join("");
     }
 
+    const milestonesEl = document.getElementById("cityMilestonesBox");
+    if (milestonesEl && typeof window.CityBuilder.evaluateMilestones === "function") {
+      const badges = window.CityBuilder.evaluateMilestones(state.cityTowers);
+      milestonesEl.innerHTML = badges.map(b => `
+        <span class="badge-pill" title="${b.desc}" style="opacity:${b.unlocked ? "1" : "0.42"};">
+          ${b.icon} ${b.label}${b.unlocked ? " ✓" : ""}
+        </span>
+      `).join("");
+    }
+
     const dropBtn = document.getElementById("dropBlockBtn");
     if (dropBtn) {
       dropBtn.disabled = state.cityBlocks <= 0;
@@ -651,9 +807,9 @@
           state.cityBlocks = Math.max(0, state.cityBlocks - 1);
         }
         if (res.success) {
-          state.xp += res.xpBonus;
-          if (res.eurBonus > 0) {
-            state.euros = +(state.euros + res.eurBonus).toFixed(2);
+          state.xp += res.xpBonus || 0;
+          if (res.bonusBlockEarned > 0) {
+            state.cityBlocks += res.bonusBlockEarned;
           }
           toast(res.message);
         } else {
@@ -701,16 +857,17 @@
     cityChallengeAnswered = true;
     cityChallengeQuestion.selectedIdx = idx;
     if (idx === cityChallengeQuestion.answer) {
-      rewardCorrectAnswer(currentSubjectId, 0.5, 15, 1);
-      toast("¡Bloque ganado! +1 Bloque de Grúa · +0,50 € · +15 XP");
+      removeMissedQuestion(currentSubjectId, cityChallengeQuestion.q);
+      const gain = rewardCorrectAnswer(currentSubjectId, 15, 1);
+      toast(`¡Bloque ganado! +${gain.blocksEarned} Bloque de Grúa · +${gain.xpEarned} XP`);
     } else {
-      recordWrongAnswer(currentSubjectId);
-      toast("No has sumado bloque esta vez. ¡Prueba otra!");
+      recordWrongAnswer(currentSubjectId, cityChallengeQuestion._topicTitle || "", cityChallengeQuestion);
+      toast("No has sumado bloque esta vez. Guardada para repasar.");
     }
     renderCityBuilder();
   }
 
-  // --- SHOP & REWARDS ---
+  // --- THEMES & REWARDS (XP / LOGROS, SIN VALES REALES) ---
   function renderShop() {
     const themesBox = document.getElementById("shopThemesGrid");
     if (themesBox) {
@@ -722,12 +879,12 @@
             <div style="font-weight:700;">${th.name}</div>
             <p class="muted mt-2" style="font-size:0.8rem;">${th.desc}</p>
             <div class="flex-between mt-3">
-              <span style="font-family:var(--font-mono); font-weight:700; color:#6ee7b7;">${th.priceEur === 0 ? "Gratis" : `${th.priceEur} €`}</span>
+              <span style="font-family:var(--font-mono); font-weight:700; color:#6ee7b7;">${th.priceXp === 0 ? "Gratis" : `${th.priceXp} XP`}</span>
               ${active
                 ? `<span class="badge-pill">Activo</span>`
                 : owned
                   ? `<button type="button" class="btn btn-sm btn-primary" data-action="equip-theme" data-theme="${th.id}">Activar</button>`
-                  : `<button type="button" class="btn btn-sm btn-success" data-action="buy-theme" data-theme="${th.id}" data-cost="${th.priceEur}">Comprar</button>`
+                  : `<button type="button" class="btn btn-sm btn-success" data-action="buy-theme" data-theme="${th.id}" data-cost="${th.priceXp}">Desbloquear</button>`
               }
             </div>
           </div>
@@ -736,26 +893,26 @@
     }
 
     const vouchersBox = document.getElementById("shopVouchersGrid");
-    if (vouchersBox) {
-      vouchersBox.innerHTML = state.vouchers.map(v => `
-        <div class="card-elevated">
-          <div style="font-weight:700;">🎟️ ${v.title}</div>
-          <p class="muted mt-2" style="font-size:0.8rem;">${v.desc}</p>
-          <div class="flex-between mt-3">
-            <span style="font-family:var(--font-mono); font-weight:700; color:#6ee7b7;">${v.costEur} €</span>
-            <button type="button" class="btn btn-sm btn-primary" data-action="redeem-voucher" data-id="${v.id}">Canjear vale</button>
+    if (vouchersBox && typeof window.CityBuilder.evaluateMilestones === "function") {
+      const badges = window.CityBuilder.evaluateMilestones(state.cityTowers);
+      vouchersBox.innerHTML = badges.map(b => `
+        <div class="card-elevated" style="opacity:${b.unlocked ? "1" : "0.65"};">
+          <div style="font-weight:700;">${b.icon} ${b.label}</div>
+          <p class="muted mt-2" style="font-size:0.8rem;">${b.desc}</p>
+          <div class="mt-3">
+            <span class="badge-pill">${b.unlocked ? "Desbloqueado ✓" : "Por conseguir"}</span>
           </div>
         </div>
       `).join("");
     }
   }
 
-  function buyTheme(themeId, cost) {
-    if (state.euros < cost) {
-      toast("No tienes suficientes euros todavía.");
+  function buyTheme(themeId, costXp) {
+    if (state.xp < costXp) {
+      toast(`Necesitas ${costXp} XP para desbloquear este tema.`);
       return;
     }
-    state.euros = +(state.euros - cost).toFixed(2);
+    state.xp -= costXp;
     if (!state.unlockedThemes.includes(themeId)) state.unlockedThemes.push(themeId);
     state.themeId = themeId;
     saveState();
@@ -771,51 +928,24 @@
     renderShop();
   }
 
-  function addCustomVoucher() {
-    const titleInput = document.getElementById("newVoucherTitle");
-    const costInput = document.getElementById("newVoucherCost");
-    const title = (titleInput?.value || "").trim();
-    const cost = Math.max(1, Number(costInput?.value || 5));
-    if (!title) {
-      toast("Escribe el nombre del vale.");
-      return;
-    }
-    state.vouchers.push({
-      id: "v_" + Date.now(),
-      title,
-      costEur: cost,
-      desc: "Vale personalizado añadido en casa."
-    });
-    titleInput.value = "";
-    saveState();
-    toast("Vale añadido a la tienda.");
-    renderShop();
-  }
-
-  function redeemVoucher(id) {
-    const v = state.vouchers.find(item => item.id === id);
-    if (!v) return;
-    if (state.euros < v.costEur) {
-      toast(`Necesitas ${v.costEur} € para canjear este vale.`);
-      return;
-    }
-    state.euros = +(state.euros - v.costEur).toFixed(2);
-    saveState();
-    toast(`¡Vale canjeado: "${v.title}"! Enseñadlo en casa.`);
-  }
-
   // --- PROFILE & EXPORT/IMPORT ---
+  function renderAvatarPicker() {
+    const avPicker = document.getElementById("avatarPicker");
+    if (!avPicker) return;
+    avPicker.innerHTML = AVATARS.map(av => `
+      <button type="button" class="btn btn-sm ${draftAvatar === av ? "btn-primary" : "btn-outline"}" data-action="pick-avatar" data-avatar="${av}">${av}</button>
+    `).join("");
+  }
+
   function openProfileModal() {
     const modal = document.getElementById("profileModal");
     if (!modal) return;
-    document.getElementById("profileNameInput").value = state.studentName;
-    const avPicker = document.getElementById("avatarPicker");
-    if (avPicker) {
-      avPicker.innerHTML = AVATARS.map(av => `
-        <button type="button" class="btn btn-sm ${state.avatar === av ? "btn-primary" : "btn-outline"}" data-action="pick-avatar" data-avatar="${av}">${av}</button>
-      `).join("");
-    }
+    draftAvatar = AVATARS.includes(state.avatar) ? state.avatar : "⚡";
+    const nameInput = document.getElementById("profileNameInput");
+    if (nameInput) nameInput.value = state.studentName;
+    renderAvatarPicker();
     modal.classList.add("open");
+    if (nameInput) nameInput.focus();
   }
 
   function closeProfileModal() {
@@ -823,11 +953,19 @@
   }
 
   function saveProfileModal() {
-    const val = (document.getElementById("profileNameInput")?.value || "").trim();
-    if (val) state.studentName = val;
+    const nameInput = document.getElementById("profileNameInput");
+    const val = (nameInput?.value || "").trim();
+    if (val) {
+      state.studentName = val;
+    } else if (!state.studentName) {
+      state.studentName = "Estudiante 4.º ESO";
+    }
+    if (AVATARS.includes(draftAvatar)) {
+      state.avatar = draftAvatar;
+    }
     saveState();
     closeProfileModal();
-    toast("Perfil actualizado.");
+    toast("Perfil guardado.");
   }
 
   function exportProgress() {
@@ -848,10 +986,17 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        state = { ...defaultState(), ...parsed };
+        state = {
+          ...defaultState(),
+          ...parsed,
+          cityTowers: Array.isArray(parsed.cityTowers) && parsed.cityTowers.length === window.CityBuilder.TOWER_SLOTS.length
+            ? parsed.cityTowers
+            : window.CityBuilder.createInitialTowers()
+        };
         saveState();
         renderDashboard();
         renderCityBuilder();
+        renderShop();
         toast("Progreso importado correctamente.");
       } catch {
         toast("El archivo JSON no es válido.");
@@ -862,10 +1007,12 @@
 
   function resetAllProgress() {
     state = defaultState();
+    draftAvatar = state.avatar;
     saveState();
     renderDashboard();
     renderCityBuilder();
-    toast("Progreso reiniciado a 0,00 €.");
+    renderShop();
+    toast("Progreso reiniciado a 0 XP.");
   }
 
   document.addEventListener("click", (event) => {
@@ -881,8 +1028,8 @@
     } else if (action === "close-profile") {
       closeProfileModal();
     } else if (action === "pick-avatar") {
-      state.avatar = target.dataset.avatar;
-      openProfileModal();
+      draftAvatar = target.dataset.avatar;
+      renderAvatarPicker();
     } else if (action === "save-profile") {
       saveProfileModal();
     } else if (action === "export-progress") {
@@ -922,6 +1069,10 @@
     } else if (action === "restart-exam") {
       startTopicExam();
       renderSubjectWorkspace();
+    } else if (action === "answer-review") {
+      answerReview(Number(target.dataset.index));
+    } else if (action === "next-review") {
+      nextReviewQuestion();
     } else if (action === "select-tower") {
       state.activeTowerIndex = Number(target.dataset.index);
       saveState();
@@ -937,14 +1088,22 @@
       buyTheme(target.dataset.theme, Number(target.dataset.cost));
     } else if (action === "equip-theme") {
       equipTheme(target.dataset.theme);
-    } else if (action === "add-voucher") {
-      addCustomVoucher();
-    } else if (action === "redeem-voucher") {
-      redeemVoucher(target.dataset.id);
     }
   });
 
   document.addEventListener("keydown", (event) => {
+    const modal = document.getElementById("profileModal");
+    if (modal?.classList.contains("open")) {
+      if (event.key === "Escape") {
+        closeProfileModal();
+        return;
+      }
+      if (event.key === "Enter" && document.activeElement?.id === "profileNameInput") {
+        event.preventDefault();
+        saveProfileModal();
+        return;
+      }
+    }
     if (currentView === "city" && event.code === "Space" && document.activeElement?.tagName !== "INPUT") {
       event.preventDefault();
       window.CityBuilder.dropCurrentBlock();
