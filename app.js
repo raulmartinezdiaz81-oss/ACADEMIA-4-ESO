@@ -942,10 +942,18 @@
     if (!modal) return;
     draftAvatar = AVATARS.includes(state.avatar) ? state.avatar : "⚡";
     const nameInput = document.getElementById("profileNameInput");
-    if (nameInput) nameInput.value = state.studentName;
+    if (nameInput) {
+      nameInput.readOnly = false;
+      nameInput.disabled = false;
+      nameInput.value = state.studentName || "";
+    }
     renderAvatarPicker();
     modal.classList.add("open");
-    if (nameInput) nameInput.focus();
+    if (nameInput) {
+      setTimeout(() => {
+        nameInput.focus();
+      }, 40);
+    }
   }
 
   function closeProfileModal() {
@@ -1016,6 +1024,9 @@
   }
 
   document.addEventListener("click", (event) => {
+    if (event.target.closest(".modal-card") && !event.target.closest("[data-action]")) {
+      return;
+    }
     const target = event.target.closest("[data-action]");
     if (!target) return;
 
@@ -1109,6 +1120,18 @@
       window.CityBuilder.dropCurrentBlock();
     }
   });
+
+  document.addEventListener("input", (event) => {
+    if (event.target && event.target.id === "profileNameInput") {
+      event.stopPropagation();
+    }
+  });
+
+  document.addEventListener("touchstart", (event) => {
+    if (event.target && event.target.id === "profileNameInput") {
+      event.stopPropagation();
+    }
+  }, { passive: true });
 
   document.addEventListener("change", (event) => {
     if (event.target && event.target.id === "citySubjectSelect") {
