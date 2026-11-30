@@ -2,23 +2,31 @@ window.SUBJECTS_DATA = window.SUBJECTS_DATA || {};
 window.SUBJECTS_DATA.lengua = {
   "id": "lengua",
   "name": "Lengua y Literatura",
-  "shortTag": "4.º ESO · Sintaxis y Literatura",
+  "shortTag": "4.º ESO · Sintaxis, Texto, Normativa y Literatura",
   "icon": "✍️",
   "color": "#a855f7",
-  "description": "Oración compuesta, funciones sintácticas, normativa ortográfica y literatura de los siglos XIX y XX.",
+  "description": "Oración simple y compuesta, funciones sintácticas, normativa ortográfica, recursos literarios, propiedades del texto y literatura de los siglos XIX y XX.",
   "topics": [
     {
       "id": "sintaxis_compuesta",
       "title": "1. Sintaxis: Oración Simple y Compuesta",
-      "summary": "Coordinación, yuxtaposición, pasivas, impersonales y funciones sintácticas clave.",
+      "summary": "Coordinación, yuxtaposición, subordinación sustantiva/relativo/adverbial, pasivas, impersonales y funciones sintácticas.",
       "flashcards": [
         {
           "concept": "Oraciones coordinadas adversativas",
-          "detail": "Expresan oposición: pero, sino, sin embargo."
+          "detail": "Expresan oposición: pero, sino (que), sin embargo."
         },
         {
           "concept": "Oraciones yuxtapuestas",
           "detail": "Se unen sin nexo mediante coma, punto y coma o dos puntos."
+        },
+        {
+          "concept": "Pasiva perifrástica vs. pasiva refleja",
+          "detail": "Perifrástica: ser + participio + C. Agente. Refleja: 'se' + verbo activo en 3.ª persona concordando con el sujeto paciente."
+        },
+        {
+          "concept": "Atributo vs. C. Predicativo",
+          "detail": "Atributo: con verbos copulativos (ser, estar, parecer) y sustituible por 'lo'. Predicativo: con verbos predicativos."
         }
       ],
       "questions": [
@@ -83,7 +91,7 @@ window.SUBJECTS_DATA.lengua = {
           "explain": "El Complemento Predicativo concuerda con el sujeto/CD con verbos no copulativos."
         },
         {
-          "q": "Analiza la siguiente oración (1): «Ni estudia ni trabaja.»",
+          "q": "¿Qué tipo de oración compuesta es: «Ni estudia ni trabaja.»?",
           "options": [
             "Coordinada copulativa",
             "Coordinada adversativa",
@@ -91,11 +99,11 @@ window.SUBJECTS_DATA.lengua = {
             "Yuxtapuesta"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Los nexos 'y, e, ni' son copulativos."
+          "hint": "Fíjate en la correlación negativa 'ni... ni'.",
+          "explain": "Los nexos 'y, e, ni' son copulativos y enlazan elementos sumando o negando."
         },
         {
-          "q": "Analiza la siguiente oración (2): «O sales ahora o perderás el autobús.»",
+          "q": "¿Qué tipo de oración compuesta es: «O sales ahora o perderás el autobús.»?",
           "options": [
             "Coordinada disyuntiva",
             "Coordinada copulativa",
@@ -103,11 +111,11 @@ window.SUBJECTS_DATA.lengua = {
             "Yuxtapuesta"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El nexo 'o... o' indica alternancia/elección."
+          "hint": "El nexo 'o... o' presenta opciones excluyentes.",
+          "explain": "La coordinación disyuntiva presenta alternativas entre las que elegir."
         },
         {
-          "q": "Analiza la siguiente oración (3): «No fue al parque, sino que se quedó leyendo.»",
+          "q": "¿Qué tipo de oración compuesta es: «No fue al parque, sino que se quedó leyendo.»?",
           "options": [
             "Coordinada adversativa",
             "Coordinada copulativa",
@@ -115,11 +123,11 @@ window.SUBJECTS_DATA.lengua = {
             "Yuxtapuesta"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Sino (que)' expresa oposición excluyente."
+          "hint": "Contrapone una afirmación a una negación previa.",
+          "explain": "'Sino (que)' es un nexo coordinado adversativo excluyente."
         },
         {
-          "q": "Analiza la siguiente oración (4): «Llegué, vi, vencí.»",
+          "q": "¿Qué estructura presenta la oración: «Llegué, vi, vencí.»?",
           "options": [
             "Yuxtapuesta",
             "Coordinada copulativa",
@@ -127,23 +135,23 @@ window.SUBJECTS_DATA.lengua = {
             "Coordinada disyuntiva"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Proposiciones separadas por comas sin nexo."
+          "hint": "Los verbos se enlazan mediante comas sin conjunción.",
+          "explain": "Las proposiciones yuxtapuestas se unen sin nexo explícito, mediante signos de puntuación."
         },
         {
-          "q": "Analiza la siguiente oración (5): «Ya ríe, ya llora sin motivo aparente.»",
+          "q": "¿Qué relación se da en: «Ya ríe, ya llora sin motivo aparente.»?",
           "options": [
-            "Coordinada distributiva / disyuntiva",
+            "Coordinada distributiva",
             "Coordinada copulativa",
             "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Pasiva refleja"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Alternancia de acciones."
+          "hint": "Usa nexos correlativos ('ya... ya') que alternan estados o acciones.",
+          "explain": "Los nexos correlativos 'ya... ya', 'bien... bien' marcan alternancia o distribución."
         },
         {
-          "q": "Analiza la siguiente oración (6): «Es decir, debemos entregar el trabajo mañana.»",
+          "q": "¿Qué tipo de coordinación aparece en: «Es decir, debemos entregar el trabajo mañana.»?",
           "options": [
             "Coordinada explicativa",
             "Coordinada copulativa",
@@ -151,47 +159,47 @@ window.SUBJECTS_DATA.lengua = {
             "Coordinada disyuntiva"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Es decir', 'o sea', 'esto es' aclaran la primera proposición."
+          "hint": "'Es decir' aclara o reformula lo dicho antes.",
+          "explain": "Nexos como 'es decir', 'o sea' o 'esto es' introducen proposiciones explicativas."
         },
         {
-          "q": "Analiza la siguiente oración (7): «El libro fue leído por toda la clase.»",
+          "q": "¿Cómo se clasifica la oración: «El libro fue leído por toda la clase.»?",
           "options": [
             "Oración pasiva perifrástica",
             "Coordinada copulativa",
             "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Impersonal"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo 'ser' + participio + Complemento Agente."
+          "hint": "Verbo 'ser' + participio ('fue leído') y 'por toda la clase' como agente.",
+          "explain": "La pasiva perifrástica lleva sujeto paciente, verbo 'ser' + participio y complemento agente."
         },
         {
-          "q": "Analiza la siguiente oración (8): «Se venden pisos en el centro de Alicante.»",
+          "q": "¿Cómo se clasifica la oración: «Se venden pisos en el centro de Alicante.»?",
           "options": [
             "Pasiva refleja",
             "Coordinada copulativa",
             "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Impersonal con 'haber'"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Partícula 'se' + verbo activo en 3.ª persona concordando con 'pisos'."
+          "hint": "Fíjate en 'se' y en que 'pisos' (plural) concuerda con 'venden' (plural).",
+          "explain": "En la pasiva refleja, 'se' acompaña a un verbo en 3.ª persona que concuerda con el sujeto paciente ('pisos')."
         },
         {
-          "q": "Analiza la siguiente oración (9): «En Alicante llueve poco en verano.»",
+          "q": "¿Cómo se clasifica la oración: «En Alicante llueve poco en verano.»?",
           "options": [
             "Oración impersonal",
             "Coordinada copulativa",
             "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Pasiva perifrástica"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo meteorológico sin sujeto léxico ni gramatical."
+          "hint": "El verbo 'llover' no admite sujeto léxico.",
+          "explain": "Las oraciones con verbos meteorológicos ('llover', 'nevar', 'tronar') son impersonales."
         },
         {
-          "q": "Analiza la siguiente oración (10): «Había mucha gente en el concierto.»",
+          "q": "¿Cómo se clasifica la oración: «Había mucha gente en el concierto.»?",
           "options": [
             "Oración impersonal con 'haber'",
             "Coordinada copulativa",
@@ -199,443 +207,115 @@ window.SUBJECTS_DATA.lengua = {
             "Coordinada disyuntiva"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El verbo 'haber' existencial es impersonal (siempre en singular)."
+          "hint": "'Mucha gente' es Complemento Directo, no sujeto.",
+          "explain": "El verbo 'haber' existencial es impersonal y se mantiene en 3.ª persona del singular."
         },
         {
-          "q": "Analiza la siguiente oración (11): «Ni estudia ni trabaja.»",
+          "q": "¿Qué tipo de subordinada es 'que vengas pronto' en «Quiero que vengas pronto»?",
           "options": [
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
+            "Subordinada sustantiva (en función de CD)",
+            "Subordinada adjetiva / de relativo",
+            "Subordinada adverbial de lugar",
+            "Coordinada explicativa"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Los nexos 'y, e, ni' son copulativos."
+          "hint": "Se puede sustituir por el pronombre 'lo' ('Lo quiero').",
+          "explain": "La subordinada sustantiva equivale a un sintagma nominal y puede sustituirse por 'eso' o 'lo'."
         },
         {
-          "q": "Analiza la siguiente oración (12): «O sales ahora o perderás el autobús.»",
+          "q": "¿Qué función cumple la proposición subrayada en «El libro que me prestaste es fascinante»?",
           "options": [
-            "Coordinada disyuntiva",
-            "Coordinada copulativa",
+            "Subordinada de relativo / adjetiva (Complemento del Nombre)",
+            "Subordinada sustantiva de sujeto",
             "Coordinada adversativa",
-            "Yuxtapuesta"
+            "Complemento Agente"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El nexo 'o... o' indica alternancia/elección."
+          "hint": "'Que' tiene como antecedente al sustantivo 'libro'.",
+          "explain": "Las subordinadas de relativo con antecedente expreso funcionan como complemento del nombre."
         },
         {
-          "q": "Analiza la siguiente oración (13): «No fue al parque, sino que se quedó leyendo.»",
+          "q": "¿Qué complemento exige una preposición seleccionada por el verbo, como en «Confío en tus posibilidades»?",
           "options": [
-            "Coordinada adversativa",
-            "Coordinada copulativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
+            "Complemento de Régimen (CRég)",
+            "Complemento Directo",
+            "Atributo",
+            "Complemento Circunstancial de Compañía"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Sino (que)' expresa oposición excluyente."
+          "hint": "'Confiar en algo': la preposición 'en' es obligatoria.",
+          "explain": "El Complemento de Régimen va encabezado por una preposición exigida por el significado del verbo."
         },
         {
-          "q": "Analiza la siguiente oración (14): «Llegué, vi, vencí.»",
+          "q": "¿Qué función desempeña 'nerviosa' en «Laura parecía nerviosa antes del examen»?",
           "options": [
-            "Yuxtapuesta",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Atributo",
+            "Complemento Predicativo",
+            "Complemento Directo",
+            "Complemento Indirecto"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Proposiciones separadas por comas sin nexo."
+          "hint": "Aparece con un verbo copulativo ('parecer') y se sustituye por 'lo' ('Lo parecía').",
+          "explain": "Con 'ser', 'estar' y 'parecer', el sintagma que expresa cualidad del sujeto es el Atributo."
         },
         {
-          "q": "Analiza la siguiente oración (15): «Ya ríe, ya llora sin motivo aparente.»",
+          "q": "¿Cómo se clasifica la oración «Se vive muy bien en esta ciudad»?",
           "options": [
-            "Coordinada distributiva / disyuntiva",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Alternancia de acciones."
-        },
-        {
-          "q": "Analiza la siguiente oración (16): «Es decir, debemos entregar el trabajo mañana.»",
-          "options": [
-            "Coordinada explicativa",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Es decir', 'o sea', 'esto es' aclaran la primera proposición."
-        },
-        {
-          "q": "Analiza la siguiente oración (17): «El libro fue leído por toda la clase.»",
-          "options": [
-            "Oración pasiva perifrástica",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo 'ser' + participio + Complemento Agente."
-        },
-        {
-          "q": "Analiza la siguiente oración (18): «Se venden pisos en el centro de Alicante.»",
-          "options": [
+            "Impersonal refleja (con 'se')",
             "Pasiva refleja",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Pasiva perifrástica",
+            "Coordinada copulativa"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Partícula 'se' + verbo activo en 3.ª persona concordando con 'pisos'."
+          "hint": "No hay sujeto paciente posible y el verbo va siempre en 3.ª persona del singular.",
+          "explain": "En las impersonales con 'se', el verbo está inmovilizado en singular y no existe sujeto."
         },
         {
-          "q": "Analiza la siguiente oración (19): «En Alicante llueve poco en verano.»",
+          "q": "¿Qué tipo de relación adverbial expresa «No salimos porque estaba diluviando»?",
           "options": [
-            "Oración impersonal",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Causal",
+            "Final",
+            "Concesiva",
+            "Condicional"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo meteorológico sin sujeto léxico ni gramatical."
+          "hint": "Indica el motivo por el que no se realizó la acción.",
+          "explain": "El nexo 'porque' introduce la causa de la oración principal."
         },
         {
-          "q": "Analiza la siguiente oración (20): «Había mucha gente en el concierto.»",
+          "q": "¿Qué tipo de relación expresa «Aunque llueva mañana, iremos de excursión»?",
           "options": [
-            "Oración impersonal con 'haber'",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
+            "Concesiva",
+            "Causal",
+            "Consecutiva",
+            "Comparativa"
           ],
           "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El verbo 'haber' existencial es impersonal (siempre en singular)."
-        },
-        {
-          "q": "Analiza la siguiente oración (21): «Ni estudia ni trabaja.»",
-          "options": [
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Los nexos 'y, e, ni' son copulativos."
-        },
-        {
-          "q": "Analiza la siguiente oración (22): «O sales ahora o perderás el autobús.»",
-          "options": [
-            "Coordinada disyuntiva",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El nexo 'o... o' indica alternancia/elección."
-        },
-        {
-          "q": "Analiza la siguiente oración (23): «No fue al parque, sino que se quedó leyendo.»",
-          "options": [
-            "Coordinada adversativa",
-            "Coordinada copulativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Sino (que)' expresa oposición excluyente."
-        },
-        {
-          "q": "Analiza la siguiente oración (24): «Llegué, vi, vencí.»",
-          "options": [
-            "Yuxtapuesta",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Proposiciones separadas por comas sin nexo."
-        },
-        {
-          "q": "Analiza la siguiente oración (25): «Ya ríe, ya llora sin motivo aparente.»",
-          "options": [
-            "Coordinada distributiva / disyuntiva",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Alternancia de acciones."
-        },
-        {
-          "q": "Analiza la siguiente oración (26): «Es decir, debemos entregar el trabajo mañana.»",
-          "options": [
-            "Coordinada explicativa",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Es decir', 'o sea', 'esto es' aclaran la primera proposición."
-        },
-        {
-          "q": "Analiza la siguiente oración (27): «El libro fue leído por toda la clase.»",
-          "options": [
-            "Oración pasiva perifrástica",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo 'ser' + participio + Complemento Agente."
-        },
-        {
-          "q": "Analiza la siguiente oración (28): «Se venden pisos en el centro de Alicante.»",
-          "options": [
-            "Pasiva refleja",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Partícula 'se' + verbo activo en 3.ª persona concordando con 'pisos'."
-        },
-        {
-          "q": "Analiza la siguiente oración (29): «En Alicante llueve poco en verano.»",
-          "options": [
-            "Oración impersonal",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo meteorológico sin sujeto léxico ni gramatical."
-        },
-        {
-          "q": "Analiza la siguiente oración (30): «Había mucha gente en el concierto.»",
-          "options": [
-            "Oración impersonal con 'haber'",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El verbo 'haber' existencial es impersonal (siempre en singular)."
-        },
-        {
-          "q": "Analiza la siguiente oración (31): «Ni estudia ni trabaja.»",
-          "options": [
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Los nexos 'y, e, ni' son copulativos."
-        },
-        {
-          "q": "Analiza la siguiente oración (32): «O sales ahora o perderás el autobús.»",
-          "options": [
-            "Coordinada disyuntiva",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El nexo 'o... o' indica alternancia/elección."
-        },
-        {
-          "q": "Analiza la siguiente oración (33): «No fue al parque, sino que se quedó leyendo.»",
-          "options": [
-            "Coordinada adversativa",
-            "Coordinada copulativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Sino (que)' expresa oposición excluyente."
-        },
-        {
-          "q": "Analiza la siguiente oración (34): «Llegué, vi, vencí.»",
-          "options": [
-            "Yuxtapuesta",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Proposiciones separadas por comas sin nexo."
-        },
-        {
-          "q": "Analiza la siguiente oración (35): «Ya ríe, ya llora sin motivo aparente.»",
-          "options": [
-            "Coordinada distributiva / disyuntiva",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Alternancia de acciones."
-        },
-        {
-          "q": "Analiza la siguiente oración (36): «Es decir, debemos entregar el trabajo mañana.»",
-          "options": [
-            "Coordinada explicativa",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Es decir', 'o sea', 'esto es' aclaran la primera proposición."
-        },
-        {
-          "q": "Analiza la siguiente oración (37): «El libro fue leído por toda la clase.»",
-          "options": [
-            "Oración pasiva perifrástica",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo 'ser' + participio + Complemento Agente."
-        },
-        {
-          "q": "Analiza la siguiente oración (38): «Se venden pisos en el centro de Alicante.»",
-          "options": [
-            "Pasiva refleja",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Partícula 'se' + verbo activo en 3.ª persona concordando con 'pisos'."
-        },
-        {
-          "q": "Analiza la siguiente oración (39): «En Alicante llueve poco en verano.»",
-          "options": [
-            "Oración impersonal",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Verbo meteorológico sin sujeto léxico ni gramatical."
-        },
-        {
-          "q": "Analiza la siguiente oración (40): «Había mucha gente en el concierto.»",
-          "options": [
-            "Oración impersonal con 'haber'",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El verbo 'haber' existencial es impersonal (siempre en singular)."
-        },
-        {
-          "q": "Analiza la siguiente oración (41): «Ni estudia ni trabaja.»",
-          "options": [
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Los nexos 'y, e, ni' son copulativos."
-        },
-        {
-          "q": "Analiza la siguiente oración (42): «O sales ahora o perderás el autobús.»",
-          "options": [
-            "Coordinada disyuntiva",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "El nexo 'o... o' indica alternancia/elección."
-        },
-        {
-          "q": "Analiza la siguiente oración (43): «No fue al parque, sino que se quedó leyendo.»",
-          "options": [
-            "Coordinada adversativa",
-            "Coordinada copulativa",
-            "Coordinada disyuntiva",
-            "Yuxtapuesta"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "'Sino (que)' expresa oposición excluyente."
-        },
-        {
-          "q": "Analiza la siguiente oración (44): «Llegué, vi, vencí.»",
-          "options": [
-            "Yuxtapuesta",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Proposiciones separadas por comas sin nexo."
-        },
-        {
-          "q": "Analiza la siguiente oración (45): «Ya ríe, ya llora sin motivo aparente.»",
-          "options": [
-            "Coordinada distributiva / disyuntiva",
-            "Coordinada copulativa",
-            "Coordinada adversativa",
-            "Coordinada disyuntiva"
-          ],
-          "answer": 0,
-          "hint": "Fíjate en los nexos, la puntuación y la concordancia del verbo.",
-          "explain": "Alternancia de acciones."
+          "hint": "Plantea un obstáculo que no impide el cumplimiento de la acción principal.",
+          "explain": "Las construcciones concesivas ('aunque', 'a pesar de que') expresan una dificultad que no frena la acción."
         }
       ]
     },
     {
       "id": "literatura_siglos",
       "title": "2. Literatura: Del Romanticismo al Siglo XX",
-      "summary": "Romanticismo, Realismo, Modernismo, Generación del 98 y Generación del 27.",
+      "summary": "Romanticismo, Posromanticismo, Realismo, Naturalismo, Modernismo, Novecentismo, Generación del 98, Generación del 27 y posguerra.",
       "flashcards": [
         {
           "concept": "Generación del 27",
           "detail": "Lorca, Alberti, Salinas, Guillén, Cernuda, Aleixandre."
         },
         {
-          "concept": "Realismo (s. XIX)",
-          "detail": "Galdós, Clarín y Pardo Bazán."
+          "concept": "Realismo y Naturalismo (s. XIX)",
+          "detail": "Galdós, Clarín y Emilia Pardo Bazán."
+        },
+        {
+          "concept": "Generación del 98 y Novecentismo",
+          "detail": "Unamuno, Baroja, Azorín, Valle-Inclán y Antonio Machado; Juan Ramón Jiménez."
+        },
+        {
+          "concept": "Narrativa de posguerra (años 40)",
+          "detail": "Camilo José Cela ('La familia de Pascual Duarte') y Carmen Laforet ('Nada')."
         }
       ],
       "questions": [
@@ -708,7 +388,7 @@ window.SUBJECTS_DATA.lengua = {
             "Miguel de Unamuno"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
+          "hint": "Pertenece a la Generación del 27.",
           "explain": "«Bodas de sangre» fue escrita por Federico García Lorca (Generación del 27)."
         },
         {
@@ -716,12 +396,12 @@ window.SUBJECTS_DATA.lengua = {
           "options": [
             "Generación del 98",
             "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
+            "Realismo",
+            "Romanticismo"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Antonio Machado y su obra «Campos de Castilla» pertenecen a: Generación del 98."
+          "hint": "Reflexiona sobre el paisaje y la historia de Castilla en los albores del siglo XX.",
+          "explain": "Antonio Machado y su obra «Campos de Castilla» se vinculan a la Generación del 98."
         },
         {
           "q": "¿Quién es el autor de la obra «Luces de bohemia»?",
@@ -732,20 +412,20 @@ window.SUBJECTS_DATA.lengua = {
             "Miguel de Unamuno"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 98 / Esperpento.",
-          "explain": "«Luces de bohemia» fue escrita por Ramón María del Valle-Inclán (Generación del 98 / Esperpento)."
+          "hint": "Obra fundamental del esperpento.",
+          "explain": "«Luces de bohemia» fue escrita por Ramón María del Valle-Inclán."
         },
         {
           "q": "¿A qué movimiento o generación se adscribe principalmente «Niebla» (Miguel de Unamuno)?",
           "options": [
             "Generación del 98",
             "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
+            "Realismo",
+            "Neoclasicismo"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Miguel de Unamuno y su obra «Niebla» pertenecen a: Generación del 98."
+          "hint": "Novela filosófica y existencial de principios del siglo XX.",
+          "explain": "Miguel de Unamuno y su obra «Niebla» pertenecen a la Generación del 98."
         },
         {
           "q": "¿Quién es el autor de la obra «Fortunata y Jacinta»?",
@@ -756,20 +436,20 @@ window.SUBJECTS_DATA.lengua = {
             "Ramón María del Valle-Inclán"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Realismo.",
+          "hint": "Gran novela realista ambientada en el Madrid del siglo XIX.",
           "explain": "«Fortunata y Jacinta» fue escrita por Benito Pérez Galdós (Realismo)."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Rimas y Leyendas» (Gustavo Adolfo Bécquer)?",
+          "q": "¿A qué movimiento o etapa se adscribe principalmente «Rimas y Leyendas» (Gustavo Adolfo Bécquer)?",
           "options": [
             "Posromanticismo",
             "Generación del 27",
             "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Realismo"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Gustavo Adolfo Bécquer y su obra «Rimas y Leyendas» pertenecen a: Posromanticismo."
+          "hint": "Poesía íntima y breves relatos fantásticos de la segunda mitad del siglo XIX.",
+          "explain": "Gustavo Adolfo Bécquer y su obra «Rimas y Leyendas» pertenecen al Posromanticismo."
         },
         {
           "q": "¿Quién es el autor de la obra «La canción del pirata»?",
@@ -780,20 +460,20 @@ window.SUBJECTS_DATA.lengua = {
             "Ramón María del Valle-Inclán"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Romanticismo.",
+          "hint": "Poema emblemático del Romanticismo español.",
           "explain": "«La canción del pirata» fue escrita por José de Espronceda (Romanticismo)."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Platero y yo» (Juan Ramón Jiménez)?",
+          "q": "¿A qué movimiento o etapa se adscribe principalmente «Platero y yo» (Juan Ramón Jiménez)?",
           "options": [
             "Novecentismo / Juanramoniano",
             "Generación del 27",
             "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Romanticismo"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Juan Ramón Jiménez y su obra «Platero y yo» pertenecen a: Novecentismo / Juanramoniano."
+          "hint": "Prosa poética y búsqueda de depuración estética.",
+          "explain": "Juan Ramón Jiménez y su obra «Platero y yo» se vinculan al Novecentismo / poesía pura."
         },
         {
           "q": "¿Quién es el autor de la obra «Marinero en tierra»?",
@@ -804,7 +484,7 @@ window.SUBJECTS_DATA.lengua = {
             "Ramón María del Valle-Inclán"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
+          "hint": "Poeta gaditano de la Generación del 27.",
           "explain": "«Marinero en tierra» fue escrita por Rafael Alberti (Generación del 27)."
         },
         {
@@ -812,444 +492,412 @@ window.SUBJECTS_DATA.lengua = {
           "options": [
             "Generación del 27",
             "Generación del 98",
-            "Generación del 98 / Esperpento",
-            "Generación del 98"
+            "Realismo",
+            "Posromanticismo"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Federico García Lorca y su obra «La casa de Bernarda Alba» pertenecen a: Generación del 27."
+          "hint": "Drama rural escrito por Lorca en 1936.",
+          "explain": "Federico García Lorca y su obra «La casa de Bernarda Alba» pertenecen a la Generación del 27."
         },
         {
-          "q": "¿Quién es el autor de la obra «Bodas de sangre»?",
+          "q": "¿Qué autora realista escribió «Los pazos de Ulloa» y defendió el Naturalismo en España?",
           "options": [
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán",
-            "Miguel de Unamuno"
+            "Emilia Pardo Bazán",
+            "Rosalía de Castro",
+            "Carmen Laforet",
+            "Ana María Matute"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
-          "explain": "«Bodas de sangre» fue escrita por Federico García Lorca (Generación del 27)."
+          "hint": "Escritora gallega autora de 'La cuestión palpitante'.",
+          "explain": "Emilia Pardo Bazán retrató la decadencia de la aristocracia rural gallega en 'Los pazos de Ulloa'."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Campos de Castilla» (Antonio Machado)?",
+          "q": "¿Qué poeta escribió «Cantares gallegos» y «En las orillas del Sar», figura clave del Rexurdimento y el Posromanticismo?",
           "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
+            "Rosalía de Castro",
+            "Emilia Pardo Bazán",
+            "Fernán Caballero",
+            "Gertrudis Gómez de Avellaneda"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Antonio Machado y su obra «Campos de Castilla» pertenecen a: Generación del 98."
+          "hint": "Junto con Bécquer, renueva la lírica intimista en la segunda mitad del siglo XIX.",
+          "explain": "Rosalía de Castro es una de las voces esenciales de la poesía del siglo XIX en gallego y castellano."
         },
         {
-          "q": "¿Quién es el autor de la obra «Luces de bohemia»?",
+          "q": "¿Qué novelista de la Generación del 98 escribió «El árbol de la ciencia»?",
           "options": [
-            "Ramón María del Valle-Inclán",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Miguel de Unamuno"
-          ],
-          "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 98 / Esperpento.",
-          "explain": "«Luces de bohemia» fue escrita por Ramón María del Valle-Inclán (Generación del 98 / Esperpento)."
-        },
-        {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Niebla» (Miguel de Unamuno)?",
-          "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
-          ],
-          "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Miguel de Unamuno y su obra «Niebla» pertenecen a: Generación del 98."
-        },
-        {
-          "q": "¿Quién es el autor de la obra «Fortunata y Jacinta»?",
-          "options": [
-            "Benito Pérez Galdós",
-            "Federico García Lorca",
-            "Antonio Machado",
+            "Pío Baroja",
+            "Azorín",
+            "Miguel de Unamuno",
             "Ramón María del Valle-Inclán"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Realismo.",
-          "explain": "«Fortunata y Jacinta» fue escrita por Benito Pérez Galdós (Realismo)."
+          "hint": "Protagonizada por Andrés Hurtado.",
+          "explain": "Pío Baroja publicó 'El árbol de la ciencia' en 1911."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Rimas y Leyendas» (Gustavo Adolfo Bécquer)?",
+          "q": "¿Qué drama romántico de José Zorrilla se representa tradicionalmente alrededor del Día de Todos los Santos?",
           "options": [
-            "Posromanticismo",
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Don Juan Tenorio",
+            "Don Álvaro o la fuerza del sino",
+            "Los amantes de Teruel",
+            "El sí de las niñas"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Gustavo Adolfo Bécquer y su obra «Rimas y Leyendas» pertenecen a: Posromanticismo."
+          "hint": "Su protagonista es un seductor sevillano que finalmente se salva por amor.",
+          "explain": "'Don Juan Tenorio' (1844) es la obra teatral más popular del Romanticismo español."
         },
         {
-          "q": "¿Quién es el autor de la obra «La canción del pirata»?",
+          "q": "¿Qué novela de Camilo José Cela inauguró el 'tremendismo' en la narrativa española de posguerra (1942)?",
           "options": [
-            "José de Espronceda",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
+            "La familia de Pascual Duarte",
+            "Nada",
+            "Tiempo de silencio",
+            "La colmena"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Romanticismo.",
-          "explain": "«La canción del pirata» fue escrita por José de Espronceda (Romanticismo)."
+          "hint": "Relata en primera persona la vida violenta de un campesino extremeño.",
+          "explain": "'La familia de Pascual Duarte' (1942) marcó la narrativa española tras la Guerra Civil."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Platero y yo» (Juan Ramón Jiménez)?",
+          "q": "¿Qué escritora ganó el primer Premio Nadal en 1944 con la novela existencial «Nada»?",
           "options": [
-            "Novecentismo / Juanramoniano",
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Carmen Laforet",
+            "Ana María Matute",
+            "Carmen Martín Gaite",
+            "Mercè Rodoreda"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Juan Ramón Jiménez y su obra «Platero y yo» pertenecen a: Novecentismo / Juanramoniano."
+          "hint": "Ambientada en la Barcelona de posguerra, protagonizada por Andrea.",
+          "explain": "Carmen Laforet retrató el desencanto juvenil de la posguerra en 'Nada' (1945)."
+        }
+      ]
+    },
+    {
+      "id": "normativa_recursos",
+      "title": "3. Normativa Ortográfica y Recursos Literarios",
+      "summary": "Acentuación general, hiatos, tilde diacrítica, 'por qué / porque', 'sino / si no', puntuación y figuras retóricas.",
+      "flashcards": [
+        {
+          "concept": "Tilde diacrítica e interrogativos",
+          "detail": "Él/el, tú/tu, mí/mi, sé/se, qué/que, quién/quien, cómo/como, dónde/donde."
         },
         {
-          "q": "¿Quién es el autor de la obra «Marinero en tierra»?",
-          "options": [
-            "Rafael Alberti",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
-          ],
-          "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
-          "explain": "«Marinero en tierra» fue escrita por Rafael Alberti (Generación del 27)."
+          "concept": "Por qué / porque y sino / si no",
+          "detail": "'Por qué': pregunta; 'porque': causa. 'Sino': adversativa; 'si no': condición + negación."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «La casa de Bernarda Alba» (Federico García Lorca)?",
-          "options": [
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento",
-            "Generación del 98"
-          ],
-          "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Federico García Lorca y su obra «La casa de Bernarda Alba» pertenecen a: Generación del 27."
+          "concept": "Hiato con vocal cerrada tónica",
+          "detail": "Siempre lleva tilde en la cerrada (país, baúl, día, río)."
         },
         {
-          "q": "¿Quién es el autor de la obra «Bodas de sangre»?",
+          "concept": "Recursos literarios clave",
+          "detail": "Personificación, hipérbole, antítesis, anáfora e hipérbaton."
+        }
+      ],
+      "questions": [
+        {
+          "q": "¿Qué palabra lleva tilde diacrítica porque funciona como pronombre o adverbio interrogativo/exclamativo?",
           "options": [
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán",
-            "Miguel de Unamuno"
+            "«¿Qué quieres?»",
+            "«La casa que vimos»",
+            "«Lo compré ayer»",
+            "«Salieron temprano»"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
-          "explain": "«Bodas de sangre» fue escrita por Federico García Lorca (Generación del 27)."
+          "hint": "Pregunta directa: lleva tilde.",
+          "explain": "Los interrogativos y exclamativos ('qué, quién, cómo, cuándo, dónde, cuánto') llevan tilde cuando tienen valor interrogativo o exclamativo."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Campos de Castilla» (Antonio Machado)?",
+          "q": "¿Cuál de estas palabras está correctamente escrita según las reglas generales de acentuación?",
           "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
+            "«árbol» (llana terminada en consonante distinta de n o s)",
+            "«examenes»",
+            "«jovenes»",
+            "«camion»"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Antonio Machado y su obra «Campos de Castilla» pertenecen a: Generación del 98."
+          "hint": "Lleva tilde en la 'a' por ser llana acabada en 'l'.",
+          "explain": "'Árbol' es llana terminada en 'l' (lleva tilde). 'Exámenes', 'jóvenes' y 'camión' también llevan tilde."
         },
         {
-          "q": "¿Quién es el autor de la obra «Luces de bohemia»?",
+          "q": "¿Qué par muestra una diferencia correcta entre 'por qué', 'porque', 'porqué' y 'por que'?",
           "options": [
-            "Ramón María del Valle-Inclán",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Miguel de Unamuno"
+            "«No sé por qué vino» (interrogativa indirecta) / «Vino porque quiso» (causal)",
+            "«Vino porqué quiso» (causal)",
+            "«No sé porque vino» (interrogativa)",
+            "«El por que de todo»"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 98 / Esperpento.",
-          "explain": "«Luces de bohemia» fue escrita por Ramón María del Valle-Inclán (Generación del 98 / Esperpento)."
+          "hint": "Separa 'por qué' en preguntas y junta 'porque' en respuestas/causas.",
+          "explain": "'Por qué' introduce preguntas (directas o indirectas); 'porque' explica una causa."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Niebla» (Miguel de Unamuno)?",
+          "q": "¿Qué recurso literario consiste en atribuir cualidades humanas a seres inanimados o animales?",
           "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
+            "Personificación o prosopopeya",
+            "Hipérbole",
+            "Antítesis",
+            "Aliteración"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Miguel de Unamuno y su obra «Niebla» pertenecen a: Generación del 98."
+          "hint": "Dar vida o acciones humanas a lo que no lo es.",
+          "explain": "La personificación atribuye acciones o rasgos humanos a objetos, animales o conceptos."
         },
         {
-          "q": "¿Quién es el autor de la obra «Fortunata y Jacinta»?",
+          "q": "¿Qué figura retórica consiste en una exageración desmesurada de una idea o rasgo?",
           "options": [
-            "Benito Pérez Galdós",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
+            "Hipérbole",
+            "Metáfora",
+            "Paralelismo",
+            "Etopeya"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Realismo.",
-          "explain": "«Fortunata y Jacinta» fue escrita por Benito Pérez Galdós (Realismo)."
+          "hint": "Aumenta o disminuye de forma desproporcionada.",
+          "explain": "La hipérbole exagera para intensificar lo expresado."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Rimas y Leyendas» (Gustavo Adolfo Bécquer)?",
+          "q": "¿Qué función cumple el punto y coma (;) en la puntuación?",
           "options": [
-            "Posromanticismo",
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Separar unidades mayores que la coma (como proposiciones yuxtapuestas o enumeraciones complejas)",
+            "Terminar siempre un párrafo",
+            "Introducir una cita textual de un libro",
+            "Marcar una pausa mínima tras una conjunción"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Gustavo Adolfo Bécquer y su obra «Rimas y Leyendas» pertenecen a: Posromanticismo."
+          "hint": "Pausa intermedia entre la coma y el punto.",
+          "explain": "El punto y coma separa cláusulas o elementos que ya contienen comas o guardan estrecha relación."
         },
         {
-          "q": "¿Quién es el autor de la obra «La canción del pirata»?",
+          "q": "¿Qué par de monosílabos está bien diferenciado mediante tilde diacrítica?",
           "options": [
-            "José de Espronceda",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
+            "«él» (pronombre personal) / «el» (artículo determinado)",
+            "«tí» (pronombre) / «ti»",
+            "«fué» (verbo ir) / «fue»",
+            "«dió» (verbo dar) / «dio»"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Romanticismo.",
-          "explain": "«La canción del pirata» fue escrita por José de Espronceda (Romanticismo)."
+          "hint": "Los monosílabos 'ti', 'fue' y 'dio' nunca llevan tilde.",
+          "explain": "'Él' lleva tilde diacrítica cuando es pronombre personal frente al artículo 'el'."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Platero y yo» (Juan Ramón Jiménez)?",
+          "q": "¿Qué recurso retórico consiste en contraponer dos palabras o ideas de significado opuesto, como «es tan corto el amor y es tan largo el olvido»?",
           "options": [
-            "Novecentismo / Juanramoniano",
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Antítesis",
+            "Anáfora",
+            "Onomatopeya",
+            "Sinestesia"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Juan Ramón Jiménez y su obra «Platero y yo» pertenecen a: Novecentismo / Juanramoniano."
+          "hint": "Contraposición directa de conceptos opuestos ('corto / largo', 'amor / olvido').",
+          "explain": "La antítesis enfrenta términos o ideas contrarias para reforzar el contraste."
         },
         {
-          "q": "¿Quién es el autor de la obra «Marinero en tierra»?",
+          "q": "¿Qué figura literaria consiste en repetir una o varias palabras al principio de varios versos o enunciados?",
           "options": [
-            "Rafael Alberti",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
+            "Anáfora",
+            "Hipérbaton",
+            "Metonimia",
+            "Elipsis"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
-          "explain": "«Marinero en tierra» fue escrita por Rafael Alberti (Generación del 27)."
+          "hint": "Repetición inicial para dar ritmo e intensidad.",
+          "explain": "La anáfora repite palabras al comienzo de versos o frases consecutivas."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «La casa de Bernarda Alba» (Federico García Lorca)?",
+          "q": "¿Qué figura retórica altera el orden sintáctico habitual de las palabras en la oración?",
           "options": [
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento",
-            "Generación del 98"
+            "Hipérbaton",
+            "Símil",
+            "Paradoja",
+            "Polisíndeton"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Federico García Lorca y su obra «La casa de Bernarda Alba» pertenecen a: Generación del 27."
+          "hint": "Ejemplo clásico de Bécquer: «Del salón en el ángulo oscuro...».",
+          "explain": "El hipérbaton invierte o altera el orden lógico de los elementos de la frase."
         },
         {
-          "q": "¿Quién es el autor de la obra «Bodas de sangre»?",
+          "q": "¿Cuándo llevan tilde los hiatos formados por una vocal abierta átona (a, e, o) y una vocal cerrada tónica (i, u), como en 'país' o 'baúl'?",
           "options": [
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán",
-            "Miguel de Unamuno"
+            "Siempre, al margen de las reglas generales de acentuación",
+            "Nunca, porque son diptongos",
+            "Solo si terminan en vocal",
+            "Únicamente si son palabras esdrújulas"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
-          "explain": "«Bodas de sangre» fue escrita por Federico García Lorca (Generación del 27)."
+          "hint": "La vocal cerrada tónica rompe el diptongo.",
+          "explain": "Los hiatos de vocal abierta + vocal cerrada tónica llevan siempre tilde sobre la cerrada ('día', 'río', 'baúl')."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Campos de Castilla» (Antonio Machado)?",
+          "q": "¿Cuál es la diferencia correcta entre 'sino' y 'si no'?",
           "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
+            "«No es azul, sino verde» (conjunción adversativa) / «Si no estudias, suspenderás» (condicional + negación)",
+            "«No es azul, si no verde»",
+            "«Sino estudias, suspenderás»",
+            "Ambas formas significan exactamente lo mismo"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Antonio Machado y su obra «Campos de Castilla» pertenecen a: Generación del 98."
+          "hint": "Si puedes intercalar algo entre 'si' y 'no' ('si tú no estudias'), va separado.",
+          "explain": "'Sino' (junto) es conjunción adversativa o sustantivo ('destino'); 'si no' (separado) introduce una condición negativa."
+        }
+      ]
+    },
+    {
+      "id": "texto_lexico",
+      "title": "4. Propiedades del Texto, Tipología y Léxico",
+      "summary": "Adecuación, coherencia y cohesión, conectores discursivos, textos argumentativos, semántica y formación de palabras.",
+      "flashcards": [
+        {
+          "concept": "Adecuación, coherencia y cohesión",
+          "detail": "Adecuación: situación/registro; coherencia: sentido lógico; cohesión: enlaces lingüísticos."
         },
         {
-          "q": "¿Quién es el autor de la obra «Luces de bohemia»?",
-          "options": [
-            "Ramón María del Valle-Inclán",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Miguel de Unamuno"
-          ],
-          "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 98 / Esperpento.",
-          "explain": "«Luces de bohemia» fue escrita por Ramón María del Valle-Inclán (Generación del 98 / Esperpento)."
+          "concept": "Homonimia vs. Polisemia",
+          "detail": "Homonimia: distinto origen y coincidencia formal ('banco'). Polisemia: una palabra con varios significados."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Niebla» (Miguel de Unamuno)?",
+          "concept": "Parasíntesis",
+          "detail": "Prefijo + raíz + sufijo aplicados simultáneamente (aterrizar, desalmado)."
+        }
+      ],
+      "questions": [
+        {
+          "q": "¿Qué propiedad textual garantiza que todas las ideas de un texto giren en torno a un mismo tema y tengan sentido lógico?",
           "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
+            "Coherencia",
+            "Cohesión",
+            "Adecuación",
+            "Polisemia"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Miguel de Unamuno y su obra «Niebla» pertenecen a: Generación del 98."
+          "hint": "Afecta al significado global y a la estructura lógica del contenido.",
+          "explain": "La coherencia asegura la unidad temática y la progresión lógica de la información en el texto."
         },
         {
-          "q": "¿Quién es el autor de la obra «Fortunata y Jacinta»?",
+          "q": "¿Qué propiedad textual se refiere al uso correcto de conectores, pronombres y sinónimos para enlazar las oraciones entre sí?",
           "options": [
-            "Benito Pérez Galdós",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
+            "Cohesión",
+            "Adecuación",
+            "Registro coloquial",
+            "Ironía"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Realismo.",
-          "explain": "«Fortunata y Jacinta» fue escrita por Benito Pérez Galdós (Realismo)."
+          "hint": "Son los mecanismos lingüísticos visibles que unen unas frases con otras.",
+          "explain": "La cohesión conecta las distintas partes del texto mediante anáforas, elipsis, repeticiones léxicas y conectores."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Rimas y Leyendas» (Gustavo Adolfo Bécquer)?",
+          "q": "¿Qué propiedad exige adaptar el lenguaje al destinatario, al canal y a la situación comunicativa (formal o informal)?",
           "options": [
-            "Posromanticismo",
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Adecuación",
+            "Coherencia",
+            "Concordancia",
+            "Metonimia"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Gustavo Adolfo Bécquer y su obra «Rimas y Leyendas» pertenecen a: Posromanticismo."
+          "hint": "No hablamos igual en una instancia oficial que en un mensaje con amigos.",
+          "explain": "La adecuación consiste en elegir el registro y el tono apropiados a cada contexto comunicativo."
         },
         {
-          "q": "¿Quién es el autor de la obra «La canción del pirata»?",
+          "q": "¿Qué tipo de texto tiene como finalidad principal defender una opinión o postura mediante razones y pruebas?",
           "options": [
-            "José de Espronceda",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
+            "Texto argumentativo",
+            "Texto descriptivo",
+            "Texto dialogado",
+            "Texto instructivo"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Romanticismo.",
-          "explain": "«La canción del pirata» fue escrita por José de Espronceda (Romanticismo)."
+          "hint": "Consta habitualmente de tesis, cuerpo argumentativo y conclusión.",
+          "explain": "El texto argumentativo busca convencer o persuadir al receptor aportando argumentos."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Platero y yo» (Juan Ramón Jiménez)?",
+          "q": "¿Qué relación semántica mantienen las palabras 'banco' (asiento) y 'banco' (entidad financiera), que comparten forma pero tienen orígenes distintos?",
           "options": [
-            "Novecentismo / Juanramoniano",
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento"
+            "Homonimia",
+            "Sinonimia",
+            "Antonimia",
+            "Hiperonimia"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Juan Ramón Jiménez y su obra «Platero y yo» pertenecen a: Novecentismo / Juanramoniano."
+          "hint": "Coinciden en su forma oral o escrita, pero aparecen en entradas distintas del diccionario.",
+          "explain": "La homonimia se da entre palabras de distinto origen que coinciden en su pronunciación o escritura."
         },
         {
-          "q": "¿Quién es el autor de la obra «Marinero en tierra»?",
+          "q": "¿Qué relación semántica existe entre un término general como 'flor' y términos específicos como 'rosa', 'clavel' o 'tulipán'?",
           "options": [
-            "Rafael Alberti",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
+            "Hiperonimia / hiponimia",
+            "Antonimia complementaria",
+            "Polisemia verbal",
+            "Paronimia"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
-          "explain": "«Marinero en tierra» fue escrita por Rafael Alberti (Generación del 27)."
+          "hint": "'Flor' es el hiperónimo y 'rosa' es uno de sus hipónimos.",
+          "explain": "Un hiperónimo engloba el significado de varios hipónimos más específicos."
         },
         {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «La casa de Bernarda Alba» (Federico García Lorca)?",
+          "q": "¿Cómo se forma una palabra parasintética como 'aterrizar' o 'desalmado'?",
           "options": [
-            "Generación del 27",
-            "Generación del 98",
-            "Generación del 98 / Esperpento",
-            "Generación del 98"
+            "Añadiendo simultáneamente un prefijo y un sufijo a la raíz (sin que exista la palabra solo con uno de ellos)",
+            "Uniendo dos lexemas independientes sin afijos",
+            "Acortando una palabra larga",
+            "Tomando un préstamo directo del inglés"
           ],
           "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Federico García Lorca y su obra «La casa de Bernarda Alba» pertenecen a: Generación del 27."
+          "hint": "No existen '*aterriz' ni '*terrizar' por separado.",
+          "explain": "La parasíntesis aplica prefijo y sufijo a la vez (o composición + derivación simultáneas)."
         },
         {
-          "q": "¿Quién es el autor de la obra «Bodas de sangre»?",
+          "q": "¿Cuál de los siguientes conectores discursivos introduce una consecuencia lógica?",
           "options": [
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán",
-            "Miguel de Unamuno"
+            "Por lo tanto / en consecuencia",
+            "Sin embargo / no obstante",
+            "En primer lugar / por último",
+            "Es decir / o sea"
           ],
           "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 27.",
-          "explain": "«Bodas de sangre» fue escrita por Federico García Lorca (Generación del 27)."
-        },
-        {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Campos de Castilla» (Antonio Machado)?",
-          "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
-          ],
-          "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Antonio Machado y su obra «Campos de Castilla» pertenecen a: Generación del 98."
-        },
-        {
-          "q": "¿Quién es el autor de la obra «Luces de bohemia»?",
-          "options": [
-            "Ramón María del Valle-Inclán",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Miguel de Unamuno"
-          ],
-          "answer": 0,
-          "hint": "Pertenece a la corriente: Generación del 98 / Esperpento.",
-          "explain": "«Luces de bohemia» fue escrita por Ramón María del Valle-Inclán (Generación del 98 / Esperpento)."
-        },
-        {
-          "q": "¿A qué movimiento o generación se adscribe principalmente «Niebla» (Miguel de Unamuno)?",
-          "options": [
-            "Generación del 98",
-            "Generación del 27",
-            "Generación del 98 / Esperpento",
-            "Realismo"
-          ],
-          "answer": 0,
-          "hint": "Sitúa cronológicamente al autor entre los siglos XIX y XX.",
-          "explain": "Miguel de Unamuno y su obra «Niebla» pertenecen a: Generación del 98."
-        },
-        {
-          "q": "¿Quién es el autor de la obra «Fortunata y Jacinta»?",
-          "options": [
-            "Benito Pérez Galdós",
-            "Federico García Lorca",
-            "Antonio Machado",
-            "Ramón María del Valle-Inclán"
-          ],
-          "answer": 0,
-          "hint": "Pertenece a la corriente: Realismo.",
-          "explain": "«Fortunata y Jacinta» fue escrita por Benito Pérez Galdós (Realismo)."
+          "hint": "Indica el resultado de lo dicho anteriormente.",
+          "explain": "'Por lo tanto', 'así pues' y 'en consecuencia' son conectores consecutivos."
         }
       ]
     }
   ]
 };
 window.SUBJECTS_DATA.lengua.topics[0].generator = () => {
-      const items = [
-        { q: "En 'Corrió mucho, pero no llegó a tiempo', el nexo 'pero' introduce una:", ok: "Coordinada adversativa", bad: ["Coordinada copulativa", "Coordinada disyuntiva", "Subordinada final"], exp: "'Pero' expresa oposición entre dos proposiciones." },
-        { q: "En 'O entregas el informe hoy o suspenderás el módulo', la oración es:", ok: "Coordinada disyuntiva", bad: ["Coordinada adversativa", "Yuxtapuesta", "Impersonal"], exp: "El nexo 'o... o' plantea una alternativa excluyente." },
-        { q: "En 'Hace mucho frío hoy en la sierra', la oración es:", ok: "Impersonal meteorológica", bad: ["Pasiva refleja", "Coordinada copulativa", "Transitiva con CD"], exp: "Los verbos atmosféricos como 'hacer frío/llover' carecen de sujeto." },
-        { q: "En 'La carta fue escrita por Marta', 'por Marta' es:", ok: "Complemento Agente", bad: ["Complemento Directo", "Suplemento / Régimen", "Atributo"], exp: "En voz pasiva, quien realiza la acción va introducido por 'por'." }
-      ];
-      const pick = items[Math.floor(Math.random() * items.length)];
-      return { q: pick.q, options: [pick.ok, ...pick.bad], answer: 0, hint: "Analiza el nexo y la estructura del predicado.", explain: pick.exp };
-    };
+  const items = [
+    { q: "En 'Corrió mucho, pero no llegó a tiempo', el nexo 'pero' introduce una:", ok: "Coordinada adversativa", bad: ["Coordinada copulativa", "Coordinada disyuntiva", "Subordinada final"], exp: "'Pero' expresa oposición entre dos proposiciones." },
+    { q: "En 'O entregas el informe hoy o suspenderás el módulo', la oración es:", ok: "Coordinada disyuntiva", bad: ["Coordinada adversativa", "Yuxtapuesta", "Impersonal"], exp: "El nexo 'o... o' plantea una alternativa excluyente." },
+    { q: "En 'Hace mucho frío hoy en la sierra', la oración es:", ok: "Impersonal meteorológica", bad: ["Pasiva refleja", "Coordinada copulativa", "Transitiva con CD"], exp: "Los verbos atmosféricos como 'hacer frío/llover' carecen de sujeto." },
+    { q: "En 'La carta fue escrita por Marta', 'por Marta' es:", ok: "Complemento Agente", bad: ["Complemento Directo", "Suplemento / Régimen", "Atributo"], exp: "En voz pasiva, quien realiza la acción va introducido por 'por'." },
+    { q: "En 'Me alegro de que hayas aprobado', el sintagma encabezado por 'de' funciona como:", ok: "Complemento de Régimen", bad: ["Complemento Directo", "Atributo", "Complemento Agente"], exp: "'Alegrarse de algo' exige la preposición 'de'." }
+  ];
+  const pick = items[Math.floor(Math.random() * items.length)];
+  return { q: pick.q, options: [pick.ok, ...pick.bad], answer: 0, hint: "Analiza el nexo y la estructura del predicado.", explain: pick.exp };
+};
+window.SUBJECTS_DATA.lengua.topics[1].generator = () => {
+  const items = [
+    { q: "¿A qué etapa literaria pertenece Gustavo Adolfo Bécquer?", ok: "Posromanticismo", bad: ["Realismo", "Generación del 27", "Neoclasicismo"], exp: "Bécquer destaca por una lírica íntima y depurada en la segunda mitad del siglo XIX." },
+    { q: "¿Quién escribió 'La Regenta'?", ok: "Leopoldo Alas 'Clarín'", bad: ["Benito Pérez Galdós", "José de Espronceda", "Federico García Lorca"], exp: "'La Regenta' es una de las grandes novelas del Realismo español." },
+    { q: "¿A qué generación pertenecen Federico García Lorca y Rafael Alberti?", ok: "Generación del 27", bad: ["Generación del 98", "Romanticismo", "Realismo"], exp: "Ambos forman parte del núcleo poético y teatral de la Generación del 27." },
+    { q: "¿Qué autora escribió 'Los pazos de Ulloa'?", ok: "Emilia Pardo Bazán", bad: ["Carmen Laforet", "Rosalía de Castro", "Ana María Matute"], exp: "Emilia Pardo Bazán retrató la Galicia rural en esta novela realista-naturalista." }
+  ];
+  const pick = items[Math.floor(Math.random() * items.length)];
+  return { q: pick.q, options: [pick.ok, ...pick.bad], answer: 0, hint: "Relaciona autor, época y obra.", explain: pick.exp };
+};
+window.SUBJECTS_DATA.lengua.topics[2].generator = () => {
+  const items = [
+    { q: "¿Cómo se escribe correctamente la forma que introduce una pregunta directa o indirecta?", ok: "por qué", bad: ["porque", "porqué", "por que"], exp: "'Por qué' (en dos palabras y con tilde) se usa en oraciones interrogativas o exclamativas." },
+    { q: "¿Qué recurso literario consiste en exagerar de forma desmesurada una idea?", ok: "Hipérbole", bad: ["Personificación", "Antítesis", "Aliteración"], exp: "La hipérbole consiste en una exageración expresiva." },
+    { q: "¿Cómo se llama el recurso que atribuye cualidades humanas a seres inanimados?", ok: "Personificación", bad: ["Hipérbole", "Símil", "Elipsis"], exp: "La personificación o prosopopeya da rasgos humanos a objetos, animales o ideas." },
+    { q: "¿Cuál de estas palabras lleva tilde por ser un hiato con vocal cerrada tónica?", ok: "baúl", bad: ["ciudad", "cuidado", "ruido"], exp: "'Baúl' separa la vocal abierta 'a' y la cerrada tónica 'ú'." }
+  ];
+  const pick = items[Math.floor(Math.random() * items.length)];
+  return { q: pick.q, options: [pick.ok, ...pick.bad], answer: 0, hint: "Fíjate en la ortografía o en la figura retórica.", explain: pick.exp };
+};
+window.SUBJECTS_DATA.lengua.topics[3].generator = () => {
+  const items = [
+    { q: "¿Qué propiedad textual exige adaptar el registro al destinatario y a la situación?", ok: "Adecuación", bad: ["Coherencia", "Cohesión", "Homonimia"], exp: "La adecuación ajusta el texto al contexto comunicativo." },
+    { q: "¿Qué tipo de palabra se forma añadiendo prefijo y sufijo a la vez (como 'aterrizar')?", ok: "Parasintética", bad: ["Simple", "Compuesta", "Sigla"], exp: "La parasíntesis incorpora prefijo y sufijo simultáneamente." },
+    { q: "¿Qué conector expresa consecuencia?", ok: "Por lo tanto", bad: ["Sin embargo", "Aunque", "Es decir"], exp: "'Por lo tanto' introduce el resultado lógico de lo anterior." }
+  ];
+  const pick = items[Math.floor(Math.random() * items.length)];
+  return { q: pick.q, options: [pick.ok, ...pick.bad], answer: 0, hint: "Revisa las propiedades del texto y la morfología.", explain: pick.exp };
+};
