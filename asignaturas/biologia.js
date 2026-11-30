@@ -669,7 +669,7 @@ window.SUBJECTS_DATA.biologia = {
           ],
           "answer": 0,
           "hint": "Tienen su propio ADN circular y ribosomas similares a los bacterianos.",
-          "explain": "La endosimbiosis explica el doble membrane-system y el genoma propio de mitocondrias y cloroplastos."
+          "explain": "La endosimbiosis explica la doble membrana y el genoma propio de mitocondrias y cloroplastos."
         },
         {
           "q": "¿Qué es la deriva genética?",
