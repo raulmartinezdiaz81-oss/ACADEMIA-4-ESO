@@ -5,12 +5,12 @@ window.SUBJECTS_DATA.historia = {
   "shortTag": "4.º ESO · Edad Contemporánea",
   "icon": "⏳",
   "color": "#eab308",
-  "description": "Revoluciones liberales, Revolución Industrial, Imperialismo, Guerras Mundiales, Guerra Fría y España.",
+  "description": "Revoluciones liberales, Revolución Industrial, Imperialismo, Guerras Mundiales, Guerra Fría, Transición y método histórico.",
   "topics": [
     {
       "id": "revoluciones_guerras",
       "title": "1. Revoluciones, Imperialismo y Guerras Mundiales (1789–1945)",
-      "summary": "Revolución Francesa, Industrialización, 1812, Primera y Segunda Guerra Mundial y Segunda República.",
+      "summary": "Revolución Francesa, Industrialización, 1812, Imperialismo, Primera y Segunda Guerra Mundial, Crack del 29 y España.",
       "flashcards": [
         {
           "concept": "Separación de poderes",
@@ -19,6 +19,10 @@ window.SUBJECTS_DATA.historia = {
         {
           "concept": "1914–1918 y 1939–1945",
           "detail": "Primera y Segunda Guerra Mundial."
+        },
+        {
+          "concept": "Constitución de 1812 y II República",
+          "detail": "Cádiz (1812) y proclamación de la Segunda República (1931)."
         }
       ],
       "questions": [
@@ -83,7 +87,7 @@ window.SUBJECTS_DATA.historia = {
           "explain": "Gran Bretaña reunía capital, carbón, hierro y mercado colonial."
         },
         {
-          "q": "[Hist. Contemporánea #6] ¿Qué pensador ilustrado defendió la separación de poderes (legislativo, ejecutivo y judicial)?",
+          "q": "¿Qué pensador ilustrado defendió la separación de poderes (legislativo, ejecutivo y judicial)?",
           "options": [
             "Montesquieu",
             "Rousseau",
@@ -91,11 +95,11 @@ window.SUBJECTS_DATA.historia = {
             "Hobbes"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
+          "hint": "Escribió 'El espíritu de las leyes'.",
           "explain": "Montesquieu formuló la división de poderes en 'El espíritu de las leyes'."
         },
         {
-          "q": "[Hist. Contemporánea #7] ¿En qué conferencia de 1884-1885 las potencias europeas se repartieron África?",
+          "q": "¿En qué conferencia de 1884-1885 las potencias europeas se repartieron África?",
           "options": [
             "Conferencia de Berlín",
             "Congreso de Viena",
@@ -103,11 +107,11 @@ window.SUBJECTS_DATA.historia = {
             "Conferencia de Yalta"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
+          "hint": "Reguló el reparto colonial de África en el último cuarto del siglo XIX.",
           "explain": "En la Conferencia de Berlín se fijaron las reglas del reparto colonial de África."
         },
         {
-          "q": "[Hist. Contemporánea #8] ¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial con Alemania en 1919?",
+          "q": "¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial con Alemania en 1919?",
           "options": [
             "Tratado de Versalles",
             "Tratado de Utrecht",
@@ -115,11 +119,11 @@ window.SUBJECTS_DATA.historia = {
             "Tratado de Roma"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
+          "hint": "Se firmó en 1919 tras el armisticio de 1918.",
           "explain": "El Tratado de Versalles impuso duras reparaciones a Alemania."
         },
         {
-          "q": "[Hist. Contemporánea #9] ¿En qué año se produjo el crack de la Bolsa de Nueva York que originó la Gran Depresión?",
+          "q": "¿En qué año se produjo el crack de la Bolsa de Nueva York que originó la Gran Depresión?",
           "options": [
             "1929",
             "1917",
@@ -127,11 +131,11 @@ window.SUBJECTS_DATA.historia = {
             "1945"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El jueves negro de octubre de 1929 desencadenó la crisis mundial."
+          "hint": "Ocurrió en octubre, en el periodo de entreguerras.",
+          "explain": "El crack bursátil de octubre de 1929 desencadenó la Gran Depresión."
         },
         {
-          "q": "[Hist. Contemporánea #10] ¿Qué acontecimiento de 1917 supuso la caída del zarismo en Rusia?",
+          "q": "¿Qué acontecimiento de 1917 supuso la caída del zarismo en Rusia?",
           "options": [
             "La Revolución Rusa",
             "La Comuna de París",
@@ -139,11 +143,11 @@ window.SUBJECTS_DATA.historia = {
             "El Plan Marshall"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Las revoluciones de febrero y octubre de 1917 dieron origen a la URSS."
+          "hint": "Revoluciones de febrero y octubre de 1917.",
+          "explain": "Las revoluciones de febrero y octubre de 1917 derribaron el zarismo y dieron origen a la URSS."
         },
         {
-          "q": "[Hist. Contemporánea #11] ¿Entre qué años transcurrió la Guerra Civil Española?",
+          "q": "¿Entre qué años transcurrió la Guerra Civil Española?",
           "options": [
             "1936–1939",
             "1931–1936",
@@ -151,11 +155,11 @@ window.SUBJECTS_DATA.historia = {
             "1939–1945"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Comenzó en julio de 1936 y terminó el 1 de abril de 1939."
+          "hint": "Comenzó en julio de 1936 y finalizó el 1 de abril de 1939.",
+          "explain": "La Guerra Civil Española transcurrió entre julio de 1936 y abril de 1939."
         },
         {
-          "q": "[Hist. Contemporánea #12] ¿En qué año se proclamó la Segunda República Española?",
+          "q": "¿En qué año se proclamó la Segunda República Española?",
           "options": [
             "1931",
             "1923",
@@ -163,11 +167,11 @@ window.SUBJECTS_DATA.historia = {
             "1975"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Tras las elecciones municipales del 12 de abril, se proclamó el 14 de abril de 1931."
+          "hint": "14 de abril, tras las elecciones municipales.",
+          "explain": "La Segunda República Española se proclamó el 14 de abril de 1931."
         },
         {
-          "q": "[Hist. Contemporánea #13] ¿Qué emperador francés fue derrotado definitivamente en Waterloo en 1815?",
+          "q": "¿Qué emperador francés fue derrotado definitivamente en Waterloo en 1815?",
           "options": [
             "Napoleón Bonaparte",
             "Luis XVI",
@@ -175,459 +179,27 @@ window.SUBJECTS_DATA.historia = {
             "Napoleón III"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Napoleón fue derrotado en Waterloo en junio de 1815."
+          "hint": "Tras los Cien Días, en junio de 1815.",
+          "explain": "Napoleón Bonaparte fue derrotado definitivamente en Waterloo en junio de 1815."
         },
         {
-          "q": "[Hist. Contemporánea #14] ¿Qué pensador ilustrado defendió la separación de poderes (legislativo, ejecutivo y judicial)?",
+          "q": "¿Qué cambio económico y social caracterizó a la Segunda Revolución Industrial desde finales del siglo XIX?",
           "options": [
-            "Montesquieu",
-            "Rousseau",
-            "Voltaire",
-            "Hobbes"
+            "El uso de la electricidad y el petróleo, el acero, el motor de explosión y la gran banca",
+            "La desaparición del ferrocarril y del telégrafo",
+            "El retorno al sistema gremial feudal",
+            "La prohibición del comercio internacional"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Montesquieu formuló la división de poderes en 'El espíritu de las leyes'."
-        },
-        {
-          "q": "[Hist. Contemporánea #15] ¿En qué conferencia de 1884-1885 las potencias europeas se repartieron África?",
-          "options": [
-            "Conferencia de Berlín",
-            "Congreso de Viena",
-            "Tratado de Versalles",
-            "Conferencia de Yalta"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "En la Conferencia de Berlín se fijaron las reglas del reparto colonial de África."
-        },
-        {
-          "q": "[Hist. Contemporánea #16] ¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial con Alemania en 1919?",
-          "options": [
-            "Tratado de Versalles",
-            "Tratado de Utrecht",
-            "Paz de Westfalia",
-            "Tratado de Roma"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El Tratado de Versalles impuso duras reparaciones a Alemania."
-        },
-        {
-          "q": "[Hist. Contemporánea #17] ¿En qué año se produjo el crack de la Bolsa de Nueva York que originó la Gran Depresión?",
-          "options": [
-            "1929",
-            "1917",
-            "1936",
-            "1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El jueves negro de octubre de 1929 desencadenó la crisis mundial."
-        },
-        {
-          "q": "[Hist. Contemporánea #18] ¿Qué acontecimiento de 1917 supuso la caída del zarismo en Rusia?",
-          "options": [
-            "La Revolución Rusa",
-            "La Comuna de París",
-            "La Guerra de Crimea",
-            "El Plan Marshall"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Las revoluciones de febrero y octubre de 1917 dieron origen a la URSS."
-        },
-        {
-          "q": "[Hist. Contemporánea #19] ¿Entre qué años transcurrió la Guerra Civil Española?",
-          "options": [
-            "1936–1939",
-            "1931–1936",
-            "1914–1918",
-            "1939–1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Comenzó en julio de 1936 y terminó el 1 de abril de 1939."
-        },
-        {
-          "q": "[Hist. Contemporánea #20] ¿En qué año se proclamó la Segunda República Española?",
-          "options": [
-            "1931",
-            "1923",
-            "1936",
-            "1975"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Tras las elecciones municipales del 12 de abril, se proclamó el 14 de abril de 1931."
-        },
-        {
-          "q": "[Hist. Contemporánea #21] ¿Qué emperador francés fue derrotado definitivamente en Waterloo en 1815?",
-          "options": [
-            "Napoleón Bonaparte",
-            "Luis XVI",
-            "Carlos X",
-            "Napoleón III"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Napoleón fue derrotado en Waterloo en junio de 1815."
-        },
-        {
-          "q": "[Hist. Contemporánea #22] ¿Qué pensador ilustrado defendió la separación de poderes (legislativo, ejecutivo y judicial)?",
-          "options": [
-            "Montesquieu",
-            "Rousseau",
-            "Voltaire",
-            "Hobbes"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Montesquieu formuló la división de poderes en 'El espíritu de las leyes'."
-        },
-        {
-          "q": "[Hist. Contemporánea #23] ¿En qué conferencia de 1884-1885 las potencias europeas se repartieron África?",
-          "options": [
-            "Conferencia de Berlín",
-            "Congreso de Viena",
-            "Tratado de Versalles",
-            "Conferencia de Yalta"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "En la Conferencia de Berlín se fijaron las reglas del reparto colonial de África."
-        },
-        {
-          "q": "[Hist. Contemporánea #24] ¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial con Alemania en 1919?",
-          "options": [
-            "Tratado de Versalles",
-            "Tratado de Utrecht",
-            "Paz de Westfalia",
-            "Tratado de Roma"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El Tratado de Versalles impuso duras reparaciones a Alemania."
-        },
-        {
-          "q": "[Hist. Contemporánea #25] ¿En qué año se produjo el crack de la Bolsa de Nueva York que originó la Gran Depresión?",
-          "options": [
-            "1929",
-            "1917",
-            "1936",
-            "1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El jueves negro de octubre de 1929 desencadenó la crisis mundial."
-        },
-        {
-          "q": "[Hist. Contemporánea #26] ¿Qué acontecimiento de 1917 supuso la caída del zarismo en Rusia?",
-          "options": [
-            "La Revolución Rusa",
-            "La Comuna de París",
-            "La Guerra de Crimea",
-            "El Plan Marshall"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Las revoluciones de febrero y octubre de 1917 dieron origen a la URSS."
-        },
-        {
-          "q": "[Hist. Contemporánea #27] ¿Entre qué años transcurrió la Guerra Civil Española?",
-          "options": [
-            "1936–1939",
-            "1931–1936",
-            "1914–1918",
-            "1939–1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Comenzó en julio de 1936 y terminó el 1 de abril de 1939."
-        },
-        {
-          "q": "[Hist. Contemporánea #28] ¿En qué año se proclamó la Segunda República Española?",
-          "options": [
-            "1931",
-            "1923",
-            "1936",
-            "1975"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Tras las elecciones municipales del 12 de abril, se proclamó el 14 de abril de 1931."
-        },
-        {
-          "q": "[Hist. Contemporánea #29] ¿Qué emperador francés fue derrotado definitivamente en Waterloo en 1815?",
-          "options": [
-            "Napoleón Bonaparte",
-            "Luis XVI",
-            "Carlos X",
-            "Napoleón III"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Napoleón fue derrotado en Waterloo en junio de 1815."
-        },
-        {
-          "q": "[Hist. Contemporánea #30] ¿Qué pensador ilustrado defendió la separación de poderes (legislativo, ejecutivo y judicial)?",
-          "options": [
-            "Montesquieu",
-            "Rousseau",
-            "Voltaire",
-            "Hobbes"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Montesquieu formuló la división de poderes en 'El espíritu de las leyes'."
-        },
-        {
-          "q": "[Hist. Contemporánea #31] ¿En qué conferencia de 1884-1885 las potencias europeas se repartieron África?",
-          "options": [
-            "Conferencia de Berlín",
-            "Congreso de Viena",
-            "Tratado de Versalles",
-            "Conferencia de Yalta"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "En la Conferencia de Berlín se fijaron las reglas del reparto colonial de África."
-        },
-        {
-          "q": "[Hist. Contemporánea #32] ¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial con Alemania en 1919?",
-          "options": [
-            "Tratado de Versalles",
-            "Tratado de Utrecht",
-            "Paz de Westfalia",
-            "Tratado de Roma"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El Tratado de Versalles impuso duras reparaciones a Alemania."
-        },
-        {
-          "q": "[Hist. Contemporánea #33] ¿En qué año se produjo el crack de la Bolsa de Nueva York que originó la Gran Depresión?",
-          "options": [
-            "1929",
-            "1917",
-            "1936",
-            "1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El jueves negro de octubre de 1929 desencadenó la crisis mundial."
-        },
-        {
-          "q": "[Hist. Contemporánea #34] ¿Qué acontecimiento de 1917 supuso la caída del zarismo en Rusia?",
-          "options": [
-            "La Revolución Rusa",
-            "La Comuna de París",
-            "La Guerra de Crimea",
-            "El Plan Marshall"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Las revoluciones de febrero y octubre de 1917 dieron origen a la URSS."
-        },
-        {
-          "q": "[Hist. Contemporánea #35] ¿Entre qué años transcurrió la Guerra Civil Española?",
-          "options": [
-            "1936–1939",
-            "1931–1936",
-            "1914–1918",
-            "1939–1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Comenzó en julio de 1936 y terminó el 1 de abril de 1939."
-        },
-        {
-          "q": "[Hist. Contemporánea #36] ¿En qué año se proclamó la Segunda República Española?",
-          "options": [
-            "1931",
-            "1923",
-            "1936",
-            "1975"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Tras las elecciones municipales del 12 de abril, se proclamó el 14 de abril de 1931."
-        },
-        {
-          "q": "[Hist. Contemporánea #37] ¿Qué emperador francés fue derrotado definitivamente en Waterloo en 1815?",
-          "options": [
-            "Napoleón Bonaparte",
-            "Luis XVI",
-            "Carlos X",
-            "Napoleón III"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Napoleón fue derrotado en Waterloo en junio de 1815."
-        },
-        {
-          "q": "[Hist. Contemporánea #38] ¿Qué pensador ilustrado defendió la separación de poderes (legislativo, ejecutivo y judicial)?",
-          "options": [
-            "Montesquieu",
-            "Rousseau",
-            "Voltaire",
-            "Hobbes"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Montesquieu formuló la división de poderes en 'El espíritu de las leyes'."
-        },
-        {
-          "q": "[Hist. Contemporánea #39] ¿En qué conferencia de 1884-1885 las potencias europeas se repartieron África?",
-          "options": [
-            "Conferencia de Berlín",
-            "Congreso de Viena",
-            "Tratado de Versalles",
-            "Conferencia de Yalta"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "En la Conferencia de Berlín se fijaron las reglas del reparto colonial de África."
-        },
-        {
-          "q": "[Hist. Contemporánea #40] ¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial con Alemania en 1919?",
-          "options": [
-            "Tratado de Versalles",
-            "Tratado de Utrecht",
-            "Paz de Westfalia",
-            "Tratado de Roma"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El Tratado de Versalles impuso duras reparaciones a Alemania."
-        },
-        {
-          "q": "[Hist. Contemporánea #41] ¿En qué año se produjo el crack de la Bolsa de Nueva York que originó la Gran Depresión?",
-          "options": [
-            "1929",
-            "1917",
-            "1936",
-            "1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El jueves negro de octubre de 1929 desencadenó la crisis mundial."
-        },
-        {
-          "q": "[Hist. Contemporánea #42] ¿Qué acontecimiento de 1917 supuso la caída del zarismo en Rusia?",
-          "options": [
-            "La Revolución Rusa",
-            "La Comuna de París",
-            "La Guerra de Crimea",
-            "El Plan Marshall"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Las revoluciones de febrero y octubre de 1917 dieron origen a la URSS."
-        },
-        {
-          "q": "[Hist. Contemporánea #43] ¿Entre qué años transcurrió la Guerra Civil Española?",
-          "options": [
-            "1936–1939",
-            "1931–1936",
-            "1914–1918",
-            "1939–1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Comenzó en julio de 1936 y terminó el 1 de abril de 1939."
-        },
-        {
-          "q": "[Hist. Contemporánea #44] ¿En qué año se proclamó la Segunda República Española?",
-          "options": [
-            "1931",
-            "1923",
-            "1936",
-            "1975"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Tras las elecciones municipales del 12 de abril, se proclamó el 14 de abril de 1931."
-        },
-        {
-          "q": "[Hist. Contemporánea #45] ¿Qué emperador francés fue derrotado definitivamente en Waterloo en 1815?",
-          "options": [
-            "Napoleón Bonaparte",
-            "Luis XVI",
-            "Carlos X",
-            "Napoleón III"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Napoleón fue derrotado en Waterloo en junio de 1815."
-        },
-        {
-          "q": "[Hist. Contemporánea #46] ¿Qué pensador ilustrado defendió la separación de poderes (legislativo, ejecutivo y judicial)?",
-          "options": [
-            "Montesquieu",
-            "Rousseau",
-            "Voltaire",
-            "Hobbes"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Montesquieu formuló la división de poderes en 'El espíritu de las leyes'."
-        },
-        {
-          "q": "[Hist. Contemporánea #47] ¿En qué conferencia de 1884-1885 las potencias europeas se repartieron África?",
-          "options": [
-            "Conferencia de Berlín",
-            "Congreso de Viena",
-            "Tratado de Versalles",
-            "Conferencia de Yalta"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "En la Conferencia de Berlín se fijaron las reglas del reparto colonial de África."
-        },
-        {
-          "q": "[Hist. Contemporánea #48] ¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial con Alemania en 1919?",
-          "options": [
-            "Tratado de Versalles",
-            "Tratado de Utrecht",
-            "Paz de Westfalia",
-            "Tratado de Roma"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El Tratado de Versalles impuso duras reparaciones a Alemania."
-        },
-        {
-          "q": "[Hist. Contemporánea #49] ¿En qué año se produjo el crack de la Bolsa de Nueva York que originó la Gran Depresión?",
-          "options": [
-            "1929",
-            "1917",
-            "1936",
-            "1945"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "El jueves negro de octubre de 1929 desencadenó la crisis mundial."
-        },
-        {
-          "q": "[Hist. Contemporánea #50] ¿Qué acontecimiento de 1917 supuso la caída del zarismo en Rusia?",
-          "options": [
-            "La Revolución Rusa",
-            "La Comuna de París",
-            "La Guerra de Crimea",
-            "El Plan Marshall"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1789 y 1945.",
-          "explain": "Las revoluciones de febrero y octubre de 1917 dieron origen a la URSS."
+          "hint": "Nuevas fuentes de energía y concentración empresarial.",
+          "explain": "La Segunda Revolución Industrial impulsó la electricidad, el petróleo, la industria química y el gran capital."
         }
       ]
     },
     {
       "id": "guerra_fria_espana",
       "title": "2. Guerra Fría, Construcción Europea y Transición",
-      "summary": "Bloques EE. UU./URSS, descolonización, Unión Europea y Constitución de 1978.",
+      "summary": "Bloques EE. UU./URSS, ONU, descolonización, Unión Europea, Constitución de 1978 y democracia actual.",
       "flashcards": [
         {
           "concept": "Guerra Fría (1947–1991)",
@@ -635,7 +207,11 @@ window.SUBJECTS_DATA.historia = {
         },
         {
           "concept": "Constitución de 1978",
-          "detail": "Aprobada el 6 de diciembre de 1978."
+          "detail": "Aprobada en referéndum el 6 de diciembre de 1978."
+        },
+        {
+          "concept": "Integración europea",
+          "detail": "Tratado de Roma (1957), ingreso de España en la CEE (1986) y euro (2002)."
         }
       ],
       "questions": [
@@ -649,7 +225,7 @@ window.SUBJECTS_DATA.historia = {
           ],
           "answer": 0,
           "hint": "9 de noviembre de 1989.",
-          "explain": "La caída del Muro de Berlín marcó el derrumbe del bloque soviético."
+          "explain": "La caída del Muro de Berlín marcó el derrumbe del bloque soviético en Europa."
         },
         {
           "q": "¿En qué año se aprobó mediante referéndum la actual Constitución Española?",
@@ -661,7 +237,7 @@ window.SUBJECTS_DATA.historia = {
           ],
           "answer": 0,
           "hint": "6 de diciembre.",
-          "explain": "La Constitución Española fue ratificada el 6 de diciembre de 1978."
+          "explain": "La Constitución Española fue ratificada en referéndum el 6 de diciembre de 1978."
         },
         {
           "q": "¿Qué alianza militar lideró Estados Unidos desde 1949 frente al bloque soviético?",
@@ -673,7 +249,7 @@ window.SUBJECTS_DATA.historia = {
           ],
           "answer": 0,
           "hint": "Organización del Tratado del Atlántico Norte.",
-          "explain": "La OTAN se fundó en 1949; su réplica soviética fue el Pacto de Varsovia (1955)."
+          "explain": "La OTAN se fundó en 1949 como alianza defensiva occidental."
         },
         {
           "q": "¿En qué año ingresó España en la Comunidad Económica Europea (actual UE)?",
@@ -685,7 +261,7 @@ window.SUBJECTS_DATA.historia = {
           ],
           "answer": 0,
           "hint": "1 de enero de 1986, junto a Portugal.",
-          "explain": "España entró en la CEE el 1 de enero de 1986."
+          "explain": "España ingresó en la Comunidad Económica Europea el 1 de enero de 1986."
         },
         {
           "q": "¿Cómo se llamó el plan estadounidense de ayuda económica para reconstruir Europa tras la II Guerra Mundial?",
@@ -696,11 +272,11 @@ window.SUBJECTS_DATA.historia = {
             "Plan Dawes"
           ],
           "answer": 0,
-          "hint": "Lleva el apellido del secretario de Estado George Marshall.",
-          "explain": "El Plan Marshall inyectó ayudas para la reconstrucción de Europa Occidental."
+          "hint": "Lleva el nombre del secretario de Estado George Marshall.",
+          "explain": "El Plan Marshall financió la reconstrucción económica de Europa Occidental tras 1945."
         },
         {
-          "q": "[Mundo Actual #6] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
+          "q": "¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
           "options": [
             "Pacto de Varsovia",
             "OTAN",
@@ -708,11 +284,11 @@ window.SUBJECTS_DATA.historia = {
             "ONU"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
+          "hint": "Firmado en la capital de Polonia en 1955.",
+          "explain": "El Pacto de Varsovia agrupó militarmente a la URSS y los países de Europa del Este."
         },
         {
-          "q": "[Mundo Actual #7] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
+          "q": "¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
           "options": [
             "1991",
             "1989",
@@ -720,11 +296,11 @@ window.SUBJECTS_DATA.historia = {
             "1995"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
+          "hint": "A finales de ese año, dando paso a repúblicas independientes.",
+          "explain": "En diciembre de 1991 se disolvió oficialmente la Unión Soviética."
         },
         {
-          "q": "[Mundo Actual #8] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
+          "q": "¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
           "options": [
             "La descolonización",
             "El imperialismo",
@@ -732,11 +308,11 @@ window.SUBJECTS_DATA.historia = {
             "El mercantilismo"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
+          "hint": "Fin de los imperios coloniales europeos en la segunda mitad del siglo XX.",
+          "explain": "La descolonización supuso la independencia de decenas de países en Asia y África tras la II Guerra Mundial."
         },
         {
-          "q": "[Mundo Actual #9] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
+          "q": "¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
           "options": [
             "Tratado de Roma",
             "Tratado de Maastricht",
@@ -744,11 +320,11 @@ window.SUBJECTS_DATA.historia = {
             "Tratado de Lisboa"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
+          "hint": "Firmado en 1957 por seis países europeos.",
+          "explain": "El Tratado de Roma (1957) constituyó la Comunidad Económica Europea."
         },
         {
-          "q": "[Mundo Actual #10] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
+          "q": "¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
           "options": [
             "Adolfo Suárez",
             "Felipe González",
@@ -756,490 +332,205 @@ window.SUBJECTS_DATA.historia = {
             "Manuel Fraga"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
+          "hint": "Impulsó la reforma política y las elecciones democráticas de 1977.",
+          "explain": "Adolfo Suárez presidió los primeros gobiernos democráticos de la Transición."
         },
         {
-          "q": "[Mundo Actual #11] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
+          "q": "¿En qué año entró en circulación el euro como moneda física en España y otros países de la zona euro?",
           "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
+            "2002",
+            "1986",
+            "1992",
+            "1978"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
+          "hint": "1 de enero, años después del Tratado de Maastricht (1992).",
+          "explain": "El euro comenzó a circular en billetes y monedas el 1 de enero de 2002."
         },
         {
-          "q": "[Mundo Actual #12] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
+          "q": "¿Qué organización internacional se creó en 1945 tras la Segunda Guerra Mundial para mantener la paz y la cooperación?",
           "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
+            "La ONU (Organización de las Naciones Unidas)",
+            "La Sociedad de Naciones",
+            "El Pacto de Varsovia",
+            "La OPEP"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
+          "hint": "Sustituyó a la antigua Sociedad de Naciones tras 1945.",
+          "explain": "La ONU nació en 1945 para fomentar la paz, los derechos humanos y la cooperación internacional."
+        }
+      ]
+    },
+    {
+      "id": "fuentes_sistemas_politicos",
+      "title": "3. Fuentes Históricas, Sistemas Políticos y Sociedad Contemporánea",
+      "summary": "Fuentes primarias y secundarias, sufragio, regímenes políticos, nacionalismo y Estado del bienestar.",
+      "flashcards": [
+        {
+          "concept": "Fuentes primarias y secundarias",
+          "detail": "Primarias: de la época; secundarias: análisis o estudios posteriores."
         },
         {
-          "q": "[Mundo Actual #13] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
-          "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
+          "concept": "Sufragio censitario y universal",
+          "detail": "Censitario: restringido por renta/propiedad; universal: toda la ciudadanía adulta."
         },
         {
-          "q": "[Mundo Actual #14] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
+          "concept": "Estado del bienestar",
+          "detail": "Protección social pública (sanidad, educación, pensiones y prestaciones)."
+        }
+      ],
+      "questions": [
+        {
+          "q": "¿Qué es una fuente histórica primaria?",
           "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
+            "Un testimonio o documento creado en la misma época que el acontecimiento estudiado",
+            "Un manual escolar escrito cien años después",
+            "Una novela histórica actual",
+            "Un resumen de internet sin fecha"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
+          "hint": "Es contemporánea a los hechos.",
+          "explain": "Las fuentes primarias proceden directamente del periodo histórico analizado (cartas, leyes, prensa, objetos, etc.)."
         },
         {
-          "q": "[Mundo Actual #15] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
+          "q": "¿Qué es una fuente histórica secundaria?",
           "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
+            "Una obra, análisis o síntesis elaborada a partir de fuentes primarias y estudios posteriores",
+            "Un tratado original firmado en la época",
+            "Una moneda acuñada en el momento del suceso",
+            "Un diario personal escrito durante el hecho"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
+          "hint": "Interpreta o sintetiza información posterior.",
+          "explain": "Las fuentes secundarias son estudios, libros o artículos que analizan el pasado con perspectiva."
         },
         {
-          "q": "[Mundo Actual #16] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
+          "q": "¿Qué diferencia el sufragio censitario del sufragio universal?",
           "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
+            "El censitario restringe el voto por riqueza o propiedad; el universal lo reconoce a toda la ciudadanía adulta sin exclusiones por sexo o renta",
+            "El censitario permite votar a menores de edad y el universal prohíbe votar",
+            "No existe diferencia entre ambos",
+            "El censitario solo se aplica en repúblicas"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
+          "hint": "Piensa en quién tenía derecho al voto en el siglo XIX frente a hoy.",
+          "explain": "El sufragio universal amplía el derecho al voto a toda la ciudadanía adulta con independencia de renta o género."
         },
         {
-          "q": "[Mundo Actual #17] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
+          "q": "¿Qué caracteriza a un régimen totalitario o dictatorial frente a una democracia liberal?",
           "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
+            "La concentración del poder, la limitación de libertades y la ausencia de elecciones libres y pluralistas",
+            "La división efectiva de poderes y el pluripartidismo",
+            "El respeto pleno a la prensa libre y a la oposición legal",
+            "La alternancia pacífica en el gobierno mediante voto libre"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
+          "hint": "Falta de libertades políticas y control autoritario.",
+          "explain": "Las dictaduras y totalitarismos restringen derechos fundamentales, libertades y pluralismo político."
         },
         {
-          "q": "[Mundo Actual #18] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
+          "q": "¿Qué supuso el Estado del bienestar en la Europa de la segunda mitad del siglo XX?",
           "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
+            "La garantía pública de servicios y protección social como sanidad, educación y pensiones",
+            "La supresión de los servicios públicos",
+            "El regreso al trabajo infantil sin regulación",
+            "La eliminación de la protección por desempleo"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
+          "hint": "Sanidad, educación y seguridad social.",
+          "explain": "El Estado del bienestar impulsa políticas públicas de cohesión y protección social."
         },
         {
-          "q": "[Mundo Actual #19] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
+          "q": "¿Qué es el nacionalismo como movimiento político del siglo XIX?",
           "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
+            "La corriente que defiende que cada nación tiene derecho a formar o mantener su propio Estado o identidad política",
+            "Un tratado de libre comercio marítimo",
+            "Una técnica de cultivo agrícola",
+            "Un sistema de moneda única"
           ],
           "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
-        },
-        {
-          "q": "[Mundo Actual #20] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
-          "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
-        },
-        {
-          "q": "[Mundo Actual #21] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
-          "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
-        },
-        {
-          "q": "[Mundo Actual #22] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
-          "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
-        },
-        {
-          "q": "[Mundo Actual #23] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
-          "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
-        },
-        {
-          "q": "[Mundo Actual #24] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
-          "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
-        },
-        {
-          "q": "[Mundo Actual #25] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
-          "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
-        },
-        {
-          "q": "[Mundo Actual #26] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
-          "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
-        },
-        {
-          "q": "[Mundo Actual #27] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
-          "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
-        },
-        {
-          "q": "[Mundo Actual #28] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
-          "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
-        },
-        {
-          "q": "[Mundo Actual #29] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
-          "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
-        },
-        {
-          "q": "[Mundo Actual #30] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
-          "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
-        },
-        {
-          "q": "[Mundo Actual #31] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
-          "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
-        },
-        {
-          "q": "[Mundo Actual #32] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
-          "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
-        },
-        {
-          "q": "[Mundo Actual #33] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
-          "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
-        },
-        {
-          "q": "[Mundo Actual #34] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
-          "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
-        },
-        {
-          "q": "[Mundo Actual #35] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
-          "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
-        },
-        {
-          "q": "[Mundo Actual #36] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
-          "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
-        },
-        {
-          "q": "[Mundo Actual #37] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
-          "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
-        },
-        {
-          "q": "[Mundo Actual #38] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
-          "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
-        },
-        {
-          "q": "[Mundo Actual #39] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
-          "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
-        },
-        {
-          "q": "[Mundo Actual #40] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
-          "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
-        },
-        {
-          "q": "[Mundo Actual #41] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
-          "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
-        },
-        {
-          "q": "[Mundo Actual #42] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
-          "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
-        },
-        {
-          "q": "[Mundo Actual #43] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
-          "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
-        },
-        {
-          "q": "[Mundo Actual #44] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
-          "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
-        },
-        {
-          "q": "[Mundo Actual #45] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
-          "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
-        },
-        {
-          "q": "[Mundo Actual #46] ¿Qué nombre recibió la alianza militar del bloque comunista creada en 1955?",
-          "options": [
-            "Pacto de Varsovia",
-            "OTAN",
-            "CECA",
-            "ONU"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "El Pacto de Varsovia agrupó a la URSS y los países de Europa del Este."
-        },
-        {
-          "q": "[Mundo Actual #47] ¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
-          "options": [
-            "1991",
-            "1989",
-            "1979",
-            "1995"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "En diciembre de 1991 se disolvió la URSS en 15 repúblicas independientes."
-        },
-        {
-          "q": "[Mundo Actual #48] ¿Qué proceso histórico llevó a la independencia de las colonias de Asia y África tras 1945?",
-          "options": [
-            "La descolonización",
-            "El imperialismo",
-            "La Ilustración",
-            "El mercantilismo"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "La descolonización transformó el mapa mundial entre 1945 y 1975."
-        },
-        {
-          "q": "[Mundo Actual #49] ¿Qué tratado de 1957 creó la Comunidad Económica Europea (CEE)?",
-          "options": [
-            "Tratado de Roma",
-            "Tratado de Maastricht",
-            "Tratado de Versalles",
-            "Tratado de Lisboa"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Los seis países fundadores firmaron el Tratado de Roma en 1957."
-        },
-        {
-          "q": "[Mundo Actual #50] ¿Qué presidente encabezó el primer gobierno de la Transición española tras la muerte de Franco?",
-          "options": [
-            "Adolfo Suárez",
-            "Felipe González",
-            "Leopoldo Calvo-Sotelo",
-            "Manuel Fraga"
-          ],
-          "answer": 0,
-          "hint": "Ubica el hecho entre 1945 y la actualidad.",
-          "explain": "Adolfo Suárez lideró la legalización de partidos y las elecciones de 1977."
+          "hint": "Vincula nación y soberanía política.",
+          "explain": "El nacionalismo articuló procesos de unificación (como Italia o Alemania) y de independencia en el siglo XIX."
         }
       ]
     }
   ]
+};
+window.SUBJECTS_DATA.historia.topics[0].generator = () => {
+  const bank = [
+    {
+      q: "¿Qué hecho marcó el inicio simbólico de la Revolución Francesa en julio de 1789?",
+      options: ["La toma de la Bastilla", "La firma del Tratado de Versalles", "La caída del Muro de Berlín", "La batalla de Waterloo"],
+      answer: 0,
+      hint: "14 de julio de 1789 en París.",
+      explain: "La toma de la Bastilla el 14 de julio de 1789 simboliza el inicio de la Revolución Francesa."
+    },
+    {
+      q: "¿Qué invento clave impulsó la máquina de vapor durante la Primera Revolución Industrial?",
+      options: ["El perfeccionamiento de la máquina de vapor por James Watt", "El microprocesador de silicio", "El satélite artificial", "El motor eléctrico trifásico"],
+      answer: 0,
+      hint: "Aplicada a la industria textil y al transporte.",
+      explain: "La máquina de vapor perfeccionada por James Watt revolucionó la producción y el transporte en el siglo XVIII."
+    },
+    {
+      q: "¿Qué alianzas principales se enfrentaron en la Segunda Guerra Mundial?",
+      options: ["Los Aliados frente a las potencias del Eje", "La Triple Alianza frente a la Triple Entente", "La OTAN frente al Pacto de Varsovia", "Grecia frente a Persia"],
+      answer: 0,
+      hint: "Alemania, Italia y Japón formaron el Eje.",
+      explain: "La Segunda Guerra Mundial enfrentó a las potencias del Eje con los Aliados (Reino Unido, URSS, EE. UU., entre otros)."
+    }
+  ];
+  return bank[Math.floor(Math.random() * bank.length)];
+};
+window.SUBJECTS_DATA.historia.topics[1].generator = () => {
+  const bank = [
+    {
+      q: "¿Qué dos superpotencias protagonizaron la Guerra Fría tras 1945?",
+      options: ["Estados Unidos y la Unión Soviética (URSS)", "Reino Unido y el Imperio austrohúngaro", "España y Portugal", "China y Japón"],
+      answer: 0,
+      hint: "Bloque capitalista frente a bloque comunista.",
+      explain: "La Guerra Fría fue un conflicto bipolar político, económico, ideológico y militar entre EE. UU. y la URSS."
+    },
+    {
+      q: "¿Qué fecha se celebra en España el Día de la Constitución?",
+      options: ["6 de diciembre", "14 de abril", "12 de octubre", "19 de marzo"],
+      answer: 0,
+      hint: "Diciembre de 1978.",
+      explain: "El 6 de diciembre se conmemora el referéndum de ratificación de la Constitución de 1978."
+    },
+    {
+      q: "¿Qué supuso la caída del Muro de Berlín en 1989?",
+      options: ["La apertura de la frontera entre ambas partes de la ciudad y el avance hacia la reunificación alemana", "El inicio de la Primera Guerra Mundial", "La creación de la Sociedad de Naciones", "El comienzo de la Revolución Industrial"],
+      answer: 0,
+      hint: "Dividía Berlín desde 1961.",
+      explain: "La caída del Muro de Berlín en noviembre de 1989 aceleró el fin de los regímenes comunistas en Europa central y oriental."
+    }
+  ];
+  return bank[Math.floor(Math.random() * bank.length)];
+};
+window.SUBJECTS_DATA.historia.topics[2].generator = () => {
+  const bank = [
+    {
+      q: "¿Cuál de los siguientes ejemplos corresponde a una fuente histórica primaria?",
+      options: ["Un periódico o carta escrita durante el acontecimiento estudiado", "Un documental reciente sobre la Guerra Fría", "Un libro de texto actual", "Una enciclopedia moderna"],
+      answer: 0,
+      hint: "Es de la misma época de los hechos.",
+      explain: "Un documento o testimonio de la época es una fuente primaria; los análisis posteriores son fuentes secundarias."
+    },
+    {
+      q: "¿Qué define al sufragio universal?",
+      options: ["El derecho al voto de toda la ciudadanía adulta sin discriminación por sexo, renta o nivel educativo", "El voto exclusivo de quienes pagan altos impuestos", "El voto reservado a los miembros del ejército", "La ausencia de elecciones"],
+      answer: 0,
+      hint: "Sin restricciones censitarias ni de género.",
+      explain: "El sufragio universal garantiza el derecho a votar y ser votado a toda la ciudadanía mayor de edad."
+    },
+    {
+      q: "¿Qué pilar forma parte del Estado del bienestar?",
+      options: ["La sanidad y la educación públicas", "La censura previa de prensa", "La abolición del sistema judicial", "El trabajo forzoso"],
+      answer: 0,
+      hint: "Servicios básicos garantizados por el Estado.",
+      explain: "El Estado del bienestar protege derechos sociales básicos como la educación, la sanidad y las pensiones."
+    }
+  ];
+  return bank[Math.floor(Math.random() * bank.length)];
 };
