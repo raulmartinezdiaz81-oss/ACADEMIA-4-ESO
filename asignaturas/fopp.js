@@ -5,12 +5,12 @@ window.SUBJECTS_DATA.fopp = {
   "shortTag": "4.º ESO · Orientación y Entorno Laboral",
   "icon": "🧭",
   "color": "#ec4899",
-  "description": "Autoconocimiento, itinerarios tras 4.º ESO, empleabilidad, nómina y prevención de riesgos laborales.",
+  "description": "Autoconocimiento, itinerarios tras 4.º ESO, empleabilidad, nómina, emprendimiento y prevención de riesgos laborales.",
   "topics": [
     {
       "id": "orientacion_itinerarios",
       "title": "1. Proyecto Personal, Itinerarios y Empleabilidad",
-      "summary": "DAFO personal, Bachillerato, Formación Profesional, soft skills, CV y entrevista.",
+      "summary": "DAFO personal, Bachillerato, Formación Profesional, hard & soft skills, CV, carta de presentación y entrevista.",
       "flashcards": [
         {
           "concept": "Análisis DAFO",
@@ -18,7 +18,11 @@ window.SUBJECTS_DATA.fopp = {
         },
         {
           "concept": "Itinerarios tras 4.º ESO",
-          "detail": "Bachillerato (Ciencias, Humanidades, Artes, General) o FP de Grado Medio."
+          "detail": "Bachillerato (Ciencias y Tecnología, Humanidades y Ciencias Sociales, Artes, General) o FP de Grado Medio."
+        },
+        {
+          "concept": "Hard skills vs. soft skills",
+          "detail": "Hard skills: competencias técnicas; soft skills: habilidades personales y sociales."
         }
       ],
       "questions": [
@@ -83,7 +87,7 @@ window.SUBJECTS_DATA.fopp = {
           "explain": "El CV resume tu perfil para conseguir una entrevista."
         },
         {
-          "q": "[Orientación #6] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
+          "q": "¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
           "options": [
             "Formación Profesional de Grado Medio",
             "Doctorado universitario",
@@ -91,11 +95,11 @@ window.SUBJECTS_DATA.fopp = {
             "Oposiciones del grupo A1"
           ],
           "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
+          "hint": "Cualifica como Técnico en una profesión concreta.",
+          "explain": "Los Ciclos Formativos de Grado Medio capacitan como Técnico y se cursan tras la ESO."
         },
         {
-          "q": "[Orientación #7] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
+          "q": "¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
           "options": [
             "Bachillerato de Ciencias y Tecnología",
             "Bachillerato de Artes",
@@ -103,11 +107,11 @@ window.SUBJECTS_DATA.fopp = {
             "Bachillerato de Humanidades"
           ],
           "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
+          "hint": "Incluye materias como Matemáticas, Física o Dibujo Técnico.",
+          "explain": "El Bachillerato de Ciencias y Tecnología prepara para grados STEM y ciclos superiores técnicos."
         },
         {
-          "q": "[Orientación #8] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
+          "q": "¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
           "options": [
             "Aprendizaje permanente (lifelong learning) y resiliencia",
             "Rechazar cualquier tecnología nueva",
@@ -115,11 +119,11 @@ window.SUBJECTS_DATA.fopp = {
             "No actualizar nunca las competencias"
           ],
           "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
+          "hint": "La formación no termina al obtener el primer título.",
+          "explain": "El aprendizaje continuo y la capacidad de adaptación son clave en el mercado laboral."
         },
         {
-          "q": "[Orientación #9] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
+          "q": "En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
           "options": [
             "Interés real, iniciativa y profesionalidad",
             "Falta de confianza",
@@ -127,11 +131,11 @@ window.SUBJECTS_DATA.fopp = {
             "Que no tienes experiencia"
           ],
           "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
+          "hint": "Conocer a qué se dedica la empresa mejora tus respuestas.",
+          "explain": "Investigar la actividad, valores o servicios de la empresa muestra motivación y preparación."
         },
         {
-          "q": "[Orientación #10] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
+          "q": "¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
           "options": [
             "Portafolio digital",
             "Factura simplificada",
@@ -139,503 +143,51 @@ window.SUBJECTS_DATA.fopp = {
             "Padrón municipal"
           ],
           "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
+          "hint": "Sirve para evidenciar lo que sabes hacer con ejemplos reales.",
+          "explain": "Un portafolio digital reúne trabajos prácticos y proyectos que respaldan tu CV."
         },
         {
-          "q": "[Orientación #11] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
+          "q": "¿Qué son las 'hard skills' o competencias técnicas?",
           "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
+            "Conocimientos y destrezas específicas de un oficio, herramienta o especialidad",
+            "La puntualidad o el buen humor en la oficina",
+            "El salario neto mensual",
+            "El horario de descanso"
           ],
           "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
+          "hint": "Son habilidades técnicas vinculadas a una tarea o profesión.",
+          "explain": "Las hard skills son saberes técnicos medibles (manejo de software, maquinaria, idiomas técnicos, etc.)."
         },
         {
-          "q": "[Orientación #12] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
+          "q": "¿Qué es una carta de presentación en la búsqueda de empleo?",
           "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
+            "Un breve escrito que acompaña al CV para explicar por qué encajas en el puesto",
+            "Un contrato mercantil firmado ante notario",
+            "El justificante de alta en la Seguridad Social",
+            "Una denuncia laboral"
           ],
           "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #13] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #14] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #15] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
-        },
-        {
-          "q": "[Orientación #16] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
-          "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
-        },
-        {
-          "q": "[Orientación #17] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
-          "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #18] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #19] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #20] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
-        },
-        {
-          "q": "[Orientación #21] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
-          "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
-        },
-        {
-          "q": "[Orientación #22] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
-          "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #23] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #24] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #25] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
-        },
-        {
-          "q": "[Orientación #26] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
-          "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
-        },
-        {
-          "q": "[Orientación #27] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
-          "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #28] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #29] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #30] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
-        },
-        {
-          "q": "[Orientación #31] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
-          "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
-        },
-        {
-          "q": "[Orientación #32] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
-          "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #33] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #34] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #35] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
-        },
-        {
-          "q": "[Orientación #36] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
-          "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
-        },
-        {
-          "q": "[Orientación #37] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
-          "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #38] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #39] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #40] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
-        },
-        {
-          "q": "[Orientación #41] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
-          "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
-        },
-        {
-          "q": "[Orientación #42] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
-          "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #43] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #44] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #45] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
-        },
-        {
-          "q": "[Orientación #46] ¿Qué vía formativa ofrece formación eminentemente práctica en familias profesionales tras 4.º ESO?",
-          "options": [
-            "Formación Profesional de Grado Medio",
-            "Doctorado universitario",
-            "Máster oficial",
-            "Oposiciones del grupo A1"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Los Ciclos de Grado Medio cualifican como Técnico en una profesión."
-        },
-        {
-          "q": "[Orientación #47] ¿Qué modalidad de Bachillerato está orientada a ingenierías, arquitectura y ciencias experimentales?",
-          "options": [
-            "Bachillerato de Ciencias y Tecnología",
-            "Bachillerato de Artes",
-            "Bachillerato General",
-            "Bachillerato de Humanidades"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "El itinerario de Ciencias y Tecnología prepara para carreras STEM y ciclos superiores técnicos."
-        },
-        {
-          "q": "[Orientación #48] ¿Qué actitud favorece la empleabilidad en entornos cambiantes?",
-          "options": [
-            "Aprendizaje permanente (lifelong learning) y resiliencia",
-            "Rechazar cualquier tecnología nueva",
-            "Evitar el trabajo en equipo",
-            "No actualizar nunca las competencias"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "La capacidad de seguir aprendiendo es clave durante toda la vida laboral."
-        },
-        {
-          "q": "[Orientación #49] En una entrevista de trabajo, ¿qué demuestra preparar previamente información sobre la empresa?",
-          "options": [
-            "Interés real, iniciativa y profesionalidad",
-            "Falta de confianza",
-            "Desinterés por el puesto",
-            "Que no tienes experiencia"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Informarse sobre la entidad permite responder con criterio y motivación."
-        },
-        {
-          "q": "[Orientación #50] ¿Qué herramienta digital permite mostrar proyectos, diseños o código de forma visual a empresas?",
-          "options": [
-            "Portafolio digital",
-            "Factura simplificada",
-            "Nómina mensual",
-            "Padrón municipal"
-          ],
-          "answer": 0,
-          "hint": "Piensa en itinerarios educativos, autoconocimiento y búsqueda de empleo.",
-          "explain": "Un portafolio demuestra con hechos lo que sabes hacer."
+          "hint": "Complementa al CV destacando motivación y encaje.",
+          "explain": "La carta de presentación conecta tu perfil con las necesidades concretas de la oferta."
         }
       ]
     },
     {
       "id": "relaciones_laborales",
       "title": "2. Entorno Laboral, PRL y Derechos Básicos",
-      "summary": "Contratos, nómina, SMI, igualdad y prevención de riesgos laborales (señalización y EPI).",
+      "summary": "Contratos, nómina, SMI, igualdad retributiva, señalización PRL, EPI, protección colectiva y conducta PAS.",
       "flashcards": [
         {
           "concept": "Señalización PRL",
-          "detail": "Rojo (prohibición), Amarillo (advertencia), Azul (obligación), Verde (socorro)."
+          "detail": "Rojo (prohibición/incendios), Amarillo (advertencia), Azul (obligación), Verde (socorro)."
         },
         {
-          "concept": "EPI",
-          "detail": "Equipo de Protección Individual, complementario a la protección colectiva."
+          "concept": "EPI y protección colectiva",
+          "detail": "Se prioriza la protección colectiva; el EPI protege de forma individual ante riesgos residuales."
+        },
+        {
+          "concept": "Conducta PAS",
+          "detail": "Proteger el entorno, Avisar a emergencias y Socorrer."
         }
       ],
       "questions": [
@@ -672,8 +224,8 @@ window.SUBJECTS_DATA.fopp = {
             "Un impuesto sobre el consumo"
           ],
           "answer": 0,
-          "hint": "Lo fija anualmente el Gobierno.",
-          "explain": "El SMI garantiza un suelo salarial mínimo por ley."
+          "hint": "Fija un suelo salarial mínimo por ley.",
+          "explain": "El SMI establece la cuantía mínima que debe cobrar una persona trabajadora a jornada completa."
         },
         {
           "q": "¿Qué documento refleja mensualmente el salario bruto, las deducciones y el salario neto?",
@@ -697,10 +249,10 @@ window.SUBJECTS_DATA.fopp = {
           ],
           "answer": 0,
           "hint": "Derecho fundamental en el ámbito laboral.",
-          "explain": "La igualdad salarial combate la brecha retributiva."
+          "explain": "La igualdad retributiva exige el mismo salario ante un trabajo de igual valor."
         },
         {
-          "q": "[Entorno Laboral #6] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
+          "q": "¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
           "options": [
             "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
             "No hacer nada",
@@ -708,11 +260,11 @@ window.SUBJECTS_DATA.fopp = {
             "Quitar las señales de peligro"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
+          "hint": "Protegen a varias personas a la vez y actúan sobre el entorno.",
+          "explain": "La normativa preventiva prioriza eliminar el riesgo y aplicar protección colectiva antes que los EPI."
         },
         {
-          "q": "[Entorno Laboral #7] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
+          "q": "¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
           "options": [
             "Rojo (círculo rojo con banda transversal)",
             "Verde",
@@ -720,11 +272,11 @@ window.SUBJECTS_DATA.fopp = {
             "Amarillo"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
+          "hint": "El rojo indica prohibición o equipos contra incendios.",
+          "explain": "Las señales de prohibición son redondas, con fondo blanco, borde rojo y banda cruzada."
         },
         {
-          "q": "[Entorno Laboral #8] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
+          "q": "¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
           "options": [
             "Azul (círculo azul con pictograma blanco)",
             "Rojo",
@@ -732,11 +284,11 @@ window.SUBJECTS_DATA.fopp = {
             "Verde"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
+          "hint": "Indican una conducta o protección obligatoria.",
+          "explain": "Las señales circulares azules indican obligación de usar protección o seguir una pauta."
         },
         {
-          "q": "[Entorno Laboral #9] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
+          "q": "¿Qué organismo público gestiona las prestaciones por desempleo en España?",
           "options": [
             "SEPE (Servicio Público de Empleo Estatal)",
             "DGT",
@@ -744,11 +296,11 @@ window.SUBJECTS_DATA.fopp = {
             "INE"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
+          "hint": "Servicio Público de Empleo Estatal.",
+          "explain": "El SEPE gestiona prestaciones por desempleo, inserción y políticas activas de empleo."
         },
         {
-          "q": "[Entorno Laboral #10] ¿Qué es un contrato indefinido?",
+          "q": "¿Qué es un contrato indefinido?",
           "options": [
             "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
             "Un contrato de un solo día",
@@ -756,490 +308,229 @@ window.SUBJECTS_DATA.fopp = {
             "Una factura de autónomo"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
+          "hint": "No tiene fecha fija de finalización.",
+          "explain": "El contrato indefinido no fija un término temporal de finalización de la relación laboral."
         },
         {
-          "q": "[Entorno Laboral #11] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
+          "q": "¿De qué color y forma son las señales de advertencia o precaución (ej. riesgo eléctrico o caída)?",
           "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
+            "Amarillo con forma triangular y borde negro",
+            "Azul circular",
+            "Verde rectangular",
+            "Rojo con banda transversal"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
+          "hint": "Advierte de un peligro.",
+          "explain": "Las señales de advertencia son triangulares de fondo amarillo con borde y pictograma negros."
         },
         {
-          "q": "[Entorno Laboral #12] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
+          "q": "¿Qué significan las siglas PAS en una actuación de primeros auxilios?",
           "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
+            "Proteger, Avisar y Socorrer",
+            "Prevenir, Anotar y Sancionar",
+            "Parar, Atender y Saludar",
+            "Planificar, Actuar y Supervisar"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
+          "hint": "Son los tres pasos básicos ante una emergencia.",
+          "explain": "La conducta PAS consiste en Proteger el lugar, Avisar a emergencias (112) y Socorrer con seguridad."
+        }
+      ]
+    },
+    {
+      "id": "emprendimiento_empresa",
+      "title": "3. Emprendimiento, Empresa y Ética Laboral",
+      "summary": "Cuenta ajena vs. cuenta propia, convenio colectivo, conciliación, presupuestos, facturas y ética profesional.",
+      "flashcards": [
+        {
+          "concept": "Cuenta ajena vs. cuenta propia",
+          "detail": "Cuenta ajena: bajo dirección ajena; cuenta propia (autónomo): gestiona su actividad y asume el riesgo."
         },
         {
-          "q": "[Entorno Laboral #13] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
-          "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
+          "concept": "Presupuesto y factura",
+          "detail": "Presupuesto: previsión de ingresos/gastos; factura: justificante formal de una operación."
         },
         {
-          "q": "[Entorno Laboral #14] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
+          "concept": "Convenio colectivo y conciliación",
+          "detail": "Convenio: pacto que regula condiciones laborales; conciliación: equilibrio empleo-vida personal."
+        }
+      ],
+      "questions": [
+        {
+          "q": "¿Cuál es la diferencia principal entre una persona trabajadora por cuenta ajena y una por cuenta propia (autónoma)?",
           "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
+            "Quien trabaja por cuenta ajena presta servicios bajo dirección de una empresa; la persona autónoma organiza su actividad y asume el riesgo económico",
+            "Quien trabaja por cuenta ajena no cotiza nunca",
+            "La persona autónoma siempre trabaja a jornada reducida",
+            "No existe ninguna diferencia legal"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
+          "hint": "Piensa en quién asume la organización y el riesgo del negocio.",
+          "explain": "El trabajo por cuenta ajena se integra en la organización de un empleador; el autónomo gestiona su propia actividad."
         },
         {
-          "q": "[Entorno Laboral #15] ¿Qué es un contrato indefinido?",
+          "q": "¿Qué es un convenio colectivo?",
           "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
+            "Un acuerdo negociado entre representantes de trabajadores y empresarios que regula condiciones laborales de un sector o empresa",
+            "Una multa de tráfico",
+            "Un título de Formación Profesional",
+            "Una factura mensual de luz"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
+          "hint": "Concreta y mejora mínimos laborales para un sector o centro de trabajo.",
+          "explain": "El convenio colectivo establece normas sobre salarios, jornadas, permisos y condiciones de un ámbito laboral."
         },
         {
-          "q": "[Entorno Laboral #16] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
+          "q": "¿Qué se entiende por conciliación de la vida laboral y familiar?",
           "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
+            "El derecho y las medidas que facilitan compatibilizar el empleo con el cuidado familiar y personal",
+            "Trabajar sin descanso todos los fines de semana",
+            "Renunciar a los permisos retribuidos",
+            "Cambiar de empresa cada mes"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
+          "hint": "Equilibrio entre responsabilidades laborales y personales/familiares.",
+          "explain": "La conciliación busca equilibrar el tiempo de trabajo con la vida familiar y el bienestar personal."
         },
         {
-          "q": "[Entorno Laboral #17] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
+          "q": "¿Qué es una 'startup' o iniciativa emprendedora con base innovadora?",
           "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
+            "Un proyecto empresarial joven orientado a aportar una solución o modelo escalable e innovador",
+            "Una administración pública local",
+            "Un impuesto sobre la renta",
+            "Una jubilación anticipada"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
+          "hint": "Se asocia a innovación y potencial de crecimiento.",
+          "explain": "El emprendimiento innovador impulsa nuevas soluciones, productos o servicios ante necesidades reales."
         },
         {
-          "q": "[Entorno Laboral #18] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
+          "q": "¿Qué es un presupuesto en la gestión de un proyecto o actividad?",
           "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
+            "La estimación detallada de ingresos y gastos previstos para planificar y controlar recursos",
+            "Un contrato de alquiler indefinido",
+            "Un certificado médico oficial",
+            "Un parte de accidente laboral"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
+          "hint": "Permite prever costes y viabilidad económica.",
+          "explain": "Un presupuesto organiza costes, ingresos y márgenes antes o durante la ejecución de un proyecto."
         },
         {
-          "q": "[Entorno Laboral #19] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
+          "q": "¿Qué es una factura?",
           "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
+            "El justificante fiscal y mercantil de una entrega de bienes o prestación de servicios con sus datos e impuestos correspondientes",
+            "Un horario de clases",
+            "Una tarjeta de transporte",
+            "Un borrador de ideas"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
+          "hint": "Documento formal que acredita una operación económica.",
+          "explain": "La factura detalla conceptos, importes, impuestos aplicables y datos fiscales de emisor y destinatario."
         },
         {
-          "q": "[Entorno Laboral #20] ¿Qué es un contrato indefinido?",
+          "q": "¿Qué significa actuar con ética profesional en el entorno laboral?",
           "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
+            "Cumplir con honestidad, confidencialidad, respeto y responsabilidad en el desempeño del trabajo",
+            "Engañar al cliente para cobrar más",
+            "Divulgar datos confidenciales de la empresa",
+            "Ignorar las normas de seguridad"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
+          "hint": "Integridad, confidencialidad y respeto.",
+          "explain": "La ética profesional sostiene la confianza entre compañeros, clientes y organizaciones."
         },
         {
-          "q": "[Entorno Laboral #21] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
+          "q": "¿Para qué sirve elaborar un plan de negocio básico al emprender?",
           "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
+            "Definir el producto o servicio, el público objetivo, los recursos necesarios y la viabilidad económica",
+            "Evitar calcular los gastos iniciales",
+            "Sustituir las normas legales",
+            "Trabajar sin objetivos"
           ],
           "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
-        },
-        {
-          "q": "[Entorno Laboral #22] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
-          "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
-        },
-        {
-          "q": "[Entorno Laboral #23] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
-          "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
-        },
-        {
-          "q": "[Entorno Laboral #24] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
-          "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
-        },
-        {
-          "q": "[Entorno Laboral #25] ¿Qué es un contrato indefinido?",
-          "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
-        },
-        {
-          "q": "[Entorno Laboral #26] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
-          "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
-        },
-        {
-          "q": "[Entorno Laboral #27] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
-          "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
-        },
-        {
-          "q": "[Entorno Laboral #28] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
-          "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
-        },
-        {
-          "q": "[Entorno Laboral #29] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
-          "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
-        },
-        {
-          "q": "[Entorno Laboral #30] ¿Qué es un contrato indefinido?",
-          "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
-        },
-        {
-          "q": "[Entorno Laboral #31] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
-          "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
-        },
-        {
-          "q": "[Entorno Laboral #32] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
-          "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
-        },
-        {
-          "q": "[Entorno Laboral #33] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
-          "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
-        },
-        {
-          "q": "[Entorno Laboral #34] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
-          "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
-        },
-        {
-          "q": "[Entorno Laboral #35] ¿Qué es un contrato indefinido?",
-          "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
-        },
-        {
-          "q": "[Entorno Laboral #36] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
-          "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
-        },
-        {
-          "q": "[Entorno Laboral #37] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
-          "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
-        },
-        {
-          "q": "[Entorno Laboral #38] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
-          "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
-        },
-        {
-          "q": "[Entorno Laboral #39] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
-          "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
-        },
-        {
-          "q": "[Entorno Laboral #40] ¿Qué es un contrato indefinido?",
-          "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
-        },
-        {
-          "q": "[Entorno Laboral #41] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
-          "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
-        },
-        {
-          "q": "[Entorno Laboral #42] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
-          "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
-        },
-        {
-          "q": "[Entorno Laboral #43] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
-          "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
-        },
-        {
-          "q": "[Entorno Laboral #44] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
-          "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
-        },
-        {
-          "q": "[Entorno Laboral #45] ¿Qué es un contrato indefinido?",
-          "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
-        },
-        {
-          "q": "[Entorno Laboral #46] ¿Qué medidas deben priorizarse siempre antes que los EPI en Prevención de Riesgos?",
-          "options": [
-            "Las medidas de protección colectiva (barandillas, resguardos, ventilación)",
-            "No hacer nada",
-            "Trabajar más rápido",
-            "Quitar las señales de peligro"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "La ley de PRL antepone la protección colectiva a la individual."
-        },
-        {
-          "q": "[Entorno Laboral #47] ¿De qué color son las señales de prohibición en el trabajo (ej. prohibido fumar)?",
-          "options": [
-            "Rojo (círculo rojo con banda transversal)",
-            "Verde",
-            "Azul",
-            "Amarillo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Rojo = prohibición/alarma; Amarillo = advertencia; Azul = obligación; Verde = salvamento."
-        },
-        {
-          "q": "[Entorno Laboral #48] ¿De qué color son las señales de obligación (ej. uso obligatorio de casco o gafas)?",
-          "options": [
-            "Azul (círculo azul con pictograma blanco)",
-            "Rojo",
-            "Amarillo",
-            "Verde"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "Las señales circulares azules indican obligación."
-        },
-        {
-          "q": "[Entorno Laboral #49] ¿Qué organismo público gestiona las prestaciones por desempleo en España?",
-          "options": [
-            "SEPE (Servicio Público de Empleo Estatal)",
-            "DGT",
-            "AEMET",
-            "INE"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El SEPE tramita prestaciones y políticas de empleo."
-        },
-        {
-          "q": "[Entorno Laboral #50] ¿Qué es un contrato indefinido?",
-          "options": [
-            "Aquel que se concierta sin establecer límite de tiempo en la prestación de servicios",
-            "Un contrato de un solo día",
-            "Un acuerdo verbal sin alta en Seguridad Social",
-            "Una factura de autónomo"
-          ],
-          "answer": 0,
-          "hint": "Aplica conceptos básicos de PRL, señalización y derechos laborales.",
-          "explain": "El contrato indefinido no tiene fecha de finalización predeterminada."
+          "hint": "Ordena la idea de negocio y sus números.",
+          "explain": "Un plan de negocio aclara propuesta de valor, clientes, costes y cómo generar ingresos."
         }
       ]
     }
   ]
+};
+window.SUBJECTS_DATA.fopp.topics[0].generator = () => {
+  const bank = [
+    {
+      q: "¿Qué itinerario tras 4.º ESO está más enfocado a la práctica de una profesión concreta?",
+      options: ["Formación Profesional de Grado Medio", "Doctorado", "Grado universitario directo sin Bachillerato/FP", "Máster"],
+      answer: 0,
+      hint: "Ciclos formativos de Grado Medio.",
+      explain: "La FP de Grado Medio combina formación en centro y prácticas para obtener el título de Técnico."
+    },
+    {
+      q": "En un análisis DAFO, ¿cómo se clasifica una competencia propia que dominas bien?",
+      options: ["Fortaleza", "Amenaza", "Oportunidad", "Incidencia"],
+      answer: 0,
+      hint: "Es interna y positiva.",
+      explain: "Las Fortalezas son capacidades internas favorables de la persona o proyecto."
+    },
+    {
+      q": "¿Qué conviene evitar en un currículum vitae?",
+      options: ["Datos falsos o información desordenada y sin adaptar al puesto", "Indicar tu formación y experiencia real", "Mantener una estructura clara", "Revisar la ortografía"],
+      answer: 0,
+      hint: "La claridad y la veracidad son esenciales.",
+      explain": "Un buen CV debe ser veraz, legible y relevante para el puesto al que optas."
+    }
+  ];
+  return bank[Math.floor(Math.random() * bank.length)];
+};
+window.SUBJECTS_DATA.fopp.topics[1].generator = () => {
+  const signals = [
+    {
+      q: "En PRL, ¿qué indica una señal circular con fondo azul y pictograma blanco?",
+      options: ["Obligación", "Prohibición", "Advertencia de peligro", "Salida de socorro"],
+      answer: 0,
+      hint: "El color azul en señalización de seguridad indica obligación.",
+      explain: "Las señales azules circulares indican obligación (por ejemplo, uso de casco o protección auditiva)."
+    },
+    {
+      q: "En PRL, ¿qué indica una señal triangular de fondo amarillo con borde negro?",
+      options: ["Advertencia o precaución", "Prohibición", "Obligación", "Primeros auxilios"],
+      answer: 0,
+      hint: "Triángulo amarillo = advertencia.",
+      explain": "Las señales triangulares amarillas advierten de un riesgo o peligro presente."
+    },
+    {
+      q: "En primeros auxilios (PAS), ¿qué significa la 'A'?",
+      options: ["Avisar a los servicios de emergencia", "Aplicar vendaje siempre", "Abrir las ventanas", "Anotar el turno"],
+      answer: 0,
+      hint: "Proteger, Avisar, Socorrer.",
+      explain": "Avisar permite activar cuanto antes a los servicios de emergencia."
+    }
+  ];
+  return signals[Math.floor(Math.random() * signals.length)];
+};
+window.SUBJECTS_DATA.fopp.topics[2].generator = () => {
+  const bank = [
+    {
+      q: "¿Qué documento se emite para justificar fiscalmente una venta o servicio prestado?",
+      options: ["Factura", "Nómina", "Convenio colectivo", "DAFO"],
+      answer: 0,
+      hint: "Acredita la operación económica con sus datos y desglose.",
+      explain": "La factura es el documento justificativo formal de una operación comercial o de servicios."
+    },
+    {
+      q: "¿Qué caracteriza a una persona trabajadora autónoma?",
+      options: ["Organiza su propia actividad por cuenta propia y asume el riesgo económico", "Siempre tiene un jefe con horario fijo en oficina", "No emite facturas ni presupuestos", "No cotiza nunca"],
+      answer: 0,
+      hint: "Trabajo por cuenta propia.",
+      explain": "Quien trabaja por cuenta propia gestiona su actividad y asume el riesgo económico de la misma."
+    },
+    {
+      q: "¿Qué regula un convenio colectivo?",
+      options: ["Condiciones de trabajo y remuneración aplicables en un ámbito o sector", "El temario de 4.º ESO", "Los límites de velocidad", "El censo electoral"],
+      answer: 0,
+      hint: "Acuerdo entre representación laboral y empresarial.",
+      explain": "El convenio colectivo pacta condiciones salariales y laborales dentro del marco legal."
+    }
+  ];
+  return bank[Math.floor(Math.random() * bank.length)];
 };
