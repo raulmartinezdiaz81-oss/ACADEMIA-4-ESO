@@ -2,15 +2,15 @@ window.SUBJECTS_DATA = window.SUBJECTS_DATA || {};
 window.SUBJECTS_DATA.matematicas = {
   "id": "matematicas",
   "name": "Matemáticas",
-  "shortTag": "4.º ESO · Cálculo y Álgebra",
+  "shortTag": "4.º ESO · Cálculo, Álgebra, Funciones, Geometría y Estadística",
   "icon": "📐",
   "color": "#22d3ee",
-  "description": "Números reales, porcentajes y finanzas, ecuaciones, sistemas, funciones, geometría y estadística.",
+  "description": "Números reales, porcentajes y finanzas, ecuaciones, sistemas, funciones, geometría, trigonometría, estadística, probabilidad y sucesiones.",
   "topics": [
     {
       "id": "finanzas_reales",
       "title": "1. Números Reales, Potencias y Finanzas",
-      "summary": "Notación científica, radicales básicos, interés simple/compuesto y variaciones porcentuales.",
+      "summary": "Conjuntos numéricos, intervalos, notación científica, radicales, interés simple y compuesto y variaciones porcentuales.",
       "flashcards": [
         {
           "concept": "Notación científica",
@@ -87,371 +87,131 @@ window.SUBJECTS_DATA.matematicas = {
           "explain": "√2 ≈ 1,4142135... no puede expresarse como fracción exacta."
         },
         {
-          "q": "Si un artículo de 120 € recibe una rebaja del 10 %, ¿cuál es su precio final?",
+          "q": "Expresa en notación científica la distancia 149.600.000 km:",
           "options": [
-            "108 €",
-            "110 €",
-            "132 €",
-            "12 €"
+            "1,496 · 10^8 km",
+            "14,96 · 10^7 km",
+            "1,496 · 10^-8 km",
+            "0,1496 · 10^9 km"
           ],
           "answer": 0,
-          "hint": "Multiplica 120 por 0.90.",
-          "explain": "120 × 0.90 = 108 €."
+          "hint": "Coloca la coma tras la primera cifra no nula y cuenta los lugares hasta el final.",
+          "explain": "La coma avanza 8 posiciones hacia la izquierda: 1,496 · 10^8."
         },
         {
-          "q": "Si un artículo de 250 € recibe una rebaja del 10 %, ¿cuál es su precio final?",
+          "q": "Calcula el capital final en interés compuesto si inviertes 1.000 € al 5 % anual durante 2 años: Cf = C · (1 + i)^t",
           "options": [
-            "225 €",
-            "240 €",
-            "275 €",
-            "25 €"
+            "1.102,50 €",
+            "1.100,00 €",
+            "1.050,00 €",
+            "1.200,00 €"
           ],
           "answer": 0,
-          "hint": "Multiplica 250 por 0.90.",
-          "explain": "250 × 0.90 = 225 €."
+          "hint": "En el segundo año el 5 % se aplica sobre 1.050 €.",
+          "explain": "Cf = 1000 · (1 + 0,05)² = 1000 · 1,1025 = 1.102,50 €."
         },
         {
-          "q": "Si un artículo de 360 € recibe una rebaja del 10 %, ¿cuál es su precio final?",
+          "q": "Si un producto sube un 20 % y luego baja un 20 %, ¿qué ocurre con el precio inicial?",
           "options": [
-            "324 €",
-            "350 €",
-            "396 €",
-            "36 €"
+            "Queda un 4 % más barato (índice total 0,96)",
+            "Queda exactamente igual",
+            "Queda un 4 % más caro",
+            "Queda un 20 % más barato"
           ],
           "answer": 0,
-          "hint": "Multiplica 360 por 0.90.",
-          "explain": "360 × 0.90 = 324 €."
+          "hint": "Multiplica los índices: 1,20 · 0,80.",
+          "explain": "1,20 × 0,80 = 0,96 → equivale a una variación neta del −4 %."
         },
         {
-          "q": "Si un artículo de 500 € recibe una rebaja del 10 %, ¿cuál es su precio final?",
+          "q": "Simplifica el radical √75 extrayendo factores:",
           "options": [
-            "450 €",
-            "490 €",
-            "550 €",
-            "50 €"
+            "5√3",
+            "25√3",
+            "3√5",
+            "15√5"
           ],
           "answer": 0,
-          "hint": "Multiplica 500 por 0.90.",
-          "explain": "500 × 0.90 = 450 €."
+          "hint": "Factoriza 75 = 25 · 3.",
+          "explain": "√(25 · 3) = √25 · √3 = 5√3."
         },
         {
-          "q": "Si un artículo de 600 € recibe una rebaja del 10 %, ¿cuál es su precio final?",
+          "q": "Racionaliza la expresión 6 / √3:",
           "options": [
-            "540 €",
-            "590 €",
-            "660 €",
-            "60 €"
+            "2√3",
+            "6√3",
+            "3√2",
+            "2/√3"
           ],
           "answer": 0,
-          "hint": "Multiplica 600 por 0.90.",
-          "explain": "600 × 0.90 = 540 €."
+          "hint": "Multiplica numerador y denominador por √3.",
+          "explain": "(6 · √3) / (√3 · √3) = 6√3 / 3 = 2√3."
         },
         {
-          "q": "Si un artículo de 120 € recibe una rebaja del 20 %, ¿cuál es su precio final?",
+          "q": "Calcula el valor de (3⁻²)⁻¹:",
           "options": [
-            "96 €",
-            "100 €",
-            "144 €",
-            "24 €"
+            "9 (3²)",
+            "1/9",
+            "−9",
+            "1/6"
           ],
           "answer": 0,
-          "hint": "Multiplica 120 por 0.80.",
-          "explain": "120 × 0.80 = 96 €."
+          "hint": "Potencia de potencia: multiplica exponentes (−2) · (−1).",
+          "explain": "(3⁻²)⁻¹ = 3^(−2·−1) = 3² = 9."
         },
         {
-          "q": "Si un artículo de 250 € recibe una rebaja del 20 %, ¿cuál es su precio final?",
+          "q": "¿Cuál es la fracción generatriz irreducible del decimal periódico puro 0,333... (0,3̂)?",
           "options": [
-            "200 €",
-            "230 €",
-            "300 €",
-            "50 €"
+            "1/3",
+            "3/10",
+            "33/100",
+            "1/9"
           ],
           "answer": 0,
-          "hint": "Multiplica 250 por 0.80.",
-          "explain": "250 × 0.80 = 200 €."
+          "hint": "Escribe el periodo sin coma y divide por tantos nueves como cifras tenga el periodo.",
+          "explain": "0,3̂ = 3/9 = 1/3."
         },
         {
-          "q": "Si un artículo de 360 € recibe una rebaja del 20 %, ¿cuál es su precio final?",
+          "q": "¿A qué intervalo corresponde la desigualdad −2 ≤ x < 5?",
           "options": [
-            "288 €",
-            "340 €",
-            "432 €",
-            "72 €"
+            "[−2, 5)",
+            "(−2, 5]",
+            "[−2, 5]",
+            "(−2, 5)"
           ],
           "answer": 0,
-          "hint": "Multiplica 360 por 0.80.",
-          "explain": "360 × 0.80 = 288 €."
+          "hint": "Corchete incluye el extremo (≤ o ≥) y paréntesis lo excluye (< o >).",
+          "explain": "Incluye −2 con corchete y excluye 5 con paréntesis: [−2, 5)."
         },
         {
-          "q": "Si un artículo de 500 € recibe una rebaja del 20 %, ¿cuál es su precio final?",
+          "q": "Calcula el resultado de (2 · 10⁴) · (3 · 10⁻²):",
           "options": [
-            "400 €",
-            "480 €",
-            "600 €",
-            "100 €"
+            "6 · 10² (600)",
+            "6 · 10⁻⁸",
+            "5 · 10²",
+            "6 · 10⁶"
           ],
           "answer": 0,
-          "hint": "Multiplica 500 por 0.80.",
-          "explain": "500 × 0.80 = 400 €."
+          "hint": "Multiplica los números (2 · 3) y suma los exponentes de base 10 (4 + (−2)).",
+          "explain": "(2·3) · 10^(4−2) = 6 · 10² = 600."
         },
         {
-          "q": "Si un artículo de 600 € recibe una rebaja del 20 %, ¿cuál es su precio final?",
+          "q": "Si una prenda cuesta 80 € sin IVA y se le aplica un 21 % de IVA, ¿cuál es el precio final?",
           "options": [
-            "480 €",
-            "580 €",
-            "720 €",
-            "120 €"
+            "96,80 €",
+            "101,00 €",
+            "63,20 €",
+            "82,10 €"
           ],
           "answer": 0,
-          "hint": "Multiplica 600 por 0.80.",
-          "explain": "600 × 0.80 = 480 €."
-        },
-        {
-          "q": "Si un artículo de 120 € recibe una rebaja del 25 %, ¿cuál es su precio final?",
-          "options": [
-            "90 €",
-            "95 €",
-            "150 €",
-            "30 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 120 por 0.75.",
-          "explain": "120 × 0.75 = 90 €."
-        },
-        {
-          "q": "Si un artículo de 250 € recibe una rebaja del 25 %, ¿cuál es su precio final?",
-          "options": [
-            "187 €",
-            "225 €",
-            "312 €",
-            "62 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 250 por 0.75.",
-          "explain": "250 × 0.75 = 187 €."
-        },
-        {
-          "q": "Si un artículo de 360 € recibe una rebaja del 25 %, ¿cuál es su precio final?",
-          "options": [
-            "270 €",
-            "335 €",
-            "450 €",
-            "90 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 360 por 0.75.",
-          "explain": "360 × 0.75 = 270 €."
-        },
-        {
-          "q": "Si un artículo de 500 € recibe una rebaja del 25 %, ¿cuál es su precio final?",
-          "options": [
-            "375 €",
-            "475 €",
-            "625 €",
-            "125 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 500 por 0.75.",
-          "explain": "500 × 0.75 = 375 €."
-        },
-        {
-          "q": "Si un artículo de 600 € recibe una rebaja del 25 %, ¿cuál es su precio final?",
-          "options": [
-            "450 €",
-            "575 €",
-            "750 €",
-            "150 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 600 por 0.75.",
-          "explain": "600 × 0.75 = 450 €."
-        },
-        {
-          "q": "Si un artículo de 120 € recibe una rebaja del 30 %, ¿cuál es su precio final?",
-          "options": [
-            "84 €",
-            "90 €",
-            "156 €",
-            "36 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 120 por 0.70.",
-          "explain": "120 × 0.70 = 84 €."
-        },
-        {
-          "q": "Si un artículo de 250 € recibe una rebaja del 30 %, ¿cuál es su precio final?",
-          "options": [
-            "175 €",
-            "220 €",
-            "325 €",
-            "75 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 250 por 0.70.",
-          "explain": "250 × 0.70 = 175 €."
-        },
-        {
-          "q": "Si un artículo de 360 € recibe una rebaja del 30 %, ¿cuál es su precio final?",
-          "options": [
-            "251 €",
-            "330 €",
-            "468 €",
-            "108 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 360 por 0.70.",
-          "explain": "360 × 0.70 = 251 €."
-        },
-        {
-          "q": "Si un artículo de 500 € recibe una rebaja del 30 %, ¿cuál es su precio final?",
-          "options": [
-            "350 €",
-            "470 €",
-            "650 €",
-            "150 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 500 por 0.70.",
-          "explain": "500 × 0.70 = 350 €."
-        },
-        {
-          "q": "Si un artículo de 600 € recibe una rebaja del 30 %, ¿cuál es su precio final?",
-          "options": [
-            "420 €",
-            "570 €",
-            "780 €",
-            "180 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 600 por 0.70.",
-          "explain": "600 × 0.70 = 420 €."
-        },
-        {
-          "q": "Si un artículo de 120 € recibe una rebaja del 40 %, ¿cuál es su precio final?",
-          "options": [
-            "72 €",
-            "80 €",
-            "168 €",
-            "48 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 120 por 0.60.",
-          "explain": "120 × 0.60 = 72 €."
-        },
-        {
-          "q": "Si un artículo de 250 € recibe una rebaja del 40 %, ¿cuál es su precio final?",
-          "options": [
-            "150 €",
-            "210 €",
-            "350 €",
-            "100 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 250 por 0.60.",
-          "explain": "250 × 0.60 = 150 €."
-        },
-        {
-          "q": "Si un artículo de 360 € recibe una rebaja del 40 %, ¿cuál es su precio final?",
-          "options": [
-            "216 €",
-            "320 €",
-            "503 €",
-            "144 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 360 por 0.60.",
-          "explain": "360 × 0.60 = 216 €."
-        },
-        {
-          "q": "Si un artículo de 500 € recibe una rebaja del 40 %, ¿cuál es su precio final?",
-          "options": [
-            "300 €",
-            "460 €",
-            "700 €",
-            "200 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 500 por 0.60.",
-          "explain": "500 × 0.60 = 300 €."
-        },
-        {
-          "q": "Si un artículo de 600 € recibe una rebaja del 40 %, ¿cuál es su precio final?",
-          "options": [
-            "360 €",
-            "560 €",
-            "840 €",
-            "240 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 600 por 0.60.",
-          "explain": "600 × 0.60 = 360 €."
-        },
-        {
-          "q": "Si un artículo de 120 € recibe una rebaja del 50 %, ¿cuál es su precio final?",
-          "options": [
-            "60 €",
-            "70 €",
-            "180 €",
-            "60 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 120 por 0.50.",
-          "explain": "120 × 0.50 = 60 €."
-        },
-        {
-          "q": "Si un artículo de 250 € recibe una rebaja del 50 %, ¿cuál es su precio final?",
-          "options": [
-            "125 €",
-            "200 €",
-            "375 €",
-            "125 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 250 por 0.50.",
-          "explain": "250 × 0.50 = 125 €."
-        },
-        {
-          "q": "Si un artículo de 360 € recibe una rebaja del 50 %, ¿cuál es su precio final?",
-          "options": [
-            "180 €",
-            "310 €",
-            "540 €",
-            "180 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 360 por 0.50.",
-          "explain": "360 × 0.50 = 180 €."
-        },
-        {
-          "q": "Si un artículo de 500 € recibe una rebaja del 50 %, ¿cuál es su precio final?",
-          "options": [
-            "250 €",
-            "450 €",
-            "750 €",
-            "250 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 500 por 0.50.",
-          "explain": "500 × 0.50 = 250 €."
-        },
-        {
-          "q": "Si un artículo de 600 € recibe una rebaja del 50 %, ¿cuál es su precio final?",
-          "options": [
-            "300 €",
-            "550 €",
-            "900 €",
-            "300 €"
-          ],
-          "answer": 0,
-          "hint": "Multiplica 600 por 0.50.",
-          "explain": "600 × 0.50 = 300 €."
+          "hint": "Multiplica 80 por 1,21.",
+          "explain": "80 × 1,21 = 96,80 €."
         }
       ]
     },
     {
       "id": "ecuaciones_funciones",
       "title": "2. Ecuaciones, Sistemas y Funciones",
-      "summary": "Ecuaciones de 1.º y 2.º grado, sistemas lineales y lectura de gráficas.",
+      "summary": "Polinomios e identidades notables, ecuaciones de 1.º y 2.º grado, inecuaciones, sistemas lineales y funciones lineales/cuadráticas.",
       "flashcards": [
         {
           "concept": "Fórmula cuadrática (ax² + bx + c = 0)",
@@ -460,6 +220,10 @@ window.SUBJECTS_DATA.matematicas = {
         {
           "concept": "Función lineal y = mx + n",
           "detail": "m es la pendiente y (0, n) el corte con el eje Y."
+        },
+        {
+          "concept": "Vértice de una parábola",
+          "detail": "x_v = −b / (2a); y_v se obtiene sustituyendo x_v en la función."
         }
       ],
       "questions": [
@@ -524,371 +288,131 @@ window.SUBJECTS_DATA.matematicas = {
           "explain": "a² − b² = (a + b)(a − b) → (x + 5)(x − 5)."
         },
         {
-          "q": "Dada la función lineal f(x) = -3x + (-4), ¿cuánto vale f(2)?",
+          "q": "¿Cuáles son las soluciones de la ecuación x² − 5x + 6 = 0?",
           "options": [
-            "-10",
-            "-7",
-            "10",
-            "-7"
+            "x = 2 y x = 3",
+            "x = −2 y x = −3",
+            "x = 1 y x = 6",
+            "x = −1 y x = −6"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -3·(2) + (-4) = -10."
+          "hint": "Busca dos números que sumen 5 y multiplicados den 6.",
+          "explain": "(x − 2)(x − 3) = 0 → x = 2 o x = 3."
         },
         {
-          "q": "Dada la función lineal f(x) = -3x + (-1), ¿cuánto vale f(2)?",
+          "q": "Resuelve el sistema: x + y = 10 y x − y = 4",
           "options": [
-            "-7",
-            "-4",
-            "7",
-            "-4"
+            "x = 7, y = 3",
+            "x = 6, y = 4",
+            "x = 8, y = 2",
+            "x = 5, y = 5"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -3·(2) + (-1) = -7."
+          "hint": "Suma ambas ecuaciones para eliminar la y.",
+          "explain": "2x = 14 → x = 7; sustituyendo, 7 + y = 10 → y = 3."
         },
         {
-          "q": "Dada la función lineal f(x) = -3x + (2), ¿cuánto vale f(2)?",
+          "q": "¿Cuál es el vértice de la parábola y = x² − 6x + 8?",
           "options": [
-            "-4",
-            "-1",
-            "4",
-            "-1"
+            "(3, −1)",
+            "(−3, −1)",
+            "(3, 1)",
+            "(6, 8)"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -3·(2) + (2) = -4."
+          "hint": "La abscisa del vértice es x_v = −b / (2a).",
+          "explain": "x_v = −(−6) / (2·1) = 3; y_v = 3² − 6·3 + 8 = 9 − 18 + 8 = −1."
         },
         {
-          "q": "Dada la función lineal f(x) = -3x + (5), ¿cuánto vale f(2)?",
+          "q": "¿Cómo es una función lineal y = mx + n cuando su pendiente m es negativa?",
           "options": [
-            "-1",
-            "2",
-            "1",
-            "2"
+            "Estrictamente decreciente",
+            "Estrictamente creciente",
+            "Constante",
+            "Simétrica respecto al eje Y"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -3·(2) + (5) = -1."
+          "hint": "Si m < 0, al aumentar x disminuye y.",
+          "explain": "Una pendiente negativa indica que la recta baja de izquierda a derecha."
         },
         {
-          "q": "Dada la función lineal f(x) = -3x + (8), ¿cuánto vale f(2)?",
+          "q": "¿En qué punto corta al eje X la recta y = 2x − 8?",
           "options": [
-            "2",
-            "5",
-            "-2",
-            "5"
+            "(4, 0)",
+            "(0, −8)",
+            "(−4, 0)",
+            "(0, 4)"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -3·(2) + (8) = 2."
+          "hint": "Haz y = 0 y resuelve 2x − 8 = 0.",
+          "explain": "0 = 2x − 8 → 2x = 8 → x = 4 → punto (4, 0)."
         },
         {
-          "q": "Dada la función lineal f(x) = -2x + (-4), ¿cuánto vale f(2)?",
+          "q": "Desarrolla el cuadrado del binomio (2x + 3)²:",
           "options": [
-            "-8",
-            "-5",
-            "8",
-            "-6"
+            "4x² + 12x + 9",
+            "4x² + 9",
+            "2x² + 12x + 9",
+            "4x² + 6x + 9"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -2·(2) + (-4) = -8."
+          "hint": "(a + b)² = a² + 2ab + b².",
+          "explain": "(2x)² + 2·(2x)·3 + 3² = 4x² + 12x + 9."
         },
         {
-          "q": "Dada la función lineal f(x) = -2x + (-1), ¿cuánto vale f(2)?",
+          "q": "Si una función de proporcionalidad directa pasa por el punto (3, 12), ¿cuál es su expresión algebraica?",
           "options": [
-            "-5",
-            "-2",
-            "5",
-            "-3"
+            "y = 4x",
+            "y = 3x + 9",
+            "y = 12x",
+            "y = x/4"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -2·(2) + (-1) = -5."
+          "hint": "Es de la forma y = mx con m = y / x.",
+          "explain": "m = 12 / 3 = 4 → y = 4x."
         },
         {
-          "q": "Dada la función lineal f(x) = -2x + (2), ¿cuánto vale f(2)?",
+          "q": "¿Qué significa que un sistema de dos ecuaciones lineales sea compatible indeterminado?",
           "options": [
-            "-2",
-            "1",
-            "2",
-            "0"
+            "Que tiene infinitas soluciones (las dos rectas coinciden)",
+            "Que no tiene solución (las rectas son paralelas)",
+            "Que tiene una única solución (las rectas se cortan en un punto)",
+            "Que solo admite soluciones enteras"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -2·(2) + (2) = -2."
+          "hint": "Ambas ecuaciones representan la misma recta.",
+          "explain": "Un sistema compatible indeterminado tiene infinitas soluciones comunes."
         },
         {
-          "q": "Dada la función lineal f(x) = -2x + (5), ¿cuánto vale f(2)?",
+          "q": "Resuelve la inecuación: 2x + 3 > 11",
           "options": [
-            "1",
-            "4",
-            "-1",
-            "3"
+            "x > 4",
+            "x < 4",
+            "x > 7",
+            "x ≥ 4"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -2·(2) + (5) = 1."
+          "hint": "Resta 3 y divide entre 2 (positivo, no cambia el sentido).",
+          "explain": "2x > 8 → x > 4."
         },
         {
-          "q": "Dada la función lineal f(x) = -2x + (8), ¿cuánto vale f(2)?",
+          "q": "¿Cómo es la parábola y = −3x² + 2x + 1 respecto a su curvatura?",
           "options": [
-            "4",
-            "7",
-            "-4",
-            "6"
+            "Cóncava hacia abajo ('n', máximo en el vértice)",
+            "Cóncava hacia arriba ('u', mínimo en el vértice)",
+            "Una línea recta horizontal",
+            "Una hipérbola"
           ],
           "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -2·(2) + (8) = 4."
-        },
-        {
-          "q": "Dada la función lineal f(x) = -1x + (-4), ¿cuánto vale f(2)?",
-          "options": [
-            "-6",
-            "-3",
-            "6",
-            "-5"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -1·(2) + (-4) = -6."
-        },
-        {
-          "q": "Dada la función lineal f(x) = -1x + (-1), ¿cuánto vale f(2)?",
-          "options": [
-            "-3",
-            "0",
-            "3",
-            "-2"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -1·(2) + (-1) = -3."
-        },
-        {
-          "q": "Dada la función lineal f(x) = -1x + (2), ¿cuánto vale f(2)?",
-          "options": [
-            "0",
-            "3",
-            "0",
-            "1"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -1·(2) + (2) = 0."
-        },
-        {
-          "q": "Dada la función lineal f(x) = -1x + (5), ¿cuánto vale f(2)?",
-          "options": [
-            "3",
-            "6",
-            "-3",
-            "4"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -1·(2) + (5) = 3."
-        },
-        {
-          "q": "Dada la función lineal f(x) = -1x + (8), ¿cuánto vale f(2)?",
-          "options": [
-            "6",
-            "9",
-            "-6",
-            "7"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = -1·(2) + (8) = 6."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 2x + (-4), ¿cuánto vale f(2)?",
-          "options": [
-            "0",
-            "3",
-            "0",
-            "-2"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 2·(2) + (-4) = 0."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 2x + (-1), ¿cuánto vale f(2)?",
-          "options": [
-            "3",
-            "6",
-            "-3",
-            "1"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 2·(2) + (-1) = 3."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 2x + (2), ¿cuánto vale f(2)?",
-          "options": [
-            "6",
-            "9",
-            "-6",
-            "4"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 2·(2) + (2) = 6."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 2x + (5), ¿cuánto vale f(2)?",
-          "options": [
-            "9",
-            "12",
-            "-9",
-            "7"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 2·(2) + (5) = 9."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 2x + (8), ¿cuánto vale f(2)?",
-          "options": [
-            "12",
-            "15",
-            "-12",
-            "10"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 2·(2) + (8) = 12."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 3x + (-4), ¿cuánto vale f(2)?",
-          "options": [
-            "2",
-            "5",
-            "-2",
-            "-1"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 3·(2) + (-4) = 2."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 3x + (-1), ¿cuánto vale f(2)?",
-          "options": [
-            "5",
-            "8",
-            "-5",
-            "2"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 3·(2) + (-1) = 5."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 3x + (2), ¿cuánto vale f(2)?",
-          "options": [
-            "8",
-            "11",
-            "-8",
-            "5"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 3·(2) + (2) = 8."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 3x + (5), ¿cuánto vale f(2)?",
-          "options": [
-            "11",
-            "14",
-            "-11",
-            "8"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 3·(2) + (5) = 11."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 3x + (8), ¿cuánto vale f(2)?",
-          "options": [
-            "14",
-            "17",
-            "-14",
-            "11"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 3·(2) + (8) = 14."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 5x + (-4), ¿cuánto vale f(2)?",
-          "options": [
-            "6",
-            "9",
-            "-6",
-            "1"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 5·(2) + (-4) = 6."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 5x + (-1), ¿cuánto vale f(2)?",
-          "options": [
-            "9",
-            "12",
-            "-9",
-            "4"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 5·(2) + (-1) = 9."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 5x + (2), ¿cuánto vale f(2)?",
-          "options": [
-            "12",
-            "15",
-            "-12",
-            "7"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 5·(2) + (2) = 12."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 5x + (5), ¿cuánto vale f(2)?",
-          "options": [
-            "15",
-            "18",
-            "-15",
-            "10"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 5·(2) + (5) = 15."
-        },
-        {
-          "q": "Dada la función lineal f(x) = 5x + (8), ¿cuánto vale f(2)?",
-          "options": [
-            "18",
-            "21",
-            "-18",
-            "13"
-          ],
-          "answer": 0,
-          "hint": "Sustituye x por 2.",
-          "explain": "f(2) = 5·(2) + (8) = 18."
+          "hint": "Fíjate en el signo del coeficiente a = −3.",
+          "explain": "Como a < 0, las ramas abren hacia abajo y el vértice es un máximo."
         }
       ]
     },
     {
       "id": "estadistica_probabilidad",
       "title": "3. Estadística, Probabilidad y Geometría",
-      "summary": "Media, mediana, moda, regla de Laplace y teorema de Pitágoras / trigonometría básica.",
+      "summary": "Medidas de centralización y dispersión, regla de Laplace, sucesos, teorema de Pitágoras, trigonometría básica y áreas/volúmenes.",
       "flashcards": [
         {
           "concept": "Regla de Laplace",
@@ -897,6 +421,10 @@ window.SUBJECTS_DATA.matematicas = {
         {
           "concept": "Teorema de Pitágoras",
           "detail": "En todo triángulo rectángulo: hipotenusa² = cateto₁² + cateto₂²."
+        },
+        {
+          "concept": "Razones trigonométricas",
+          "detail": "sen(α) = opuesto/hipotenusa; cos(α) = contiguo/hipotenusa; tg(α) = opuesto/contiguo."
         }
       ],
       "questions": [
@@ -961,408 +489,393 @@ window.SUBJECTS_DATA.matematicas = {
           "explain": "h = √(9 + 16) = √25 = 5 cm."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 5 cm y 12 cm, ¿cuánto mide la hipotenusa?",
+          "q": "Calcula la moda de la serie de datos: 5, 8, 5, 9, 12, 5, 8",
           "options": [
-            "13 cm",
-            "17 cm",
-            "15 cm",
-            "7 cm"
+            "5",
+            "8",
+            "7,7",
+            "9"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(5² + 12²).",
-          "explain": "h = √(25 + 144) = √169 = 13 cm."
+          "hint": "Es el valor que más veces se repite.",
+          "explain": "El 5 aparece 3 veces, más que ningún otro valor."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 6 cm y 8 cm, ¿cuánto mide la hipotenusa?",
+          "q": "¿Cuál es el recorrido o rango del conjunto de datos: 12, 4, 19, 7, 10?",
           "options": [
-            "10 cm",
-            "14 cm",
-            "12 cm",
-            "2 cm"
+            "15",
+            "19",
+            "10,4",
+            "8"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(6² + 8²).",
-          "explain": "h = √(36 + 64) = √100 = 10 cm."
+          "hint": "Resta el valor máximo menos el valor mínimo.",
+          "explain": "Rango = 19 − 4 = 15."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 8 cm y 15 cm, ¿cuánto mide la hipotenusa?",
+          "q": "En un triángulo rectángulo, el cateto opuesto a un ángulo α mide 3 cm y la hipotenusa mide 6 cm. ¿Cuánto vale sen(α)?",
           "options": [
-            "17 cm",
-            "23 cm",
-            "19 cm",
-            "7 cm"
+            "0,5 (1/2)",
+            "√3 / 2",
+            "2",
+            "0,75"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(8² + 15²).",
-          "explain": "h = √(64 + 225) = √289 = 17 cm."
+          "hint": "sen(α) = cateto opuesto / hipotenusa.",
+          "explain": "sen(α) = 3 / 6 = 0,5."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 9 cm y 12 cm, ¿cuánto mide la hipotenusa?",
+          "q": "En un triángulo rectángulo, el cateto contiguo a α mide 4 cm y la hipotenusa mide 5 cm. ¿Cuánto vale cos(α)?",
           "options": [
-            "15 cm",
-            "21 cm",
-            "17 cm",
-            "3 cm"
+            "0,8 (4/5)",
+            "0,6 (3/5)",
+            "1,25",
+            "0,75"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(9² + 12²).",
-          "explain": "h = √(81 + 144) = √225 = 15 cm."
+          "hint": "cos(α) = cateto contiguo / hipotenusa.",
+          "explain": "cos(α) = 4 / 5 = 0,8."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 7 cm y 24 cm, ¿cuánto mide la hipotenusa?",
+          "q": "Si sen(α) = 0,6 y cos(α) = 0,8, ¿cuánto vale tg(α)?",
           "options": [
-            "25 cm",
-            "31 cm",
-            "27 cm",
-            "17 cm"
+            "0,75 (3/4)",
+            "1,33",
+            "1,4",
+            "0,48"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(7² + 24²).",
-          "explain": "h = √(49 + 576) = √625 = 25 cm."
+          "hint": "tg(α) = sen(α) / cos(α).",
+          "explain": "tg(α) = 0,6 / 0,8 = 3/4 = 0,75."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 10 cm y 24 cm, ¿cuánto mide la hipotenusa?",
+          "q": "Al lanzar dos monedas al aire, ¿cuál es el número total de sucesos elementales posibles?",
           "options": [
-            "26 cm",
-            "34 cm",
-            "28 cm",
-            "14 cm"
+            "4 (CC, CX, XC, XX)",
+            "2",
+            "3",
+            "6"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(10² + 24²).",
-          "explain": "h = √(100 + 576) = √676 = 26 cm."
+          "hint": "2 opciones en la primera × 2 opciones en la segunda.",
+          "explain": "El espacio muestral tiene 2 × 2 = 4 resultados posibles."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 12 cm y 16 cm, ¿cuánto mide la hipotenusa?",
+          "q": "¿Cuál es el área de un círculo de radio r = 4 cm? (Usa π)",
           "options": [
-            "20 cm",
-            "28 cm",
-            "22 cm",
-            "4 cm"
+            "16π cm²",
+            "8π cm²",
+            "4π cm²",
+            "32π cm²"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(12² + 16²).",
-          "explain": "h = √(144 + 256) = √400 = 20 cm."
+          "hint": "Área del círculo = π · r².",
+          "explain": "A = π · 4² = 16π cm²."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 15 cm y 20 cm, ¿cuánto mide la hipotenusa?",
+          "q": "¿Cuál es la mediana de los datos ordenados: 4, 6, 8, 12?",
           "options": [
-            "25 cm",
-            "35 cm",
-            "27 cm",
-            "5 cm"
+            "7",
+            "6",
+            "8",
+            "7,5"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(15² + 20²).",
-          "explain": "h = √(225 + 400) = √625 = 25 cm."
+          "hint": "Al haber un número par de datos (4), haz la media de los dos centrales.",
+          "explain": "Los centrales son 6 y 8 → (6 + 8) / 2 = 7."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 12 cm y 35 cm, ¿cuánto mide la hipotenusa?",
+          "q": "Si dos sucesos A y B son incompatibles (no pueden ocurrir a la vez), ¿cuánto vale P(A ∩ B)?",
           "options": [
-            "37 cm",
-            "47 cm",
-            "39 cm",
-            "23 cm"
+            "0",
+            "1",
+            "P(A) + P(B)",
+            "0,5"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(12² + 35²).",
-          "explain": "h = √(144 + 1225) = √1369 = 37 cm."
+          "hint": "No tienen elementos en común.",
+          "explain": "Al ser disjuntos o incompatibles, su intersección es vacía: P(A ∩ B) = 0."
         },
         {
-          "q": "En un triángulo rectángulo de catetos 20 cm y 21 cm, ¿cuánto mide la hipotenusa?",
+          "q": "Calcula el volumen de un cilindro de radio r = 3 cm y altura h = 10 cm:",
           "options": [
-            "29 cm",
-            "41 cm",
-            "31 cm",
-            "1 cm"
+            "90π cm³",
+            "30π cm³",
+            "60π cm³",
+            "180π cm³"
           ],
           "answer": 0,
-          "hint": "Aplica Pitágoras: √(20² + 21²).",
-          "explain": "h = √(400 + 441) = √841 = 29 cm."
+          "hint": "Volumen del cilindro = área de la base × altura = π · r² · h.",
+          "explain": "V = π · 3² · 10 = 90π cm³."
+        }
+      ]
+    },
+    {
+      "id": "vectores_sucesiones",
+      "title": "4. Geometría Analítica y Sucesiones",
+      "summary": "Vectores en el plano, módulo, punto medio, distancia, posición de rectas y progresiones aritméticas y geométricas.",
+      "flashcards": [
+        {
+          "concept": "Vector entre dos puntos y módulo",
+          "detail": "AB = (xB − xA, yB − yA); |AB| = √(x² + y²)."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar exactamente un 6?",
+          "concept": "Progresión aritmética",
+          "detail": "a_n = a₁ + (n − 1) · d; suma S_n = (a₁ + a_n) · n / 2."
+        },
+        {
+          "concept": "Progresión geométrica",
+          "detail": "a_n = a₁ · r^(n−1), donde r es la razón constante entre términos."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Dados los puntos A(1, 2) y B(5, 6), ¿cuáles son las coordenadas del vector AB?",
           "options": [
-            "1/6",
-            "5/6",
-            "1/6",
-            "1/2"
+            "(4, 4)",
+            "(6, 8)",
+            "(−4, −4)",
+            "(3, 2)"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 1 casos favorables de 6 posibles → 1/6."
+          "hint": "Resta las coordenadas de B menos las de A: (xB − xA, yB − yA).",
+          "explain": "AB = (5 − 1, 6 − 2) = (4, 4)."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar exactamente un 6?",
+          "q": "¿Cuál es el módulo del vector u = (3, −4)?",
           "options": [
-            "1/6",
-            "5/6",
-            "1/6",
-            "1/2"
+            "5",
+            "7",
+            "1",
+            "25"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 1 casos favorables de 6 posibles → 1/6."
+          "hint": "|u| = √(x² + y²).",
+          "explain": "|u| = √(3² + (−4)²) = √(9 + 16) = √25 = 5."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar exactamente un 6?",
+          "q": "¿Cuál es el punto medio del segmento entre A(2, 0) y B(6, 8)?",
           "options": [
-            "1/6",
-            "5/6",
-            "1/6",
-            "1/2"
+            "(4, 4)",
+            "(8, 8)",
+            "(3, 4)",
+            "(4, 8)"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 1 casos favorables de 6 posibles → 1/6."
+          "hint": "M = ((xA + xB)/2, (yA + yB)/2).",
+          "explain": "M = ((2 + 6)/2, (0 + 8)/2) = (4, 4)."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar exactamente un 6?",
+          "q": "¿Cómo son dos rectas en el plano si tienen la misma pendiente m y distinta ordenada en el origen n?",
           "options": [
-            "1/6",
-            "5/6",
-            "1/6",
-            "1/2"
+            "Paralelas y no coincidentes",
+            "Secantes perpendiculares",
+            "Coincidentes",
+            "Secantes oblicuas"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 1 casos favorables de 6 posibles → 1/6."
+          "hint": "Si tienen la misma inclinación y distinta altura, nunca se cortan.",
+          "explain": "Igual pendiente y distinta ordenada en el origen significan rectas paralelas."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número mayor que 4?",
+          "q": "Calcula la distancia entre los puntos A(0, 0) y B(6, 8):",
           "options": [
-            "2/6",
-            "4/6",
-            "1/6",
-            "1/2"
+            "10",
+            "14",
+            "2",
+            "48"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 2 casos favorables de 6 posibles → 2/6."
+          "hint": "d(A, B) = √((xB − xA)² + (yB − yA)²).",
+          "explain": "d = √(6² + 8²) = √(36 + 64) = √100 = 10."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número mayor que 4?",
+          "q": "En una progresión aritmética con a₁ = 3 y diferencia d = 4, ¿cuánto vale el cuarto término a₄?",
           "options": [
-            "2/6",
-            "4/6",
-            "1/6",
-            "1/2"
+            "15",
+            "12",
+            "19",
+            "16"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 2 casos favorables de 6 posibles → 2/6."
+          "hint": "a_n = a₁ + (n − 1) · d.",
+          "explain": "a₄ = 3 + (4 − 1) · 4 = 3 + 12 = 15."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número mayor que 4?",
+          "q": "¿Cuál es la razón r de la progresión geométrica: 2, 6, 18, 54...?",
           "options": [
-            "2/6",
-            "4/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 2 casos favorables de 6 posibles → 2/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número mayor que 4?",
-          "options": [
-            "2/6",
-            "4/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 2 casos favorables de 6 posibles → 2/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número impar?",
-          "options": [
-            "3/6",
-            "3/6",
-            "1/6",
+            "3",
+            "4",
+            "6",
             "1/3"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 3 casos favorables de 6 posibles → 3/6."
+          "hint": "Divide un término entre el anterior: 6 / 2.",
+          "explain": "6 / 2 = 3, 18 / 6 = 3, 54 / 18 = 3 → r = 3."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número impar?",
+          "q": "Calcula la suma de los 5 primeros términos de la progresión aritmética: 2, 4, 6, 8, 10",
           "options": [
-            "3/6",
-            "3/6",
-            "1/6",
-            "1/3"
+            "30",
+            "20",
+            "25",
+            "40"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 3 casos favorables de 6 posibles → 3/6."
+          "hint": "S_n = (a₁ + a_n) · n / 2.",
+          "explain": "S₅ = (2 + 10) · 5 / 2 = 12 · 5 / 2 = 30."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número impar?",
+          "q": "¿Qué término sigue en la sucesión: 1, 4, 9, 16, 25, ...?",
           "options": [
-            "3/6",
-            "3/6",
-            "1/6",
-            "1/3"
+            "36",
+            "30",
+            "32",
+            "49"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 3 casos favorables de 6 posibles → 3/6."
+          "hint": "Son los cuadrados perfectos n² (1², 2², 3², 4², 5², 6²).",
+          "explain": "El siguiente es 6² = 36."
         },
         {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número impar?",
+          "q": "Si una progresión geométrica tiene a₁ = 5 y razón r = 2, ¿cuál es el tercer término a₃?",
           "options": [
-            "3/6",
-            "3/6",
-            "1/6",
-            "1/3"
+            "20",
+            "10",
+            "15",
+            "25"
           ],
           "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 3 casos favorables de 6 posibles → 3/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número menor que 5?",
-          "options": [
-            "4/6",
-            "2/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 4 casos favorables de 6 posibles → 4/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número menor que 5?",
-          "options": [
-            "4/6",
-            "2/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 4 casos favorables de 6 posibles → 4/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número menor que 5?",
-          "options": [
-            "4/6",
-            "2/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 4 casos favorables de 6 posibles → 4/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de sacar un número menor que 5?",
-          "options": [
-            "4/6",
-            "2/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 4 casos favorables de 6 posibles → 4/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de no sacar un 1?",
-          "options": [
-            "5/6",
-            "1/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 5 casos favorables de 6 posibles → 5/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de no sacar un 1?",
-          "options": [
-            "5/6",
-            "1/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 5 casos favorables de 6 posibles → 5/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de no sacar un 1?",
-          "options": [
-            "5/6",
-            "1/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 5 casos favorables de 6 posibles → 5/6."
-        },
-        {
-          "q": "Al lanzar un dado cúbico equilibrado, ¿cuál es la probabilidad de no sacar un 1?",
-          "options": [
-            "5/6",
-            "1/6",
-            "1/6",
-            "1/2"
-          ],
-          "answer": 0,
-          "hint": "Regla de Laplace: casos favorables entre 6 posibles.",
-          "explain": "Hay 5 casos favorables de 6 posibles → 5/6."
+          "hint": "Multiplica por 2 cada paso: 5, 10, 20...",
+          "explain": "a₁ = 5, a₂ = 10, a₃ = 20."
         }
       ]
     }
   ]
 };
 window.SUBJECTS_DATA.matematicas.topics[0].generator = () => {
-      const capital = [150, 200, 300, 400, 500, 750, 1000, 1200][Math.floor(Math.random() * 8)];
-      const dto = [5, 10, 15, 20, 25, 30, 40][Math.floor(Math.random() * 7)];
-      const finalPrice = +(capital * (1 - dto / 100)).toFixed(2);
-      const w1 = +(capital - dto).toFixed(2);
-      const w2 = +(capital * (1 + dto / 100)).toFixed(2);
-      const w3 = +(capital * (dto / 100)).toFixed(2);
-      return {
-        q: `Un producto de ${capital} € tiene un ${dto} % de descuento. ¿Cuánto cuesta al final?`,
-        options: [`${finalPrice} €`, `${w1} €`, `${w2} €`, `${w3} €`],
-        answer: 0,
-        hint: `Multiplica ${capital} por ${(1 - dto / 100).toFixed(2)}.`,
-        explain: `${capital} × ${(1 - dto / 100).toFixed(2)} = ${finalPrice} €.`
-      };
+  const modes = ["discount", "sci", "interest"];
+  const mode = modes[Math.floor(Math.random() * modes.length)];
+  if (mode === "sci") {
+    const exp = Math.floor(Math.random() * 5) + 3;
+    const base = +(Math.random() * 8 + 1.1).toFixed(2);
+    const numStr = (base / Math.pow(10, exp)).toFixed(exp + 2).replace(".", ",");
+    return {
+      q: `Expresa en notación científica el número ${numStr}:`,
+      options: [
+        `${String(base).replace(".", ",")} · 10^-${exp}`,
+        `${String(base).replace(".", ",")} · 10^${exp}`,
+        `${String((base * 10).toFixed(1)).replace(".", ",")} · 10^-${exp + 1}`,
+        `${String(base).replace(".", ",")} · 10^-${exp - 1}`
+      ],
+      answer: 0,
+      hint: `Desplaza la coma ${exp} lugares hacia la derecha.`,
+      explain: `Al mover la coma ${exp} posiciones a la derecha queda ${String(base).replace(".", ",")} · 10^-${exp}.`
     };
+  }
+  if (mode === "interest") {
+    const cap = [1000, 1500, 2000, 3000, 5000][Math.floor(Math.random() * 5)];
+    const rate = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+    const years = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+    const interest = +(cap * (rate / 100) * years).toFixed(2);
+    return {
+      q: `Calcula el interés simple que producen ${cap} € al ${rate} % anual durante ${years} años:`,
+      options: [
+        `${interest} €`,
+        `${+(cap * (rate / 100)).toFixed(2)} €`,
+        `${+(cap + interest).toFixed(2)} €`,
+        `${+(interest * 2).toFixed(2)} €`
+      ],
+      answer: 0,
+      hint: `Aplica I = C · r · t / 100 (${cap} · ${rate} · ${years} / 100).`,
+      explain: `I = ${cap} × ${(rate / 100).toFixed(2)} × ${years} = ${interest} €.`
+    };
+  }
+  const capital = [150, 200, 300, 400, 500, 750, 1000, 1200][Math.floor(Math.random() * 8)];
+  const dto = [5, 10, 15, 20, 25, 30, 40][Math.floor(Math.random() * 7)];
+  const finalPrice = +(capital * (1 - dto / 100)).toFixed(2);
+  const w1 = +(capital - dto).toFixed(2);
+  const w2 = +(capital * (1 + dto / 100)).toFixed(2);
+  const w3 = +(capital * (dto / 100)).toFixed(2);
+  return {
+    q: `Un producto de ${capital} € tiene un ${dto} % de descuento. ¿Cuánto cuesta al final?`,
+    options: [`${finalPrice} €`, `${w1} €`, `${w2} €`, `${w3} €`],
+    answer: 0,
+    hint: `Multiplica ${capital} por ${(1 - dto / 100).toFixed(2)}.`,
+    explain: `${capital} × ${(1 - dto / 100).toFixed(2)} = ${finalPrice} €.`
+  };
+};
 window.SUBJECTS_DATA.matematicas.topics[1].generator = () => {
-      const xSol = Math.floor(Math.random() * 18) - 5;
-      const a = Math.floor(Math.random() * 5) + 2;
-      const b = Math.floor(Math.random() * 19) - 9;
-      const rhs = a * xSol + b;
-      const signB = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
-      return {
-        q: `Resuelve la ecuación de primer grado: ${a}x ${signB} = ${rhs}`,
-        options: [`x = ${xSol}`, `x = ${xSol + 2}`, `x = ${-xSol}`, `x = ${xSol - 3}`],
-        answer: 0,
-        hint: `Despeja ${a}x pasando ${b} al otro miembro.`,
-        explain: `${a}x = ${rhs} - (${b}) = ${rhs - b} → x = ${xSol}.`
-      };
+  const useQuad = Math.random() < 0.45;
+  if (useQuad) {
+    const r1 = Math.floor(Math.random() * 6) + 1;
+    const r2 = Math.floor(Math.random() * 6) + 1;
+    const b = -(r1 + r2);
+    const c = r1 * r2;
+    const signB = b >= 0 ? `+ ${b}x` : `- ${Math.abs(b)}x`;
+    const signC = c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`;
+    const solText = r1 === r2 ? `x = ${r1} (doble)` : `x = ${r1} y x = ${r2}`;
+    return {
+      q: `Resuelve la ecuación de segundo grado: x² ${signB} ${signC} = 0`,
+      options: [
+        solText,
+        `x = ${-r1} y x = ${-r2}`,
+        `x = ${r1 + 1} y x = ${r2 - 1}`,
+        "No tiene soluciones reales"
+      ],
+      answer: 0,
+      hint: `Factoriza buscando dos números que sumen ${r1 + r2} y multiplicados den ${c}.`,
+      explain: `(x − ${r1})(x − ${r2}) = 0 → ${solText}.`
     };
+  }
+  const xSol = Math.floor(Math.random() * 18) - 5;
+  const a = Math.floor(Math.random() * 5) + 2;
+  const b = Math.floor(Math.random() * 19) - 9;
+  const rhs = a * xSol + b;
+  const signB = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+  return {
+    q: `Resuelve la ecuación de primer grado: ${a}x ${signB} = ${rhs}`,
+    options: [`x = ${xSol}`, `x = ${xSol + 2}`, `x = ${-xSol}`, `x = ${xSol - 3}`],
+    answer: 0,
+    hint: `Despeja ${a}x pasando ${b} al otro miembro.`,
+    explain: `${a}x = ${rhs} - (${b}) = ${rhs - b} → x = ${xSol}.`
+  };
+};
 window.SUBJECTS_DATA.matematicas.topics[2].generator = () => {
-      const rojas = Math.floor(Math.random() * 6) + 2;
-      const azules = Math.floor(Math.random() * 7) + 2;
-      const verdes = Math.floor(Math.random() * 5) + 1;
-      const total = rojas + azules + verdes;
-      return {
-        q: `En una urna hay ${rojas} bolas rojas, ${azules} azules y ${verdes} verdes. ¿Probabilidad de sacar roja?`,
-        options: [`${rojas}/${total}`, `${azules}/${total}`, `${verdes}/${total}`, `${rojas}/${azules + verdes}`],
-        answer: 0,
-        hint: `Suma todas las bolas (${total}) para el denominador.`,
-        explain: `Casos favorables = ${rojas}, casos totales = ${total} → ${rojas}/${total}.`
-      };
+  const usePyth = Math.random() < 0.45;
+  if (usePyth) {
+    const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15]];
+    const [c1, c2, h] = triples[Math.floor(Math.random() * triples.length)];
+    return {
+      q: `En un triángulo rectángulo, los catetos miden ${c1} cm y ${c2} cm. ¿Cuánto mide la hipotenusa?`,
+      options: [`${h} cm`, `${c1 + c2} cm`, `${h + 2} cm`, `${Math.abs(c1 - c2)} cm`],
+      answer: 0,
+      hint: `Aplica Pitágoras: h = √(${c1}² + ${c2}²).`,
+      explain: `h = √(${c1*c1} + ${c2*c2}) = √${h*h} = ${h} cm.`
     };
+  }
+  const rojas = Math.floor(Math.random() * 6) + 2;
+  const azules = Math.floor(Math.random() * 7) + 2;
+  const verdes = Math.floor(Math.random() * 5) + 1;
+  const total = rojas + azules + verdes;
+  return {
+    q: `En una urna hay ${rojas} bolas rojas, ${azules} azules y ${verdes} verdes. ¿Probabilidad de sacar roja?`,
+    options: [`${rojas}/${total}`, `${azules}/${total}`, `${verdes}/${total}`, `${rojas}/${azules + verdes}`],
+    answer: 0,
+    hint: `Suma todas las bolas (${total}) para el denominador.`,
+    explain: `Casos favorables = ${rojas}, casos totales = ${total} → ${rojas}/${total}.`
+  };
+};
+window.SUBJECTS_DATA.matematicas.topics[3].generator = () => {
+  const a1 = Math.floor(Math.random() * 8) + 1;
+  const d = Math.floor(Math.random() * 5) + 2;
+  const n = Math.floor(Math.random() * 4) + 3;
+  const termN = a1 + (n - 1) * d;
+  return {
+    q: `En una progresión aritmética con a₁ = ${a1} y diferencia d = ${d}, ¿cuánto vale el término a_${n}?`,
+    options: [`${termN}`, `${a1 + n * d}`, `${termN + d}`, `${a1 * n}`],
+    answer: 0,
+    hint: `Usa a_n = a₁ + (n − 1) · d.`,
+    explain: `a_${n} = ${a1} + (${n} − 1) · ${d} = ${termN}.`
+  };
+};
